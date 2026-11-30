@@ -41,6 +41,7 @@ section.exact {
     font-size: 200%;
     writing-mode: vertical-lr;
     width: fit-content;
+    letter-spacing: .1em;
 }
 
 .pnst,
