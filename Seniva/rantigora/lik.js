@@ -11,7 +11,7 @@ async function lik() {
         conversion?.notation,
         conversion?.latin,
     ].filter(Boolean)))
-    const normalizedKeywords = searchKeywords.map(value => SenivaMorphology.normalizeWord(value))
+    const normalizedKeywords = searchKeywords.map(normalizeFuzzyLatin)
     const list = document.querySelectorAll('main > section')
     let exactFound = false
 
@@ -22,12 +22,13 @@ async function lik() {
         const word = search.textContent
         const words = word.split(';')
         const normalizedWords = words.map(value => SenivaMorphology.normalizeWord(value))
+        const fuzzyWords = words.map(normalizeFuzzyLatin)
         const sectionFitenka = extractFitenkaNotations(section)
         const exactFitenka = Boolean(conversion?.notation && sectionFitenka.some(value => (
             SenivaMorphology.normalizeFitenka(value) === conversion.notation
         )))
         const matches = !requestedKeyword || exactFitenka || normalizedKeywords.some(keyword => (
-            word.toLocaleLowerCase('en-US').includes(keyword)
+            fuzzyWords.some(value => value.includes(keyword))
         ))
         if (matches) {
             if (exactFitenka || normalizedKeywords.some(keyword => normalizedWords.includes(keyword))) {
@@ -40,6 +41,13 @@ async function lik() {
     }
 
     renderMorphologyAnalysis(requestedKeyword, exactFound, conversion, fitenkaMaps)
+}
+
+function normalizeFuzzyLatin(value) {
+    return String(value || '')
+        .normalize('NFD')
+        .replace(/\p{M}/gu, '')
+        .toLocaleLowerCase('en-US')
 }
 
 let morphologyEntries = null
@@ -75,7 +83,10 @@ function convertHanivakoSearch(keyword) {
         SenivaMorphology.normalizeHanivako(entry.hanivako) === normalized
     ))
     if (!exactHanivako && isExactChineseGloss(keyword, entries)) return null
-    return SenivaMorphology.fromHanivako(keyword, entries)
+    const result = SenivaMorphology.fromHanivako(keyword, entries)
+    if (result) return { ...result, source: 'hanivako' }
+    const latin = SenivaMorphology.phoneticHanivakoToLatin(keyword)
+    return latin ? { input: normalized, latin, exact: false, source: 'hanivako-phonetic' } : null
 }
 
 function convertFitenkaSearch(keyword, maps) {
@@ -92,7 +103,9 @@ function convertFitenkaSearch(keyword, maps) {
         source = 'notation'
     }
     const result = SenivaMorphology.fromFitenka(notation, entries)
-    return result ? { ...result, notation, source } : null
+    if (result) return { ...result, notation, source }
+    const latin = SenivaMorphology.phoneticFitenkaToLatin(notation)
+    return latin ? { input: notation, latin, exact: false, notation, source: `${source}-phonetic` } : null
 }
 
 function textWithoutChildren(element, selectors) {
@@ -266,8 +279,40 @@ function renderMorphologyAnalysis(keyword, exactFound, conversion, fitenkaMaps) 
     const panel = ensureMorphologyPanel()
     placeMorphologyPanel(panel, exactFound)
     panel.replaceChildren()
+    if (conversion?.segmented) {
+        if (!keyword) {
+            panel.classList.add('hidden')
+            return
+        }
+        panel.classList.remove('hidden')
+        appendText(panel, 'h2', 'morph-title', `构词分析：${keyword}`)
+        if (conversion.source === 'glyph') {
+            appendText(panel, 'p', 'morph-transliteration', `特正文转写：${conversion.notation}`)
+        }
+        appendText(panel, 'p', 'morph-transliteration', `可能的拉丁转写：${conversion.latin}`)
+        appendText(
+            panel,
+            'p',
+            'morph-note',
+            `词界不明确，按单字解析：${conversion.units.map(item => item.latin).join(' + ')}`,
+        )
+        return
+    }
+    const directFitenka = conversion?.candidate && ['glyph', 'notation'].includes(conversion.source)
+    const directOrthography = directFitenka || Boolean(
+        conversion?.candidate && conversion.source === 'hanivako',
+    )
     const analysisWord = conversion?.latin || keyword
-    const result = SenivaMorphology.analyze(analysisWord, getMorphologyEntries())
+    const result = directOrthography
+        ? {
+            valid: true,
+            exact: conversion.exact,
+            properNoun: directFitenka
+                ? conversion.notation.startsWith('·')
+                : conversion.input.startsWith('・'),
+            candidates: [conversion.candidate],
+        }
+        : SenivaMorphology.analyze(analysisWord, getMorphologyEntries())
     if (!keyword || !result.valid || result.exact) {
         panel.classList.add('hidden')
         return
@@ -284,11 +329,39 @@ function renderMorphologyAnalysis(keyword, exactFound, conversion, fitenkaMaps) 
     }
 
     if (result.properNoun) {
-        appendText(panel, 'p', 'morph-note', '大写开头，是专有名词。')
+        appendText(
+            panel,
+            'p',
+            'morph-note',
+            directOrthography ? '开头有专名标记，是专有名词。' : '大写开头，是专有名词。',
+        )
     }
 
     if (!result.candidates.length) {
-        appendText(panel, 'p', 'morph-empty', '未找到拆分。')
+        appendText(panel, 'p', 'morph-empty', '未找到拆分。可能是音译词。')
+        const phoneticFitenka = SenivaMorphology.phoneticFitenka(
+            analysisWord,
+            result.properNoun,
+        )
+        const phoneticHanivako = SenivaMorphology.phoneticHanivako(
+            analysisWord,
+            result.properNoun,
+        )
+        if (phoneticFitenka) {
+            const fitenkaLine = document.createElement('div')
+            fitenkaLine.className = 'morph-fitenka-line'
+            appendText(fitenkaLine, 'span', 'morph-script-label', '特正文：')
+            appendFitenka(fitenkaLine, phoneticFitenka, fitenkaMaps.tokenToGlyph)
+            appendText(fitenkaLine, 'span', 'morph-fitenka-notation', `（${phoneticFitenka}）`)
+            panel.appendChild(fitenkaLine)
+        }
+        if (phoneticHanivako) {
+            const hanivakoLine = document.createElement('div')
+            hanivakoLine.className = 'morph-hanivako'
+            appendText(hanivakoLine, 'span', 'morph-script-label', '全汉帜文：')
+            appendText(hanivakoLine, 'span', 'morph-hanivako-text', phoneticHanivako)
+            panel.appendChild(hanivakoLine)
+        }
     } else {
         result.candidates.forEach((candidate, candidateIndex) => {
             const candidateElement = document.createElement('div')

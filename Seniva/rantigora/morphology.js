@@ -113,10 +113,152 @@
             .replace(/’/g, "'")
             .replace(/\s+/g, '')
         if (!result) return ''
+        // · and ˙ are always standalone Fitenka characters.  Canonicalize
+        // optional separators on both sides; `-` is independently tokenized
+        // by the notation parser below.
+        result = result
+            .replace(/_?([·˙])_?/g, '_$1_')
+            .replace(/^_+|_+$/g, '')
         // The rendered dictionary writes the no-vowel mark as its own glyph
         // (`df_.`), while source Ftnk fields write it directly after the root
         // (`df.`).  Morphology uses one canonical spelling for both.
         return result.replace(/_+\./g, '.').replace(/__+/g, '_')
+    }
+
+    const PHONETIC_VOWELS = new Set(['i', 'e', 'a', 'o', 'u', 'y', 'w'])
+    const PHONETIC_MULTIGRAPHS = ['nq', 'dc', 'xz']
+    const PHONETIC_HANIVAKO = {
+        i: '之', e: '兮', a: '也', o: '乎', u: '然', q: '呵', h: '在',
+        p: '既', b: '依', t: '尒', d: '此', k: '至', g: '是', c: '豈',
+        j: '而', s: '與', z: '自', f: '向', v: '且', m: '但', n: '無',
+        l: '其', r: '由', y: '吁', w: '帀', nq: '兀', dc: '㞢', x: '氙', xz: '俟',
+    }
+
+    function phoneticTokens(word) {
+        const source = String(word || '').toLocaleLowerCase('en-US').normalize('NFD')
+        const tokens = []
+        for (let index = 0; index < source.length;) {
+            const character = source[index]
+            if (/\p{M}/u.test(character)) {
+                if (character === '\u0301' && tokens.length) tokens[tokens.length - 1].accent = true
+                index += 1
+                continue
+            }
+            const multigraph = PHONETIC_MULTIGRAPHS.find(value => source.startsWith(value, index))
+            if (multigraph) {
+                tokens.push({ token: multigraph, accent: false })
+                index += multigraph.length
+            } else if (/[a-z]/u.test(character)) {
+                tokens.push({ token: character, accent: false })
+                index += 1
+            } else {
+                index += 1
+            }
+        }
+        return tokens
+    }
+
+    function phoneticSyllables(word) {
+        const tokens = phoneticTokens(word)
+        const nuclei = tokens.flatMap((item, index) => PHONETIC_VOWELS.has(item.token) ? [index] : [])
+        if (!nuclei.length) return tokens.length ? [tokens] : []
+        const boundaries = [0]
+        for (let index = 0; index < nuclei.length - 1; index += 1) {
+            const left = nuclei[index]
+            const right = nuclei[index + 1]
+            boundaries.push(left + 1 + Math.floor((right - left - 1) / 2))
+        }
+        boundaries.push(tokens.length)
+        return boundaries.slice(0, -1).map((start, index) => tokens.slice(start, boundaries[index + 1]))
+    }
+
+    function phoneticFitenka(value, properNoun = false) {
+        return String(value || '').split('-').filter(Boolean).map(part => {
+            const units = phoneticSyllables(part).map(original => {
+                const syllable = original[0] && PHONETIC_VOWELS.has(original[0].token)
+                    ? [{ token: 'q', accent: false }, ...original]
+                    : original
+                const text = syllable.map(item => PHONETIC_MULTIGRAPHS.includes(item.token)
+                    ? `${item.token[0].toUpperCase()}${item.token.slice(1)}`
+                    : item.token.toUpperCase()).join('')
+                return text + (syllable.some(item => item.accent) ? "'" : '')
+            })
+            return `${properNoun ? '·' : ''}${units.join('_')}`
+        }).join('_-')
+    }
+
+    function phoneticHanivako(value, properNoun = false) {
+        return String(value || '').split('-').filter(Boolean).map(part => {
+            const tokens = phoneticTokens(part)
+            let text = properNoun ? '・' : ''
+            for (const item of tokens) {
+                text += PHONETIC_HANIVAKO[item.token] || item.token
+                if (item.accent) text += '哉'
+            }
+            if (tokens.length && !PHONETIC_VOWELS.has(tokens[tokens.length - 1].token)) text += '矣'
+            return text
+        }).join('-')
+    }
+
+    function addAcuteToLastVowel(value) {
+        const characters = [...String(value || '')]
+        for (let index = characters.length - 1; index >= 0; index -= 1) {
+            if (!PHONETIC_VOWELS.has(characters[index].toLocaleLowerCase('en-US'))) continue
+            characters[index] = `${characters[index]}\u0301`.normalize('NFC')
+            break
+        }
+        return characters.join('')
+    }
+
+    function phoneticFitenkaToLatin(value) {
+        const normalized = normalizeFitenka(value)
+        if (!normalized) return ''
+        const properNoun = normalized.startsWith('·')
+        const input = properNoun ? normalized.slice(1).replace(/^_+/, '') : normalized
+        const words = input.split(/_?\-_?/).filter(Boolean).map(rawWord => {
+            const word = rawWord.replace(/^·_?/, '')
+            let latin = ''
+            for (const rawUnit of word.split('_').filter(Boolean)) {
+                if (rawUnit === "'") {
+                    latin = addAcuteToLastVowel(latin)
+                    continue
+                }
+                const stressed = rawUnit.endsWith("'")
+                let unit = stressed ? rawUnit.slice(0, -1) : rawUnit
+                unit = unit.toLocaleLowerCase('en-US')
+                if (/^q[ieaouyw]/.test(unit)) unit = unit.slice(1)
+                latin += unit
+                if (stressed) latin = addAcuteToLastVowel(latin)
+            }
+            return markProperLatin(latin, properNoun)
+        })
+        return words.join('-')
+    }
+
+    const PHONETIC_HANIVAKO_REVERSE = Object.fromEntries(
+        Object.entries(PHONETIC_HANIVAKO).map(([latin, han]) => [han, latin]),
+    )
+
+    function phoneticHanivakoToLatin(value) {
+        const normalized = normalizeHanivako(value)
+        if (!normalized) return ''
+        const properNoun = normalized.startsWith('・')
+        const words = normalized.split('-').filter(Boolean).map(rawWord => {
+            const word = rawWord.replace(/^・/, '').replace(/矣$/, '')
+            let latin = ''
+            for (const character of word) {
+                if (character === '哉') {
+                    latin = addAcuteToLastVowel(latin)
+                } else if (PHONETIC_HANIVAKO_REVERSE[character]) {
+                    latin += PHONETIC_HANIVAKO_REVERSE[character]
+                } else {
+                    return ''
+                }
+            }
+            return markProperLatin(latin, properNoun)
+        })
+        if (words.some(word => !word)) return ''
+        return words.join('-')
     }
 
     function primaryFitenka(entry) {
@@ -595,12 +737,35 @@
         return needsBareNounStem ? entry.key.slice(0, -1) : entry.key
     }
 
-    function latinFromHanivakoPath(path) {
-        return path.map((entry, index) => romanSurface(
-            entry,
-            path[index + 1],
-            path.length === 1,
-        )).join('')
+    function latinFromHanivakoPath(path, lexicon) {
+        const segments = [[]]
+        for (const entry of path) {
+            if (entry.key === '-i-') {
+                segments.push([])
+            } else {
+                segments[segments.length - 1].push(entry)
+            }
+        }
+
+        return segments.map((segment, segmentIndex) => {
+            const hanivako = segment.map(entry => normalizeHanivako(entry.hanivako)).join('')
+            const attested = [...lexicon.values()]
+                .filter(entry => !isAffixEntry(entry)
+                    && normalizeHanivako(entry.hanivako) === hanivako)
+                .sort((left, right) => right.key.length - left.key.length)[0]
+            let latin = attested
+                ? attested.key
+                : segment.map((entry, index) => romanSurface(
+                    entry,
+                    segment[index + 1],
+                    segment.length === 1,
+                )).join('')
+            const hasFollowingSegment = segmentIndex < segments.length - 1
+            if (hasFollowingSegment && hasPartOfSpeech(attested, 'Noun') && /[eao]$/.test(latin)) {
+                latin = latin.slice(0, -1)
+            }
+            return `${latin}${hasFollowingSegment ? 'i' : ''}`
+        }).join('')
     }
 
     function isRestrictedShortEntry(entry) {
@@ -610,6 +775,8 @@
 
     function isAllowedHanivakoPath(path) {
         return path.every((entry, index) => {
+            if (['-i', '-e', '-a', '-o', '-u', '-n', '-un'].includes(entry.key)
+                && index < path.length - 1) return false
             if (!RESTRICTED_SINGLE_LETTER_AFFIXES.has(entry.key)) return true
             const previousIsSingle = index > 0 && isRestrictedShortEntry(path[index - 1])
             const nextIsSingle = index + 1 < path.length && isRestrictedShortEntry(path[index + 1])
@@ -619,12 +786,71 @@
         })
     }
 
+    function hanivakoPathComponents(path) {
+        return path.map((entry, index) => {
+            const key = entry.key
+            if (key === '-i-') return entryComponent(entry, 'linker')
+            if (key.endsWith('-') && !key.startsWith('-')) {
+                return entryComponent(entry, 'prefix')
+            }
+            if (key.startsWith('-') && key.endsWith('-')) {
+                return entryComponent(entry, 'suffix')
+            }
+            if (key === '-e' || key === '-a' || key === '-o') {
+                return entryComponent(entry, 'noun-ending')
+            }
+            if (key === '-u') return entryComponent(entry, 'adverb-ending')
+            if (key === '-i') return entryComponent(entry, 'gerund-ending')
+            if (key === '-n') return entryComponent(entry, 'general-ending')
+
+            const nextEntry = path[index + 1]
+            const nounStem = hasPartOfSpeech(entry, 'Noun')
+                && /[eao]$/.test(key)
+                && nextEntry?.key.startsWith('-')
+                && nextEntry.key !== '-n'
+            return entryComponent(
+                entry,
+                nounStem ? 'noun-stem' : 'root',
+                nounStem ? key.slice(0, -1) : entry.label,
+            )
+        })
+    }
+
+    function directHanivakoCandidate(path, markedInput, lexicon, latin, properNoun) {
+        const components = hanivakoPathComponents(path)
+        const candidate = { components }
+        const contentComponents = components.filter(component => component.role !== 'linker')
+        const fitenka = candidateFitenka(candidate, lexicon, normalizeWord(latin))
+        return {
+            kind: 'hanivako-direct',
+            components,
+            notesZh: [],
+            summaryZh: contentComponents
+                .map(component => component.glossZh?.filter(Boolean).join('、'))
+                .filter(Boolean)
+                .join(' + '),
+            summaryEn: contentComponents
+                .map(component => component.glossEn?.filter(Boolean).join('; '))
+                .filter(Boolean)
+                .join(' + '),
+            // Preserve the searched Hanivako exactly instead of regenerating
+            // it from a Latin hypothesis.
+            hanivako: markedInput,
+            fitenka: properNoun && fitenka && !fitenka.startsWith('·')
+                ? `·_${fitenka}`
+                : fitenka,
+        }
+    }
+
     function fromHanivako(rawValue, entries) {
         const markedInput = normalizeHanivako(rawValue)
         if (!markedInput) return null
         const properNoun = markedInput.startsWith('・')
         const input = properNoun ? markedInput.slice(1) : markedInput
         if (!input) return null
+        // 矣 marks a consonant with no following vowel.  It must disappear
+        // when a vowel-bearing grammatical marker follows it.
+        if (/矣[之兮也乎然]/u.test(input)) return null
         const lexicon = entries instanceof Map ? entries : makeLexicon(entries)
         const hanivakoEntries = [...lexicon.values()].filter(entry => entry.hanivako)
         const directEntries = hanivakoEntries
@@ -632,8 +858,8 @@
             .sort((left, right) => Number(isAffixEntry(left)) - Number(isAffixEntry(right)))
         if (directEntries.length) {
             return {
-                input,
-                latin: directEntries[0].key,
+                input: markedInput,
+                latin: markProperLatin(directEntries[0].key, properNoun),
                 parts: [directEntries[0].key],
                 exact: true,
             }
@@ -689,43 +915,38 @@
             .sort((left, right) => right.score - left.score)
             .slice(0, 80)) {
             if (!isAllowedHanivakoPath(path.entries)) continue
-            const latin = latinFromHanivakoPath(path.entries)
-            const previous = assembled.get(latin)
+            const latin = latinFromHanivakoPath(path.entries, lexicon)
+            const signature = `${latin}|${path.entries.map(entry => entry.key).join('|')}`
+            const previous = assembled.get(signature)
             if (!latin || (previous && previous.score >= path.score)) continue
-            assembled.set(latin, { latin, path: path.entries, score: path.score })
+            assembled.set(signature, { latin, path: path.entries, score: path.score })
         }
 
         const evaluated = [...assembled.values()]
-            .sort((left, right) => right.score - left.score)
-            .slice(0, 16)
             .map(item => {
-                const latin = markProperLatin(item.latin, properNoun)
-                const result = analyze(latin, lexicon)
-                const forwardMatch = result.candidates.some(candidate => candidate.hanivako === markedInput)
                 const linkerScore = item.path.reduce((score, entry, index) => {
                     if (entry.key === '-i-' && index > 0 && index < item.path.length - 1) return score + 20
                     if (entry.key === '-i' && index < item.path.length - 1) return score - 20
                     return score
                 }, 0)
+                const structureScore = item.path.reduce((score, entry) => (
+                    score + (isAffixEntry(entry) ? 12 : 2)
+                ), 0)
                 return {
                     ...item,
-                    validAnalysis: Boolean(result.exact || forwardMatch),
-                    score: item.score
-                        + linkerScore
-                        + (result.exact ? 1000 : 0)
-                        + (result.candidates.length ? 150 : 0)
-                        + (forwardMatch ? 500 : 0),
+                    score: item.score + linkerScore + structureScore,
                 }
             })
-            .filter(item => item.validAnalysis)
             .sort((left, right) => right.score - left.score)
         if (!evaluated.length) return null
         const best = evaluated[0]
+        const latin = markProperLatin(best.latin, properNoun)
         return {
             input: markedInput,
-            latin: markProperLatin(best.latin, properNoun),
+            latin,
             parts: best.path.map(entry => entry.key),
             exact: Boolean(lexicon.get(best.latin)),
+            candidate: directHanivakoCandidate(best.path, markedInput, lexicon, latin, properNoun),
         }
     }
 
@@ -822,6 +1043,14 @@
             unit = unit.slice(0, -1)
             linker = true
         }
+        const attestedForms = new Set()
+        for (const entry of lexicon.values()) {
+            if (!entry.fitenka.some(value => stripFitenkaNoVowel(value) === unit)) continue
+            attestedForms.add(entry.key)
+            if (hasPartOfSpeech(entry, 'Noun') && /[eao]$/.test(entry.key)) {
+                attestedForms.add(entry.key.slice(0, -1))
+            }
+        }
         const endingOptions = [{ unit, ending: '', score: 0 }]
         const last = unit.slice(-1)
         if ('eaou'.includes(last)) {
@@ -855,20 +1084,47 @@
                             const suffixes = suffixPath.entries
                                 .map(entry => entry.key.replace(/-/g, ''))
                                 .join('')
-                            const inferredEndings = endingOption.ending
-                                ? [endingOption.ending]
-                                : suffixPath.entries.length ? ['', 'e', 'a', 'o'] : ['']
+                            // A following vowel-initial affix (the compound
+                            // linker -i- here) attaches to the consonant-final
+                            // stem.  Do not restore an omitted noun ending
+                            // between the stem/derivational suffix and linker.
+                            const inferredEndings = linker
+                                ? ['']
+                                : endingOption.ending
+                                    ? [endingOption.ending]
+                                    : suffixPath.entries.length ? ['', 'e', 'a', 'o'] : ['']
                             for (const ending of inferredEndings) {
                                 const latin = `${prefixes}${base}${suffixes}${ending}`
+                                const rootRole = root.stem ? 'noun-stem' : 'root'
+                                const components = [
+                                    ...prefixPath.entries.map(entry => entryComponent(entry, 'prefix')),
+                                    entryComponent(root.entry, rootRole, rootRole === 'noun-stem'
+                                        ? root.entry.key.slice(0, -1)
+                                        : root.entry.label),
+                                    ...suffixPath.entries.map(entry => entryComponent(entry, 'suffix')),
+                                ]
+                                if (ending) {
+                                    const role = ending === 'u'
+                                        ? 'adverb-ending'
+                                        : ending === 'i' ? 'gerund-ending' : 'noun-ending'
+                                    components.push(endingComponent(
+                                        lexicon,
+                                        ending,
+                                        role,
+                                        '词尾',
+                                        'ending',
+                                    ))
+                                }
                                 results.push({
                                     latin,
                                     linker,
+                                    components,
                                     score: root.score
                                         + prefixPath.score
                                         + suffixPath.score
                                         + endingOption.score
-                                        + (ending ? 8 : 0)
                                         + (lexicon.has(latin) ? 100 : 0)
+                                        + (attestedForms.has(latin) ? 150 : 0)
                                         + (alternating ? 15 : 0),
                                 })
                             }
@@ -899,7 +1155,7 @@
         if (generalNoun) rawUnits.pop()
         if (!rawUnits.length) return []
 
-        let paths = [{ latin: '', score: 0 }]
+        let paths = [{ latin: '', components: [], score: 0 }]
         rawUnits.forEach((unit, index) => {
             if (unit === '.') return
             const continuation = index < rawUnits.length - 1
@@ -914,8 +1170,20 @@
             const nextPaths = []
             for (const path of paths) {
                 for (const candidate of unitCandidates) {
+                    // A compound boundary is explicit in Fitenka: every
+                    // non-final root unit carries the linker i.  Never invent
+                    // -i- merely because two encoded characters are adjacent.
+                    if (continuation && !candidate.linker) continue
+                    const linkerComponent = path.components.length
+                        ? [grammarComponent('-i-', 'linker', '-i-', '连接复合词', 'compound linker')]
+                        : []
                     nextPaths.push({
                         latin: `${path.latin}${path.latin ? 'i' : ''}${candidate.latin}`,
+                        components: [
+                            ...path.components,
+                            ...linkerComponent,
+                            ...candidate.components,
+                        ],
                         score: path.score + candidate.score + (candidate.linker ? 20 : 0),
                     })
                 }
@@ -925,16 +1193,49 @@
                 .slice(0, 120)
         })
         if (generalNoun) {
-            paths = paths.map(path => ({ ...path, latin: `${path.latin}n` }))
+            paths = paths.map(path => ({
+                ...path,
+                latin: `${path.latin}n`,
+                components: [
+                    ...path.components,
+                    endingComponent(lexicon, 'n', 'general-ending', '一般名词标志', 'general noun ending'),
+                ],
+            }))
         }
         return paths
+    }
+
+    function directFitenkaCandidate(path, notation, properNoun) {
+        const candidate = { components: path.components }
+        const hanivako = candidateHanivako(candidate)
+        const contentComponents = path.components.filter(component => component.role !== 'linker')
+        return {
+            kind: 'fitenka-direct',
+            score: path.score,
+            components: path.components,
+            notesZh: [],
+            summaryZh: contentComponents
+                .map(component => component.glossZh?.filter(Boolean).join('、'))
+                .filter(Boolean)
+                .join(' + '),
+            summaryEn: contentComponents
+                .map(component => component.glossEn?.filter(Boolean).join('; '))
+                .filter(Boolean)
+                .join(' + '),
+            hanivako: properNoun && hanivako && !hanivako.startsWith('・')
+                ? `・${hanivako}`
+                : hanivako,
+            // Preserve the searched Fitenka exactly.  The direct structural
+            // analysis must never regenerate it through a Latin hypothesis.
+            fitenka: notation,
+        }
     }
 
     function fromFitenka(rawValue, entries) {
         const markedInput = normalizeFitenka(rawValue)
         if (!markedInput) return null
         const properNoun = markedInput.startsWith('·')
-        const input = properNoun ? markedInput.slice(1) : markedInput
+        const input = properNoun ? markedInput.slice(1).replace(/^_+/, '') : markedInput
         if (!input) return null
         const lexicon = entries instanceof Map ? entries : makeLexicon(entries)
         const directEntries = [...lexicon.values()]
@@ -942,15 +1243,35 @@
             .sort((left, right) => Number(isAffixEntry(left)) - Number(isAffixEntry(right)))
         if (directEntries.length) {
             return {
-                input,
-                notation: input,
-                latin: directEntries[0].key,
+                input: markedInput,
+                notation: markedInput,
+                latin: markProperLatin(directEntries[0].key, properNoun),
                 exact: true,
             }
         }
 
+        const adjacentUnits = input.split('_').filter(Boolean)
+        const unclearBoundary = adjacentUnits.length > 1
+            && adjacentUnits.slice(0, -1).some(unit => !stripFitenkaNoVowel(unit).endsWith('i'))
+        if (unclearBoundary) {
+            const unitResults = adjacentUnits.map(unit => decodeFitenkaWord(unit, lexicon)[0] || null)
+            if (unitResults.every(Boolean)) {
+                return {
+                    input: markedInput,
+                    notation: markedInput,
+                    latin: unitResults.map(item => item.latin).join(' '),
+                    units: unitResults.map((item, index) => ({
+                        notation: adjacentUnits[index],
+                        latin: item.latin,
+                    })),
+                    segmented: true,
+                    exact: false,
+                }
+            }
+        }
+
         const wordParts = input.split('-')
-        let paths = [{ latin: '', score: 0 }]
+        let paths = [{ latin: '', components: [], score: 0 }]
         for (const wordPart of wordParts) {
             const decoded = decodeFitenkaWord(wordPart, lexicon)
             const nextPaths = []
@@ -958,6 +1279,13 @@
                 for (const item of decoded) {
                     nextPaths.push({
                         latin: `${path.latin}${path.latin ? '-' : ''}${item.latin}`,
+                        components: [
+                            ...path.components,
+                            ...(path.components.length
+                                ? [grammarComponent('-', 'hyphen', null, '', '')]
+                                : []),
+                            ...item.components,
+                        ],
                         score: path.score + item.score,
                     })
                 }
@@ -966,29 +1294,20 @@
         }
 
         const evaluated = paths
-            .map(path => {
-                const latin = markProperLatin(path.latin, properNoun)
-                const result = analyze(latin, lexicon)
-                const forwardMatch = result.candidates.some(candidate => (
-                    normalizeFitenka(candidate.fitenka) === markedInput
-                ))
-                return {
-                    ...path,
-                    valid: Boolean(result.exact || forwardMatch),
-                    score: path.score
-                        + (result.exact ? 1000 : 0)
-                        + (forwardMatch ? 500 : 0)
-                        + (result.candidates.length ? 100 : 0),
-                }
-            })
-            .filter(item => item.valid)
+            .map(path => ({
+                ...path,
+                score: path.score + (lexicon.has(path.latin) ? 1000 : 0),
+            }))
+            .filter(item => item.components.length)
             .sort((left, right) => right.score - left.score)
         if (!evaluated.length) return null
+        const best = evaluated[0]
         return {
             input: markedInput,
             notation: markedInput,
-            latin: markProperLatin(evaluated[0].latin, properNoun),
-            exact: Boolean(lexicon.get(evaluated[0].latin)),
+            latin: markProperLatin(best.latin, properNoun),
+            exact: Boolean(lexicon.get(best.latin)),
+            candidate: directFitenkaCandidate(best, markedInput, properNoun),
         }
     }
 
@@ -1041,6 +1360,8 @@
             for (const unit of hyphenPart.split('_').filter(Boolean)) {
                 if (tokenToGlyph.has(unit)) {
                     tokens.push(unit)
+                } else if (unit !== "'" && unit.endsWith("'")) {
+                    tokens.push(unit.slice(0, -1), "'")
                 } else if (unit !== '...' && unit.endsWith('.')) {
                     tokens.push(unit.slice(0, -1), '.')
                 } else {
@@ -1247,5 +1568,9 @@
         normalizeHanivako,
         normalizeWord,
         parseFitenkaNam,
+        phoneticFitenka,
+        phoneticFitenkaToLatin,
+        phoneticHanivako,
+        phoneticHanivakoToLatin,
     }
 })

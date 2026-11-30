@@ -6,6 +6,10 @@ const {
     fitenkaGlyphsToNotation,
     fitenkaNotationUnits,
     fitenkaNotationToGlyphs,
+    phoneticFitenka,
+    phoneticFitenkaToLatin,
+    phoneticHanivako,
+    phoneticHanivakoToLatin,
     fromFitenka,
     fromHanivako,
     parseFitenkaNam,
@@ -44,9 +48,35 @@ const entries = [
     { key: 'duf', label: 'duf', glossZh: ['假装'], glossEn: ['pretend'], pos: ['动词 Verb'], hanivako: '僞矣', fitenka: 'df.' },
     { key: 'haf', label: 'haf', glossZh: ['说'], glossEn: ['say'], pos: ['动词 Verb'], hanivako: '言', fitenka: 'hf' },
     { key: 'fos', label: 'fos', glossZh: ['浸泡，淹没'], glossEn: ['soak, immerse'], pos: ['动词 Verb'], hanivako: '水矣', fitenka: 'fs.' },
+    { key: 'fosa', label: 'fosa', glossZh: ['水体'], glossEn: ['water body'], pos: ['名词 Noun'], hanivako: '水也', fitenka: 'fsa' },
     { key: '-as-', label: '-as-', glossZh: ['富有……的，被……的'], glossEn: ['rich in'], pos: ['词缀 Affix'], hanivako: '焉', fitenka: '`s' },
+    { key: 'fosase', label: 'fosase', glossZh: ['湿的'], glossEn: ['wet'], pos: ['名词 Noun'], hanivako: '水焉', fitenka: 'fs`s' },
     { key: 'buna', label: 'buna', glossZh: ['边缘，岸'], glossEn: ['edge, shore'], pos: ['名词 Noun'], hanivako: '邊也', fitenka: 'bna' },
+    { key: 'kase', label: 'kase', glossZh: ['箱'], glossEn: ['box'], pos: ['名词 Noun'], fitenka: 'ks' },
+    { key: 'veka', label: 'veka', glossZh: ['周'], glossEn: ['week'], pos: ['名词 Noun'], fitenka: 'vka' },
 ]
+
+assert.equal(phoneticFitenka('Ingland', true), '·QIN_GLAND')
+assert.equal(phoneticHanivako('Ingland', true), '・之無是其也無此矣')
+assert.equal(phoneticFitenka('Giné-Bisáv', true), "·GI_NE'_-·BI_SAV'")
+assert.equal(phoneticHanivako('Giné-Bisáv', true), '・是之無兮哉-・依之與也哉且矣')
+assert.equal(phoneticFitenka('Enqals', true), '·QE_NqALS')
+assert.equal(phoneticHanivako('Enqals', true), '・兮兀也其與矣')
+assert.equal(phoneticFitenka('Cunqcínq', true), "·CUNq_CINq'")
+assert.equal(phoneticHanivako('Cunqcínq', true), '・豈然兀豈之哉兀矣')
+assert.equal(phoneticFitenkaToLatin('·PAR_TI_ZAN'), 'Partizan')
+assert.equal(phoneticFitenkaToLatin("·PA_NA_MA'"), 'Panamá')
+assert.equal(phoneticFitenkaToLatin("·GI_NE'_-·BI_SAV'"), 'Giné-Bisáv')
+assert.deepEqual(
+    fitenkaNotationUnits("·GI_NE'_-·BI_SAV'", new Map())
+        .map(unit => unit.notation),
+    ['·', 'GI', 'NE', "'", '-', '·', 'BI', 'SAV', "'"],
+)
+assert.deepEqual(
+    fitenkaNotationUnits('AA·BB˙CC-DD', new Map()).map(unit => unit.notation),
+    ['AA', '·', 'BB', '˙', 'CC', '-', 'DD'],
+)
+assert.equal(phoneticHanivakoToLatin('・既也由尒之自也無矣'), 'Partizan')
 
 function lookups(word) {
     return analyze(word, entries).candidates[0].components.map(component => component.lookup)
@@ -68,9 +98,9 @@ assert.deepEqual(
 assert.equal(analyze('Kubitirezova', entries).candidates[0].hanivako, '・至爲之草衆')
 assert.equal(detailedCompound.hanivako, '・至爲之草衆也')
 assert.equal(analyze('Raviploda', entries).candidates[0].hanivako, '・圓之園')
-assert.equal(analyze('Raviploda', entries).candidates[0].fitenka, "·rvi_pl'd")
-assert.equal(analyze('Kubitirezova', entries).candidates[0].fitenka, '·k`bti_rz`v')
-assert.equal(detailedCompound.fitenka, '·k`bti_rz`v')
+assert.equal(analyze('Raviploda', entries).candidates[0].fitenka, "·_rvi_pl'd")
+assert.equal(analyze('Kubitirezova', entries).candidates[0].fitenka, '·_k`bti_rz`v')
+assert.equal(detailedCompound.fitenka, '·_k`bti_rz`v')
 assert.equal(
     fromHanivako('至爲之草衆', entries).latin,
     'kubitirezova',
@@ -80,6 +110,13 @@ assert.equal(
     'kubitirezova',
 )
 assert.equal(fromHanivako('・至爲之草衆', entries).latin, 'Kubitirezova')
+assert.equal(fromHanivako('・至爲之草衆', entries).candidate.hanivako, '・至爲之草衆')
+assert.deepEqual(
+    fromHanivako('・水焉之邊也', entries).candidate.components.map(component => component.lookup),
+    ['fos', '-as-', '-i-', 'buna'],
+)
+assert.equal(fromHanivako('・水焉之邊也', entries).latin, 'Fosasibuna')
+assert.equal(fromHanivako('・水焉之邊也', entries).candidate.hanivako, '・水焉之邊也')
 assert.equal(analyze('ziploda', entries).candidates.length, 0)
 assert.equal(analyze('hiploda', entries).candidates.length, 0)
 assert.equal(analyze('zuiploda', entries).candidates.length, 0)
@@ -96,25 +133,55 @@ assert.equal(analyze('dufihaf', entries).candidates[0].fitenka, 'dfi_hf')
 assert.equal(analyze('nocu', entries).candidates[0].fitenka, 'ncu')
 assert.equal(fromFitenka("rvi_pl'd", entries).latin, 'raviploda')
 assert.equal(fromFitenka('k`bti_rz`v', entries).latin, 'kubitirezova')
-assert.equal(fromFitenka('·k`bti_rz`v', entries).latin, 'Kubitirezova')
+assert.equal(fromFitenka('·_k`bti_rz`v', entries).latin, 'Kubitirezova')
 assert.equal(fromFitenka('dfi_hf', entries).latin, 'dufihaf')
 assert.equal(fromFitenka('ncu', entries).latin, 'nocu')
-assert.equal(analyze('Fosasibuna', entries).candidates[0].fitenka, '·fs`si_bna')
+assert.equal(analyze('Fosasibuna', entries).candidates[0].fitenka, '·_fs`si_bna')
 assert.equal(analyze('Fosasibuna', entries).candidates[0].hanivako, '・水焉之邊也')
+assert.equal(fromFitenka('·_fs`si_bna', entries).latin, 'Fosasibuna')
+assert.equal(fromFitenka('·_fsa', entries).latin, 'Fosa')
+assert.equal(fromFitenka('·_fs`si_bna', entries).candidate.fitenka, '·_fs`si_bna')
+assert.deepEqual(
+    fromFitenka('·_fs`si_bna', entries).candidate.components.map(component => component.lookup),
+    ['fos', '-as-', '-i-', 'buna'],
+)
 assert.equal(analyze('gikun', entries).candidates[0].fitenka, 'gku`n')
 assert.equal(fromFitenka('gku`n', entries).latin, 'gikun')
 assert.equal(analyze('plodan', entries).candidates[0].fitenka, "pl'd_N")
 assert.equal(fromFitenka("pl'd_N", entries).latin, 'plodan')
+const unclearWords = fromFitenka("ksu`n_vka", entries)
+assert.equal(unclearWords.segmented, true)
+assert.equal(unclearWords.latin, 'kasun veka')
+assert.deepEqual(unclearWords.units.map(item => item.latin), ['kasun', 'veka'])
 
 const fitenkaMap = parseFitenkaNam([
     '0xF0001 .',
+    '0xF0002 ·',
+    '0xF0003 ˙',
     '0xF000B -',
+    '0xF000C QI',
+    '0xF000D TAL',
+    '0xF000E JA',
     '0xF0100 df',
     '0xF0101 dfi',
     '0xF0102 hf',
     '0xF0103 hca',
     '0xF0104 td',
 ].join('\n'))
+assert.deepEqual(
+    fitenkaNotationUnits('·QI_TAL_JA', fitenkaMap.tokenToGlyph)
+        .map(unit => unit.notation),
+    ['·', 'QI', 'TAL', 'JA'],
+)
+assert.equal(
+    fitenkaNotationToGlyphs('·QI_TAL_JA', fitenkaMap.tokenToGlyph),
+    fitenkaNotationToGlyphs('·_QI_TAL_JA', fitenkaMap.tokenToGlyph),
+)
+assert.deepEqual(
+    fitenkaNotationUnits('˙QI_TAL', fitenkaMap.tokenToGlyph)
+        .map(unit => unit.notation),
+    ['˙', 'QI', 'TAL'],
+)
 assert.equal(
     fitenkaGlyphsToNotation('\u{F0100}\u{F0001}', fitenkaMap.glyphToToken),
     'df.',
@@ -153,6 +220,30 @@ assert.deepEqual(
 
 const realFitenkaMap = parseFitenkaNam(
     fs.readFileSync(path.join(__dirname, 'Fitenka.nam'), 'utf8'),
+)
+const phoneticPartizan = '\u{F0002}\u{F0555}\u{F006F}\u{F0556}'
+const phoneticPartizanNotation = fitenkaGlyphsToNotation(
+    phoneticPartizan,
+    realFitenkaMap.glyphToToken,
+)
+assert.equal(phoneticPartizanNotation, '·_PAR_TI_ZAN')
+assert.equal(phoneticFitenkaToLatin(phoneticPartizanNotation), 'Partizan')
+assert.deepEqual(
+    fitenkaNotationUnits("·PA_NA_MA'", realFitenkaMap.tokenToGlyph)
+        .map(unit => unit.notation),
+    ['·', 'PA', 'NA', 'MA', "'"],
+)
+const properFosasibunaGlyphs = '\u{F0002}\u{F0821}\u{F01B4}'
+assert.equal(
+    fitenkaGlyphsToNotation(properFosasibunaGlyphs, realFitenkaMap.glyphToToken),
+    '·_fs`si_bna',
+)
+assert.equal(
+    fromFitenka(
+        fitenkaGlyphsToNotation(properFosasibunaGlyphs, realFitenkaMap.glyphToToken),
+        entries,
+    ).latin,
+    'Fosasibuna',
 )
 for (const notation of ["rvi_pl'd", 'k`bti_rz`v', 'dfi_hf', '|vl', 'ncu', 'hca-td']) {
     const glyphs = fitenkaNotationToGlyphs(notation, realFitenkaMap.tokenToGlyph)
