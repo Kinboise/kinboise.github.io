@@ -1,6 +1,12 @@
 Seniva/gora/simplehttpserver.exe
 Seniva/rantigora/seniva-cute
+Seniva/rantigora/test_genAudio.py
+Seniva/rantigora/.wrangler
 Seniva/rantigora/.seniva-new-audio.txt
+Seniva/rantigora/.seniva-audio-state.json
+Seniva/rantigora/.seniva-audio-full-progress.json
+Seniva/rantigora/.seniva-r2-upload-progress.json
+Seniva/rantigora/__pycache__/
 __pycache__
 account.txt
 .vscode
