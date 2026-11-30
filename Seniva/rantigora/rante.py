@@ -135,13 +135,20 @@ for name in names:
     ftnkmap[tmp[1].strip('\n')] = (r'\U000' + tmp[0][2:]).encode('utf-8').decode('unicode_escape')
 
 def genFtnk(lat):
-    lat = re.split(r'(_|-)', lat)
+    # These marks are always independent characters, with or without `_`.
+    lat = re.split(r'(_|[·˙-])', lat)
     res = ''
     for word in lat:
         if word == '_':
             continue
         if word in ftnkmap:
             res += ftnkmap[word]
+        # In phonetic Fitenka the post-syllabic stress mark is an independent
+        # character even when the source notation omits the underscore
+        # (`MA'` is equivalent to `MA_'`).  Keep encoded structural units such
+        # as `pl'd` intact by checking the complete token first.
+        elif word.endswith("'") and word[:-1] in ftnkmap and "'" in ftnkmap:
+            res += ftnkmap[word[:-1]] + ftnkmap["'"]
     return res
 
 def genHnv1(lat):
