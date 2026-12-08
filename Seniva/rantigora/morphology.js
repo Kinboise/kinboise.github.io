@@ -40,6 +40,27 @@
         'ra-': 'ra`',
     }
     const RESTRICTED_SINGLE_LETTER_AFFIXES = new Set(['-i-', '-u', '-e', '-a', '-o'])
+    const NUMERAL_DIGITS = {
+        nu: '0', je: '1', be: '2', ko: '3', fa: '4', pu: '5',
+        re: '6', ca: '7', do: '8', za: '9', mo: '?',
+    }
+    const NUMERAL_OPERATORS = {
+        vi: ['.', '小数点', 'decimal point'],
+        ja: ['+', '加', 'plus'],
+        hi: ['-', '减或负号', 'minus'],
+        go: ['×', '乘', 'times'],
+        se: ['/', '除以', 'divided by'],
+        la: ['^', '乘方', 'to the power of'],
+        to: ['×10^', '乘以 10 的幂', 'times a power of 10'],
+    }
+    const NUMERAL_ENDINGS = {
+        n: ['quantity', '数量', 'quantity'],
+        ne: ['emphatic-quantity', '强调数量', 'emphatic quantity'],
+        no: ['number-name', '编号或数字名称', 'number name or label'],
+        na: ['ordinal', '序数', 'ordinal'],
+        ni: ['distributive', '分配副词', 'distributive adverb'],
+    }
+    const BINARY_NUMERAL_OPERATORS = new Set(['ja', 'hi', 'go', 'se', 'la'])
 
     function normalizeWord(value) {
         return String(value || '')
@@ -716,6 +737,129 @@
         return entry
             ? entryComponent(entry, role, key)
             : grammarComponent(key, role, key, fallbackZh, fallbackEn)
+    }
+
+    // Seniva English (2026), pp. 23–25. Parse the written expression without
+    // evaluating arbitrary arithmetic or losing precision in a numeric label.
+    function parseNumeralStem(stem) {
+        if (!stem || stem.length % 2) return null
+        const roots = stem.match(/../g)
+        let index = 0
+        let implicitOne = false
+
+        function readDigits() {
+            let digits = ''
+            while (Object.hasOwn(NUMERAL_DIGITS, roots[index])) {
+                digits += NUMERAL_DIGITS[roots[index]]
+                index += 1
+            }
+            return digits
+        }
+
+        function readSign() {
+            if (roots[index] !== 'hi') return ''
+            index += 1
+            return '-'
+        }
+
+        function readOperand() {
+            const sign = readSign()
+            let digits = readDigits()
+            if (!digits && roots[index] === 'to') {
+                digits = '1'
+                implicitOne = true
+            }
+            if (!digits) return null
+            if (roots[index] === 'vi') {
+                index += 1
+                const fraction = readDigits()
+                if (!fraction) return null
+                digits += `.${fraction}`
+            }
+            const mantissa = `${sign}${digits}`
+            if (roots[index] !== 'to') {
+                return { expression: mantissa, value: digits.includes('?') ? null : mantissa }
+            }
+            index += 1
+            const exponentSign = readSign()
+            const exponent = readDigits()
+            if (!exponent) return null
+            const expression = `${mantissa}×10^${exponentSign}${exponent}`
+            // Expand short integer powers for display, while retaining the
+            // exact expression for large, negative, or unspecified exponents.
+            const value = !exponentSign && /^\d+$/.test(digits) && /^\d{1,2}$/.test(exponent)
+                && Number(exponent) <= 32
+                ? `${sign}${digits}${'0'.repeat(Number(exponent))}` : null
+            return { expression, value }
+        }
+
+        let first
+        if (roots[0] === 'se') {
+            first = { expression: '1', value: '1' }
+            implicitOne = true
+        } else {
+            first = readOperand()
+        }
+        if (!first) return null
+        let { expression, value } = first
+        while (index < roots.length) {
+            const operator = roots[index]
+            if (!BINARY_NUMERAL_OPERATORS.has(operator)) return null
+            index += 1
+            const operand = readOperand()
+            if (!operand) return null
+            expression += NUMERAL_OPERATORS[operator][0] + operand.expression
+            value = null
+        }
+        return { roots, expression, value, implicitOne }
+    }
+
+    function analyzeNumeral(rawForm, lexicon) {
+        const form = normalizeWord(rawForm)
+        const operatorRoot = form.startsWith('-') && form.endsWith('-') ? form.slice(1, -1) : ''
+        if (Object.hasOwn(NUMERAL_OPERATORS, operatorRoot)) {
+            const [expression, zh, en] = NUMERAL_OPERATORS[operatorRoot]
+            const lookup = lexicon?.has(operatorRoot) ? operatorRoot : null
+            return {
+                kind: 'numeral', score: 1000,
+                components: [grammarComponent(form, 'numeral-operator', lookup, zh, en)],
+                numeral: { usage: 'operator', expression, value: null },
+                summaryZh: `${zh} ${expression}`,
+                summaryEn: `${en} ${expression}`,
+            }
+        }
+        const ending = form.match(/n[eoai]?$/)?.[0]
+        const markedStem = form.endsWith('-')
+        if (!ending && !markedStem) return null
+        const stem = form.slice(0, -(ending?.length || 1))
+        const parsed = parseNumeralStem(stem)
+        if (!parsed) return null
+        const { roots, expression, value, implicitOne } = parsed
+        const [usage, meaningZh, meaningEn] = markedStem
+            ? ['stem', '数词词干', 'numeral stem'] : NUMERAL_ENDINGS[ending]
+        const components = roots.map(root => {
+            const lookup = lexicon?.has(root) ? root : null
+            const operator = NUMERAL_OPERATORS[root]
+            if (operator) return grammarComponent(root, 'numeral-operator', lookup, operator[1], operator[2])
+            const digit = NUMERAL_DIGITS[root]
+            return grammarComponent(root, 'root', lookup, digit === '?' ? '某数' : digit, digit === '?' ? 'some' : digit)
+        })
+        if (ending) {
+            components.push(grammarComponent(`-${ending}`, 'numeral-ending', null, meaningZh, meaningEn))
+        }
+        const displayZh = value ?? (/^\d+\?$/.test(expression) ? `${expression.slice(0, -1)}0多` : expression)
+        const notesZh = []
+        if (implicitOne) notesZh.push('省略的分子或系数按 1 分析。')
+        if (expression.includes('?')) notesZh.push('mo 表示未指定的数位。')
+        return {
+            kind: 'numeral',
+            score: 1000,
+            components,
+            numeral: { usage, expression, value },
+            notesZh,
+            summaryZh: usage === 'number-name' ? `${displayZh}号（编号或数字名称）` : `${meaningZh} ${displayZh}`,
+            summaryEn: `${meaningEn}: ${value ?? expression}`,
+        }
     }
 
     function normalizeHanivako(value) {
@@ -1400,6 +1544,8 @@
         if (!result.valid) return result
 
         const candidates = []
+        const numeral = analyzeNumeral(normalized, lexicon)
+        if (numeral) candidates.push(numeral)
         const stemCandidates = analyzeStem(normalized, context, 0, new Set())
         candidates.push(...stemCandidates.filter(candidate => candidate.components.length > 1))
 
@@ -1556,6 +1702,7 @@
 
     return {
         analyze,
+        analyzeNumeral,
         candidateFitenka,
         candidateHanivako,
         fitenkaGlyphsToNotation,

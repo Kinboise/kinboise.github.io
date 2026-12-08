@@ -1,6 +1,8 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
+const vm = require('node:vm')
+const SenivaMorphology = require('./morphology.js')
 const {
     analyze,
     fitenkaGlyphsToNotation,
@@ -13,7 +15,7 @@ const {
     fromFitenka,
     fromHanivako,
     parseFitenkaNam,
-} = require('./morphology.js')
+} = SenivaMorphology
 
 const entries = [
     { key: 'rav', label: 'rav', glossZh: ['圆', '旋转'], glossEn: ['rotate'], pos: ['动词 Verb'], hanivako: '圓', fitenka: 'rv' },
@@ -268,4 +270,47 @@ assert.equal(imperfective.components[0].lookup, 'vel')
 assert.equal(imperfective.fitenka, '|vl')
 assert.equal(fromFitenka('|vl', entries).latin, 'vil')
 
-console.log('Morphology tests passed: Raviploda, bekusofe, nocu, vil, Kubitirezova, Devideriploda')
+const numeralCases = [
+    ['jen', 'quantity', '1', '1'],
+    ['bene', 'emphatic-quantity', '2', '2'],
+    ['jeno', 'number-name', '1', '1'],
+    ['bena', 'ordinal', '2', '2'],
+    ['beni', 'distributive', '2', '2'],
+    ['fado-', 'stem', '48', '48'],
+    ['konuzano', 'number-name', '309', '309'],
+    ['puberejeno', 'number-name', '5261', '5261'],
+    ['tobeno', 'number-name', '1×10^2', '100'],
+    ['catofano', 'number-name', '7×10^4', '70000'],
+    ['pumon', 'quantity', '5?', null],
+    ['jevireno', 'number-name', '1.6', '1.6'],
+    ['seben', 'quantity', '1/2', null],
+    ['jekosefano', 'number-name', '13/4', null],
+    ['revirekotohikofano', 'number-name', '6.63×10^-34', null],
+    ['jejaben', 'quantity', '1+2', null],
+    ['behijen', 'quantity', '2-1', null],
+    ['begokon', 'quantity', '2×3', null],
+    ['belakon', 'quantity', '2^3', null],
+    ['-go-', 'operator', '×', null],
+]
+for (const [form, usage, expression, value] of numeralCases) {
+    const candidate = analyze(form, entries).candidates[0]
+    assert.equal(candidate?.kind, 'numeral', form)
+    assert.deepEqual(candidate.numeral, { usage, expression, value }, form)
+}
+assert.deepEqual(
+    analyze('jeno', entries).candidates[0].components.map(component => component.display),
+    ['je', '-no'],
+)
+assert.match(analyze('jeno', entries).candidates[0].summaryZh, /1号/)
+for (const form of ['jevin', 'jegon', 'kotohon', 'jejezon', 'jenko']) {
+    assert.ok(!analyze(form, entries).candidates.some(candidate => candidate.kind === 'numeral'), form)
+}
+
+const lookupPage = { SenivaMorphology, window: { addEventListener() {} } }
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'lik.js'), 'utf8'), lookupPage)
+lookupPage.getMorphologyEntries = () => entries
+for (const numeral of ['jeno', 'seben', 'revirekotohikofano', '-vi-']) {
+    assert.equal(lookupPage.convertFitenkaSearch(numeral, realFitenkaMap), null, numeral)
+}
+
+console.log('Morphology tests passed, including numeral suffixes and arithmetic operators')

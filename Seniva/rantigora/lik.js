@@ -98,7 +98,8 @@ function convertFitenkaSearch(keyword, maps) {
         const latinExact = entries.some(entry => (
             SenivaMorphology.normalizeWord(entry.key) === SenivaMorphology.normalizeWord(keyword)
         ))
-        if (latinExact || !/^[A-Za-z0-9_`'|.·˙,?!:\/-]+$/u.test(keyword)) return null
+        if (latinExact || SenivaMorphology.analyzeNumeral(keyword)
+            || !/^[A-Za-z0-9_`'|.·˙,?!:\/-]+$/u.test(keyword)) return null
         notation = SenivaMorphology.normalizeFitenka(keyword)
         source = 'notation'
     }
@@ -466,6 +467,9 @@ function lat_rub() {
             const re = new RegExp('(.)' + tomo + '\u200c', 'g')
             fipe = fipe.replace(re, rub[tomo])
         }
+        fipe = fipe.replace(/所([^<])/g, '<ruby style="ruby-position:over">$1<rt>|</rt></ruby>')
+        fipe = fipe.replace(/所<ruby style="ruby-position:over">(.)<rt>(.)<\/rt><\/ruby>/g, '<ruby style="ruby-position:over">$1<rt>|$2</rt></ruby>')
+        fipe = fipe.replace(/所(<ruby style="ruby-position:under">.<rt>.<\/rt><\/ruby>)/g, '<ruby style="ruby-position:over">$1<rt>|</rt></ruby>')
         hnv1.innerHTML = fipe
     }
 }

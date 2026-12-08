@@ -1,3 +1,35 @@
+- Hnv1:
+  - ◌i
+  Hnv3:
+  - 之
+  dt:
+  - 30/11月/2026
+  ge:
+  - (Compound linker)
+  gn:
+  - 连接复合词
+  lx:
+  - -i-
+  ph:
+  - -i-
+  ps:
+  - s'
+- Hnv1:
+  - ◌i
+  Hnv3:
+  - 之
+  dt:
+  - 30/11月/2026
+  ge:
+  - (Gerund suffix)
+  gn:
+  - 动名词
+  lx:
+  - -i
+  ph:
+  - -i
+  ps:
+  - s'
 - Ftnk:
   - i
   Hnv1:
@@ -18,38 +50,6 @@
   - i
   ps:
   - k'
-- Hnv1:
-  - ◌i
-  Hnv3:
-  - 之
-  dt:
-  - 30/11月/2026
-  ge:
-  - (Gerund suffix)
-  gn:
-  - 动名词
-  lx:
-  - -i
-  ph:
-  - -i
-  ps:
-  - s'
-- Hnv1:
-  - ◌i
-  Hnv3:
-  - 之
-  dt:
-  - 30/11月/2026
-  ge:
-  - (Compound linker)
-  gn:
-  - 连接复合词
-  lx:
-  - -i-
-  ph:
-  - -i-
-  ps:
-  - s'
 - Ftnk:
   - '`k'
   Hnv1: &id001
@@ -140,6 +140,24 @@
   - -il-
   ps:
   - s'
+- Hnv1:
+  - ◌e
+  Hnv3:
+  - 兮
+  dn:
+  - 默认的名词词尾。
+  dt:
+  - 30/11月/2026
+  ge:
+  - (The default noun suffix)
+  gn:
+  - 名词词尾
+  lx:
+  - -e
+  ph:
+  - -e
+  ps:
+  - s'
 - Ftnk:
   - e
   Hnv1:
@@ -160,24 +178,6 @@
   - e
   ps:
   - k'
-- Hnv1:
-  - ◌e
-  Hnv3:
-  - 兮
-  dn:
-  - 默认的名词词尾。
-  dt:
-  - 30/11月/2026
-  ge:
-  - (The default noun suffix)
-  gn:
-  - 名词词尾
-  lx:
-  - -e
-  ph:
-  - -e
-  ps:
-  - s'
 - Ftnk:
   - e`l
   Hnv3:
@@ -196,6 +196,24 @@
   - -el-
   ph:
   - -el-
+  ps:
+  - s'
+- Hnv1:
+  - ◌a
+  Hnv3:
+  - 也
+  dn:
+  - 名词词尾。对有性名词，表示雌性。
+  dt:
+  - 30/11月/2026
+  ge:
+  - (Noun suffix; female suffix for gendered nouns)
+  gn:
+  - 名词词尾
+  lx:
+  - -a
+  ph:
+  - -a
   ps:
   - s'
 - Ftnk:
@@ -218,24 +236,6 @@
   - a
   ps:
   - k'
-- Hnv1:
-  - ◌a
-  Hnv3:
-  - 也
-  dn:
-  - 名词词尾。对有性名词，表示雌性。
-  dt:
-  - 30/11月/2026
-  ge:
-  - (Noun suffix; female suffix for gendered nouns)
-  gn:
-  - 名词词尾
-  lx:
-  - -a
-  ph:
-  - -a
-  ps:
-  - s'
 - Ftnk:
   - '`t'
   Hnv1: &id005
@@ -757,33 +757,12 @@
   - hilo
   ps:
   - p'
-- Hnv1: &id023
-  - 使e
-  Hnv3: *id023
-  dt:
-  - 10/7月/2019
-  ge:
-  - (causative preposition)
-  - (imperative particle)
-  gn:
-  - 使动
-  - 命令式
-  lx:
-  - he
-  ph:
-  - he
-  ps:
-  - k'
-  - j'
-  sn:
-  - '1'
-  - '2'
 - Ftnk:
   - h`
   - he`
-  Hnv1: &id024
+  Hnv1: &id023
   - 使
-  Hnv3: *id024
+  Hnv3: *id023
   cf:
   - he
   cn:
@@ -802,6 +781,27 @@
   - he-
   ps:
   - s'
+- Hnv1: &id024
+  - 使e
+  Hnv3: *id024
+  dt:
+  - 10/7月/2019
+  ge:
+  - (causative preposition)
+  - (imperative particle)
+  gn:
+  - 使动
+  - 命令式
+  lx:
+  - he
+  ph:
+  - he
+  ps:
+  - k'
+  - j'
+  sn:
+  - '1'
+  - '2'
 - Ftnk:
   - h`hr`r
   Hnv1: &id025
@@ -1164,12 +1164,12 @@
 - Ftnk:
   - h`fis
   Hnv1: &id040
-  - 歉
+  - 使喜
   Hnv3: *id040
   cf:
   - hefise
   dt:
-  - 30/11月/2026
+  - 01/12月/2026
   et:
   - he- + fis
   ge:
@@ -1191,14 +1191,14 @@
 - Ftnk:
   - h`fise
   Hnv1: &id041
-  - 歉e
+  - 使喜e
   Hnv3: *id041
   cf:
   - hefis
   cn:
   - 道歉
   dt:
-  - 30/11月/2026
+  - 01/12月/2026
   et:
   - hefis, ART:NIV hafise
   ge:
@@ -3197,9 +3197,9 @@
   - h
   - kag
   dt:
-  - 13/11月/2026
+  - 01/12月/2026
   et:
-  - h0 + kag
+  - h + kag
   ge:
   - swallow
   gn:
@@ -6598,34 +6598,11 @@
   - bindo
   ps:
   - p'
-- Hnv1: &id268
-  - 二
-  Hnv3: *id268
-  dt:
-  - 12/1月/2023
-  et:
-  - ART:NIV ebh
-  ge:
-  - '2'
-  - again
-  gn:
-  - '2'
-  - 再，又
-  lx:
-  - be
-  ph:
-  - be
-  ps:
-  - t'
-  - c'
-  sn:
-  - '1'
-  - '2'
 - Ftnk:
   - be`
-  Hnv1: &id269
+  Hnv1: &id268
   - 再
-  Hnv3: *id269
+  Hnv3: *id268
   cf:
   - be
   cn:
@@ -6647,6 +6624,29 @@
   ps:
   - s'
   - s'
+  sn:
+  - '1'
+  - '2'
+- Hnv1: &id269
+  - 二
+  Hnv3: *id269
+  dt:
+  - 12/1月/2023
+  et:
+  - ART:NIV ebh
+  ge:
+  - '2'
+  - again
+  gn:
+  - '2'
+  - 再，又
+  lx:
+  - be
+  ph:
+  - be
+  ps:
+  - t'
+  - c'
   sn:
   - '1'
   - '2'
@@ -16454,10 +16454,32 @@
   ps:
   - p'
 - Ftnk:
-  - g'ps
+  - g'pt`m
   Hnv1: &id672
-  - 鷲
+  - 美太
   Hnv3: *id672
+  cf:
+  - gupte
+  - -um-
+  dt:
+  - 01/12月/2026
+  et:
+  - gupte + -um-
+  ge:
+  - magnificent
+  gn:
+  - 宏伟的
+  lx:
+  - guptume
+  ph:
+  - guptume
+  ps:
+  - p'
+- Ftnk:
+  - g'ps
+  Hnv1: &id673
+  - 鷲
+  Hnv3: *id673
   dt:
   - 10/6月/2022
   et:
@@ -16474,9 +16496,9 @@
   - cp'
 - Ftnk:
   - '|gc'
-  Hnv1: &id673
+  Hnv1: &id674
   - 所能
-  Hnv3: *id673
+  Hnv3: *id674
   cf:
   - gic
   cn:
@@ -16497,9 +16519,9 @@
   - p'
 - Ftnk:
   - '|gca'
-  Hnv1: &id674
+  Hnv1: &id675
   - 所能a
-  Hnv3: *id674
+  Hnv3: *id675
   cf:
   - gic
   cn:
@@ -16520,9 +16542,9 @@
   - p'
 - Ftnk:
   - g'ste
-  Hnv1: &id675
+  Hnv1: &id676
   - 屯e
-  Hnv3: *id675
+  Hnv3: *id676
   cf:
   - gusta
   cn:
@@ -16546,9 +16568,9 @@
 - Ftnk:
   - g'st
   - g'sta
-  Hnv1: &id676
+  Hnv1: &id677
   - 屯
-  Hnv3: *id676
+  Hnv3: *id677
   cf:
   - guste
   - gustove
@@ -16573,9 +16595,9 @@
   - p'
 - Ftnk:
   - g'st`ve
-  Hnv1: &id677
+  Hnv1: &id678
   - 屯衆e
-  Hnv3: *id677
+  Hnv3: *id678
   cf:
   - gusta
   - gustova
@@ -16599,10 +16621,10 @@
 - Ftnk:
   - g'st`v
   - g'st`va
-  Hnv1: &id678
+  Hnv1: &id679
   - 屯衆
   - 屯衆a
-  Hnv3: *id678
+  Hnv3: *id679
   cf:
   - gusto
   - gustove
@@ -16625,9 +16647,9 @@
   - p'
 - Ftnk:
   - gz
-  Hnv1: &id679
+  Hnv1: &id680
   - 臀
-  Hnv3: *id679
+  Hnv3: *id680
   dt:
   - 07/5月/2021
   et:
@@ -16644,9 +16666,9 @@
   - p'
 - Ftnk:
   - gf
-  Hnv1: &id680
+  Hnv1: &id681
   - 怒
-  Hnv3: *id680
+  Hnv3: *id681
   cf:
   - gufe
   cn:
@@ -16667,9 +16689,9 @@
   - v'
 - Ftnk:
   - gf
-  Hnv1: &id681
+  Hnv1: &id682
   - 怒
-  Hnv3: *id681
+  Hnv3: *id682
   cf:
   - guf
   cn:
@@ -16690,9 +16712,9 @@
   - p'
 - Ftnk:
   - gj'z
-  Hnv1: &id682
+  Hnv1: &id683
   - 茄
-  Hnv3: *id682
+  Hnv3: *id683
   dt:
   - 05/1月/2022
   et:
@@ -16710,9 +16732,9 @@
 - Ftnk:
   - gl'd
   - gl'd_.
-  Hnv1: &id683
+  Hnv1: &id684
   - 滑
-  Hnv3: *id683
+  Hnv3: *id684
   cf:
   - glade
   cn:
@@ -16737,9 +16759,9 @@
   - hetu glad .!
 - Ftnk:
   - 'gl''d`z '
-  Hnv1: &id684
+  Hnv1: &id685
   - 滑化
-  Hnv3: *id684
+  Hnv3: *id685
   cf:
   - glade
   - -iz-
@@ -16759,9 +16781,9 @@
   - v'
 - Ftnk:
   - gl'd
-  Hnv1: &id685
+  Hnv1: &id686
   - 滑
-  Hnv3: *id685
+  Hnv3: *id686
   cf:
   - glad
   cn:
@@ -16787,10 +16809,10 @@
 - Ftnk:
   - gl's
   - gl's_.
-  Hnv1: &id686
+  Hnv1: &id687
   - 音
   - 音.
-  Hnv3: *id686
+  Hnv3: *id687
   cf:
   - glase
   cn:
@@ -16811,9 +16833,9 @@
   - v'
 - Ftnk:
   - gl's`k`c
-  Hnv1: &id687
+  Hnv1: &id688
   - 音者子
-  Hnv3: *id687
+  Hnv3: *id688
   cf:
   - glasike
   - -ic-
@@ -16836,9 +16858,9 @@
   - p'
 - Ftnk:
   - gl's`k
-  Hnv1: &id688
+  Hnv1: &id689
   - 音者
-  Hnv3: *id688
+  Hnv3: *id689
   cf:
   - glas
   - -ik-
@@ -16861,9 +16883,9 @@
   - p'
 - Ftnk:
   - gl'si_|kj
-  Hnv1: &id689
+  Hnv1: &id690
   - 音i所開
-  Hnv3: *id689
+  Hnv3: *id690
   cf:
   - glas
   - keje
@@ -16886,9 +16908,9 @@
   - p'
 - Ftnk:
   - gl'si_kp`r
-  Hnv1: &id690
+  Hnv1: &id691
   - 音i入具
-  Hnv3: *id690
+  Hnv3: *id691
   cf:
   - glase
   - kup
@@ -16911,9 +16933,9 @@
   - glasikupore
   ps:
   - p'
-- Hnv1: &id691
+- Hnv1: &id692
   - 音i肉
-  Hnv3: *id691
+  Hnv3: *id692
   cf:
   - glas
   - zuke
@@ -16937,9 +16959,9 @@
   - p'
 - Ftnk:
   - gl's
-  Hnv1: &id692
+  Hnv1: &id693
   - 音
-  Hnv3: *id692
+  Hnv3: *id693
   cf:
   - glas
   cn:
@@ -16960,9 +16982,9 @@
   - p'
 - Ftnk:
   - gl'sa
-  Hnv1: &id693
+  Hnv1: &id694
   - 音a
-  Hnv3: *id693
+  Hnv3: *id694
   cf:
   - glas
   - glaso
@@ -16989,9 +17011,9 @@
   - ci glasa da rante .?
 - Ftnk:
   - gl's`t
-  Hnv1: &id694
+  Hnv1: &id695
   - 音部
-  Hnv3: *id694
+  Hnv3: *id695
   cf:
   - glasa
   cn:
@@ -17012,9 +17034,9 @@
   - p'
 - Ftnk:
   - gl's`s
-  Hnv1: &id695
+  Hnv1: &id696
   - 音焉
-  Hnv3: *id695
+  Hnv3: *id696
   cf:
   - glase
   - -as-
@@ -17034,9 +17056,9 @@
   - p'
 - Ftnk:
   - gl'so
-  Hnv1: &id696
+  Hnv1: &id697
   - 音o
-  Hnv3: *id696
+  Hnv3: *id697
   cf:
   - glas
   - glasa
@@ -17063,9 +17085,9 @@
   - uhafa·qingland ni glaso [y] .
 - Ftnk:
   - gl'vi_kl't
-  Hnv1: &id697
+  Hnv1: &id698
   - 首i尖
-  Hnv3: *id697
+  Hnv3: *id698
   cf:
   - glave
   - klite
@@ -17085,9 +17107,9 @@
   - p'
 - Ftnk:
   - gl'vi_vp
-  Hnv1: &id698
+  Hnv1: &id699
   - 首i前
-  Hnv3: *id698
+  Hnv3: *id699
   cf:
   - glave
   - vope
@@ -17110,9 +17132,9 @@
   - p'
 - Ftnk:
   - gl'vi_lt
-  Hnv1: &id699
+  Hnv1: &id700
   - 首i毛
-  Hnv3: *id699
+  Hnv3: *id700
   cf:
   - glave
   - lute
@@ -17135,9 +17157,9 @@
   - p'
 - Ftnk:
   - gl'v
-  Hnv1: &id700
+  Hnv1: &id701
   - 首
-  Hnv3: *id700
+  Hnv3: *id701
   dt:
   - 05/1月/2022
   et:
@@ -17156,9 +17178,9 @@
   - cele（停用）
 - Ftnk:
   - gl'k_.
-  Hnv1: &id701
+  Hnv1: &id702
   - 驚.
-  Hnv3: *id701
+  Hnv3: *id702
   cf:
   - gloke
   cn:
@@ -17179,9 +17201,9 @@
   - v'
 - Ftnk:
   - gl'k
-  Hnv1: &id702
+  Hnv1: &id703
   - 驚
-  Hnv3: *id702
+  Hnv3: *id703
   dt:
   - 02/7月/2019
   et:
@@ -17198,9 +17220,9 @@
   - p'
 - Ftnk:
   - gl'b
-  Hnv1: &id703
+  Hnv1: &id704
   - 鴿
-  Hnv3: *id703
+  Hnv3: *id704
   dt:
   - 09/10月/2025
   et:
@@ -17217,9 +17239,9 @@
   - p'
 - Ftnk:
   - gr'c
-  Hnv1: &id704
+  Hnv1: &id705
   - 酒
-  Hnv3: *id704
+  Hnv3: *id705
   dt:
   - 16/10月/2025
   et:
@@ -17236,9 +17258,9 @@
   - p'
 - Ftnk:
   - gr'c`n
-  Hnv1: &id705
+  Hnv1: &id706
   - 酒處
-  Hnv3: *id705
+  Hnv3: *id706
   cf:
   - grica
   - -on-
@@ -17260,9 +17282,9 @@
   - p'
 - Ftnk:
   - gr'bi_br'k
-  Hnv1: &id706
+  Hnv1: &id707
   - 背i骨
-  Hnv3: *id706
+  Hnv3: *id707
   cf:
   - grabe
   - bruke
@@ -17285,9 +17307,9 @@
   - p'
 - Ftnk:
   - gr'b
-  Hnv1: &id707
+  Hnv1: &id708
   - 背
-  Hnv3: *id707
+  Hnv3: *id708
   dt:
   - 14/5月/2025
   et:
@@ -17304,9 +17326,9 @@
   - p'
 - Ftnk:
   - gr'j
-  Hnv1: &id708
+  Hnv1: &id709
   - 戲
-  Hnv3: *id708
+  Hnv3: *id709
   dt:
   - 07/10月/2022
   et:
@@ -17323,9 +17345,9 @@
   - v'
 - Ftnk:
   - gr'ji_rs
-  Hnv1: &id709
+  Hnv1: &id710
   - 戲i務
-  Hnv3: *id709
+  Hnv3: *id710
   cf:
   - graj
   - rese
@@ -17345,9 +17367,9 @@
   - p'
 - Ftnk:
   - gr'fi_fpo
-  Hnv1: &id710
+  Hnv1: &id711
   - 墨i書o
-  Hnv3: *id710
+  Hnv3: *id711
   cf:
   - grafe
   - fepo
@@ -17370,9 +17392,9 @@
   - p'
 - Ftnk:
   - gr'f
-  Hnv1: &id711
+  Hnv1: &id712
   - 墨
-  Hnv3: *id711
+  Hnv3: *id712
   dt:
   - 10/7月/2019
   et:
@@ -17389,9 +17411,9 @@
   - p'
 - Ftnk:
   - gr'zi_gr'c
-  Hnv1: &id712
+  Hnv1: &id713
   - 葡i酒
-  Hnv3: *id712
+  Hnv3: *id713
   cf:
   - groze
   - grica
@@ -17411,9 +17433,9 @@
   - p'
 - Ftnk:
   - gr'z
-  Hnv1: &id713
+  Hnv1: &id714
   - 葡
-  Hnv3: *id713
+  Hnv3: *id714
   dt:
   - 13/6月/2022
   et:
@@ -17431,10 +17453,10 @@
 - Ftnk:
   - gr'm
   - gr'm_.
-  Hnv1: &id714
+  Hnv1: &id715
   - 雷
   - 雷.
-  Hnv3: *id714
+  Hnv3: *id715
   cf:
   - gromo
   dt:
@@ -17453,9 +17475,9 @@
   - v'
 - Ftnk:
   - gr'mi_kl'to
-  Hnv1: &id715
+  Hnv1: &id716
   - 雷i尖o
-  Hnv3: *id715
+  Hnv3: *id716
   cf:
   - gromo
   - klito
@@ -17475,9 +17497,9 @@
   - p'
 - Ftnk:
   - gr'm
-  Hnv1: &id716
+  Hnv1: &id717
   - 雷
-  Hnv3: *id716
+  Hnv3: *id717
   dt:
   - 16/10月/2025
   et:
@@ -17500,9 +17522,9 @@
   - glase gromo
 - Ftnk:
   - gr'm`m
-  Hnv1: &id717
+  Hnv1: &id718
   - 雷太
-  Hnv3: *id717
+  Hnv3: *id718
   cf:
   - gromo
   - -um-
@@ -17524,9 +17546,9 @@
   - p'
 - Ftnk:
   - gr's
-  Hnv1: &id718
+  Hnv1: &id719
   - 鶴
-  Hnv3: *id718
+  Hnv3: *id719
   dt:
   - 03/1月/2021
   et:
@@ -17543,9 +17565,9 @@
   - cp'
 - Ftnk:
   - gr'mi_hco
-  Hnv1: &id719
+  Hnv1: &id720
   - 琴i系o
-  Hnv3: *id719
+  Hnv3: *id720
   cf:
   - grume
   - haco
@@ -17565,9 +17587,9 @@
   - p'
 - Ftnk:
   - gr'm
-  Hnv1: &id720
+  Hnv1: &id721
   - 琴
-  Hnv3: *id720
+  Hnv3: *id721
   dt:
   - 01/6月/2022
   et:
@@ -17584,9 +17606,9 @@
   - p'
 - Ftnk:
   - gr'l
-  Hnv1: &id721
+  Hnv1: &id722
   - 槐
-  Hnv3: *id721
+  Hnv3: *id722
   dt:
   - 13/10月/2022
   et:
@@ -17629,9 +17651,9 @@
   - di gora ca .?
 - Ftnk:
   - ct
-  Hnv1: &id722
+  Hnv1: &id723
   - 耳
-  Hnv3: *id722
+  Hnv3: *id723
   cf:
   - cite
   - cute
@@ -17656,9 +17678,9 @@
   - v'
 - Ftnk:
   - cte
-  Hnv1: &id723
+  Hnv1: &id724
   - 耳e
-  Hnv3: *id723
+  Hnv3: *id724
   cf:
   - cit
   cn:
@@ -17679,9 +17701,9 @@
   - p'
 - Ftnk:
   - cc`z
-  Hnv1: &id724
+  Hnv1: &id725
   - 小化
-  Hnv3: *id724
+  Hnv3: *id725
   cf:
   - cice
   - -iz-
@@ -17701,9 +17723,9 @@
   - v'
 - Ftnk:
   - cc
-  Hnv1: &id725
+  Hnv1: &id726
   - 小
-  Hnv3: *id725
+  Hnv3: *id726
   cf:
   - -ic-
   dt:
@@ -17722,9 +17744,9 @@
   - p'
 - Ftnk:
   - CI_ZI
-  Hnv1: &id726
+  Hnv1: &id727
   - 何如
-  Hnv3: *id726
+  Hnv3: *id727
   cf:
   - ci
   - zi
@@ -17762,9 +17784,9 @@
   - vn'
 - Ftnk:
   - cn
-  Hnv1: &id727
+  Hnv1: &id728
   - 門
-  Hnv3: *id727
+  Hnv3: *id728
   dt:
   - 10/7月/2019
   et:
@@ -17781,9 +17803,9 @@
   - p'
 - Ftnk:
   - c'nt
-  Hnv1: &id728
+  Hnv1: &id729
   - 憂
-  Hnv3: *id728
+  Hnv3: *id729
   dt:
   - 09/2月/2020
   et:
@@ -17800,9 +17822,9 @@
   - v'
 - Ftnk:
   - c'ns
-  Hnv1: &id729
+  Hnv1: &id730
   - 青
-  Hnv3: *id729
+  Hnv3: *id730
   dt:
   - 03/1月/2021
   et:
@@ -17819,9 +17841,9 @@
   - p'
 - Ftnk:
   - cl
-  Hnv1: &id730
+  Hnv1: &id731
   - 律
-  Hnv3: *id730
+  Hnv3: *id731
   cf:
   - cile
   - cule
@@ -17845,9 +17867,9 @@
   - jaka cul ke mi eslado no kag .
 - Ftnk:
   - cli_cp
-  Hnv1: &id731
+  Hnv1: &id732
   - 律i度
-  Hnv3: *id731
+  Hnv3: *id732
   cf:
   - cil
   - cap
@@ -17867,9 +17889,9 @@
   - v'
 - Ftnk:
   - cli_zl
-  Hnv1: &id732
+  Hnv1: &id733
   - 律i似
-  Hnv3: *id732
+  Hnv3: *id733
   cf:
   - cil
   - zile
@@ -17892,9 +17914,9 @@
   - p'
 - Ftnk:
   - cle
-  Hnv1: &id733
+  Hnv1: &id734
   - 律e
-  Hnv3: *id733
+  Hnv3: *id734
   cf:
   - cil
   cn:
@@ -17915,9 +17937,9 @@
   - p'
 - Ftnk:
   - cl`s
-  Hnv1: &id734
+  Hnv1: &id735
   - 律焉
-  Hnv3: *id734
+  Hnv3: *id735
   cf:
   - cil
   cn:
@@ -17938,9 +17960,9 @@
   - p'
 - Ftnk:
   - '|cl`m'
-  Hnv1: &id735
+  Hnv1: &id736
   - 所律太
-  Hnv3: *id735
+  Hnv3: *id736
   cf:
   - cil
   cn:
@@ -17979,9 +18001,9 @@
   - vn'
 - Ftnk:
   - CE_QO_VE
-  Hnv1: &id736
+  Hnv1: &id737
   - 碳衆
-  Hnv3: *id736
+  Hnv3: *id737
   cf:
   - naceqove
   cn:
@@ -18002,9 +18024,9 @@
   - p'
 - Ftnk:
   - ce`dra
-  Hnv1: &id737
+  Hnv1: &id738
   - 碳木a
-  Hnv3: *id737
+  Hnv3: *id738
   cf:
   - dere
   cn:
@@ -18025,9 +18047,9 @@
   - p'
 - Ftnk:
   - ce`gga
-  Hnv1: &id738
+  Hnv1: &id739
   - 碳石a
-  Hnv3: *id738
+  Hnv3: *id739
   cf:
   - goge
   cn:
@@ -18049,10 +18071,10 @@
 - Ftnk:
   - '|csi_vt'
   - '|csi_vto'
-  Hnv1: &id739
+  Hnv1: &id740
   - 所需i片
   - 所需i片o
-  Hnv3: *id739
+  Hnv3: *id740
   cf:
   - ceso
   - vato
@@ -18075,9 +18097,9 @@
   - p'
 - Ftnk:
   - ces`l
-  Hnv1: &id740
+  Hnv1: &id741
   - 銫衆
-  Hnv3: *id740
+  Hnv3: *id741
   dt:
   - 12/6月/2022
   et:
@@ -18094,9 +18116,9 @@
   - p'
 - Ftnk:
   - '|cs'
-  Hnv1: &id741
+  Hnv1: &id742
   - 所必
-  Hnv3: *id741
+  Hnv3: *id742
   cf:
   - cas
   cn:
@@ -18117,9 +18139,9 @@
   - p'
 - Ftnk:
   - ce`s'nta
-  Hnv1: &id742
+  Hnv1: &id743
   - 碳晶a
-  Hnv3: *id742
+  Hnv3: *id743
   cf:
   - sente
   cn:
@@ -18140,9 +18162,9 @@
   - p'
 - Ftnk:
   - '|cso'
-  Hnv1: &id743
+  Hnv1: &id744
   - 所必o
-  Hnv3: *id743
+  Hnv3: *id744
   cf:
   - cas
   - casone
@@ -18167,9 +18189,9 @@
   - p'
 - Ftnk:
   - cz
-  Hnv1: &id744
+  Hnv1: &id745
   - 別
-  Hnv3: *id744
+  Hnv3: *id745
   dt:
   - 16/10月/2025
   et:
@@ -18198,9 +18220,9 @@
   - 再见
 - Ftnk:
   - cv
-  Hnv1: &id745
+  Hnv1: &id746
   - 管
-  Hnv3: *id745
+  Hnv3: *id746
   dt:
   - 14/5月/2025
   et:
@@ -18235,9 +18257,9 @@
   - vn'
 - Ftnk:
   - c'rt`l
-  Hnv1: &id746
+  Hnv1: &id747
   - 鬼類
-  Hnv3: *id746
+  Hnv3: *id747
   cf:
   - certe
   - -il-
@@ -18257,9 +18279,9 @@
   - p'
 - Ftnk:
   - c'rt
-  Hnv1: &id747
+  Hnv1: &id748
   - 鬼
-  Hnv3: *id747
+  Hnv3: *id748
   dt:
   - 10/1月/2025
   et:
@@ -18274,9 +18296,9 @@
   - certe
   ps:
   - p'
-- Hnv1: &id748
+- Hnv1: &id749
   - 七
-  Hnv3: *id748
+  Hnv3: *id749
   dt:
   - 09/7月/2019
   et:
@@ -18311,9 +18333,9 @@
   - vn'
 - Ftnk:
   - cp
-  Hnv1: &id749
+  Hnv1: &id750
   - 度
-  Hnv3: *id749
+  Hnv3: *id750
   dt:
   - 09/7月/2019
   et:
@@ -18330,9 +18352,9 @@
   - v'
 - Ftnk:
   - cpi_cn
-  Hnv1: &id750
+  Hnv1: &id751
   - 度i門
-  Hnv3: *id750
+  Hnv3: *id751
   cf:
   - cap
   - cine
@@ -18356,10 +18378,10 @@
 - Ftnk:
   - cp
   - cpe
-  Hnv1: &id751
+  Hnv1: &id752
   - 度
   - 度e
-  Hnv3: *id751
+  Hnv3: *id752
   cf:
   - cap
   - kocape
@@ -18381,9 +18403,9 @@
   - p'
 - Ftnk:
   - ca`bj
-  Hnv1: &id752
+  Hnv1: &id753
   - 七色
-  Hnv3: *id752
+  Hnv3: *id753
   cf:
   - ca
   - boje
@@ -18403,9 +18425,9 @@
   - p'
 - Ftnk:
   - cd
-  Hnv1: &id753
+  Hnv1: &id754
   - 狹
-  Hnv3: *id753
+  Hnv3: *id754
   cf:
   - cade
   dt:
@@ -18424,9 +18446,9 @@
   - v'
 - Ftnk:
   - cdi_mr
-  Hnv1: &id754
+  Hnv1: &id755
   - 狹i沒
-  Hnv3: *id754
+  Hnv3: *id755
   cf:
   - cade
   - mer
@@ -18447,10 +18469,10 @@
 - Ftnk:
   - cd
   - cde
-  Hnv1: &id755
+  Hnv1: &id756
   - 狹
   - 狹e
-  Hnv3: *id755
+  Hnv3: *id756
   dt:
   - 08/7月/2025
   et:
@@ -18467,9 +18489,9 @@
   - p'
 - Ftnk:
   - c'kri_vbo
-  Hnv1: &id756
+  Hnv1: &id757
   - 田i穴o
-  Hnv3: *id756
+  Hnv3: *id757
   cf:
   - cakra
   - vabo
@@ -18489,9 +18511,9 @@
   - p'
 - Ftnk:
   - c'kri_ln
-  Hnv1: &id757
+  Hnv1: &id758
   - 田i人
-  Hnv3: *id757
+  Hnv3: *id758
   cf:
   - cakra
   - line
@@ -18511,9 +18533,9 @@
   - p'
 - Ftnk:
   - c'kri_|rd
-  Hnv1: &id758
+  Hnv1: &id759
   - 田i所工
-  Hnv3: *id758
+  Hnv3: *id759
   cf:
   - cakra
   - rede
@@ -18533,9 +18555,9 @@
   - p'
 - Ftnk:
   - c'kr
-  Hnv1: &id759
+  Hnv1: &id760
   - 田
-  Hnv3: *id759
+  Hnv3: *id760
   dt:
   - 16/10月/2025
   et:
@@ -18553,9 +18575,9 @@
 - Ftnk:
   - cj
   - cje
-  Hnv1: &id760
+  Hnv1: &id761
   - 茶e
-  Hnv3: *id760
+  Hnv3: *id761
   cf:
   - caja
   cn:
@@ -18576,9 +18598,9 @@
   - p'
 - Ftnk:
   - cja
-  Hnv1: &id761
+  Hnv1: &id762
   - 茶a
-  Hnv3: *id761
+  Hnv3: *id762
   cf:
   - caje
   cn:
@@ -18599,9 +18621,9 @@
   - p'
 - Ftnk:
   - cs
-  Hnv1: &id762
+  Hnv1: &id763
   - 必
-  Hnv3: *id762
+  Hnv3: *id763
   dt:
   - 14/10月/2025
   et:
@@ -18622,9 +18644,9 @@
   - ja zo li line line , ekege visa lado li ces .
 - Ftnk:
   - cs`n
-  Hnv1: &id763
+  Hnv1: &id764
   - 必處
-  Hnv3: *id763
+  Hnv3: *id764
   cf:
   - cas
   - ceso
@@ -18649,9 +18671,9 @@
   - p'
 - Ftnk:
   - cf
-  Hnv1: &id764
+  Hnv1: &id765
   - 交
-  Hnv3: *id764
+  Hnv3: *id765
   cf:
   - cafone
   - cafivino
@@ -18674,9 +18696,9 @@
   - v'
 - Ftnk:
   - cfo
-  Hnv1: &id765
+  Hnv1: &id766
   - 交o
-  Hnv3: *id765
+  Hnv3: *id766
   cf:
   - caf
   dt:
@@ -18695,9 +18717,9 @@
   - p'
 - Ftnk:
   - cf`n
-  Hnv1: &id766
+  Hnv1: &id767
   - 交處
-  Hnv3: *id766
+  Hnv3: *id767
   cf:
   - caf
   cn:
@@ -18718,9 +18740,9 @@
   - p'
 - Ftnk:
   - cf`no
-  Hnv1: &id767
+  Hnv1: &id768
   - 交處o
-  Hnv3: *id767
+  Hnv3: *id768
   cf:
   - caf
   - vino
@@ -18745,9 +18767,9 @@
   - cafivino
 - Ftnk:
   - cmi_bh
-  Hnv1: &id768
+  Hnv1: &id769
   - 黑i黃
-  Hnv3: *id768
+  Hnv3: *id769
   cf:
   - came
   - bohe
@@ -18767,9 +18789,9 @@
   - p'
 - Ftnk:
   - cm
-  Hnv1: &id769
+  Hnv1: &id770
   - 黑
-  Hnv3: *id769
+  Hnv3: *id770
   dt:
   - 27/6月/2019
   et:
@@ -18804,9 +18826,9 @@
   - vn'
 - Ftnk:
   - c'nki_ln
-  Hnv1: &id770
+  Hnv1: &id771
   - 機i人
-  Hnv3: *id770
+  Hnv3: *id771
   cf:
   - canke
   - line
@@ -18826,9 +18848,9 @@
   - p'
 - Ftnk:
   - c'nk
-  Hnv1: &id771
+  Hnv1: &id772
   - 機
-  Hnv3: *id771
+  Hnv3: *id772
   dt:
   - 09/7月/2019
   et:
@@ -18845,9 +18867,9 @@
   - p'
 - Ftnk:
   - cali_PU_NA
-  Hnv1: &id772
+  Hnv1: &id773
   - 週i五等a
-  Hnv3: *id772
+  Hnv3: *id773
   cf:
   - calo
   - pu
@@ -18870,9 +18892,9 @@
   - p'
 - Ftnk:
   - cali_BE_NA
-  Hnv1: &id773
+  Hnv1: &id774
   - 週i二等a
-  Hnv3: *id773
+  Hnv3: *id774
   cf:
   - calo
   - be
@@ -18895,9 +18917,9 @@
   - p'
 - Ftnk:
   - cali_KO_NA
-  Hnv1: &id774
+  Hnv1: &id775
   - 週i三等a
-  Hnv3: *id774
+  Hnv3: *id775
   cf:
   - calo
   - ko
@@ -18920,9 +18942,9 @@
   - p'
 - Ftnk:
   - cali_CA_NA
-  Hnv1: &id775
+  Hnv1: &id776
   - 週i七等a
-  Hnv3: *id775
+  Hnv3: *id776
   cf:
   - calo
   - ca
@@ -18947,9 +18969,9 @@
   - calinuna
 - Ftnk:
   - cali_JE_NA
-  Hnv1: &id776
+  Hnv1: &id777
   - 週i一等a
-  Hnv3: *id776
+  Hnv3: *id777
   cf:
   - calo
   - je
@@ -18972,9 +18994,9 @@
   - p'
 - Ftnk:
   - cali_FA_NA
-  Hnv1: &id777
+  Hnv1: &id778
   - 週i四等a
-  Hnv3: *id777
+  Hnv3: *id778
   cf:
   - calo
   - fa
@@ -18997,9 +19019,9 @@
   - p'
 - Ftnk:
   - cali_NU_NA
-  Hnv1: &id778
+  Hnv1: &id779
   - 週i〇等a
-  Hnv3: *id778
+  Hnv3: *id779
   cf:
   - calo
   - nu
@@ -19024,9 +19046,9 @@
   - calicana
 - Ftnk:
   - cali_RE_NA
-  Hnv1: &id779
+  Hnv1: &id780
   - 週i六等a
-  Hnv3: *id779
+  Hnv3: *id780
   cf:
   - calo
   - re
@@ -19049,9 +19071,9 @@
   - p'
 - Ftnk:
   - cal
-  Hnv1: &id780
+  Hnv1: &id781
   - 週
-  Hnv3: *id780
+  Hnv3: *id781
   cf:
   - ca
   - lado
@@ -19086,9 +19108,9 @@
   - calo
   ps:
   - p'
-- Hnv1: &id781
+- Hnv1: &id782
   - 豈
-  Hnv3: *id781
+  Hnv3: *id782
   cf:
   - ci
   dt:
@@ -19110,10 +19132,10 @@
 - Ftnk:
   - ck
   - ck_.
-  Hnv1: &id782
+  Hnv1: &id783
   - 價
   - 價.
-  Hnv3: *id782
+  Hnv3: *id783
   cf:
   - coke
   dt:
@@ -19133,10 +19155,10 @@
 - Ftnk:
   - ck
   - cke
-  Hnv1: &id783
+  Hnv1: &id784
   - 價
   - 價e
-  Hnv3: *id783
+  Hnv3: *id784
   dt:
   - 09/7月/2025
   et:
@@ -19178,9 +19200,9 @@
   - dere cokola
 - Ftnk:
   - coj
-  Hnv1: &id784
+  Hnv1: &id785
   - 桃
-  Hnv3: *id784
+  Hnv3: *id785
   dt:
   - 10/7月/2019
   et:
@@ -19197,9 +19219,9 @@
   - p'
 - Ftnk:
   - c'sk
-  Hnv1: &id785
+  Hnv1: &id786
   - 篋
-  Hnv3: *id785
+  Hnv3: *id786
   dt:
   - 24/8月/2020
   et:
@@ -19216,9 +19238,9 @@
   - p'
 - Ftnk:
   - coz_.
-  Hnv1: &id786
+  Hnv1: &id787
   - 性.
-  Hnv3: *id786
+  Hnv3: *id787
   cf:
   - coze
   cn:
@@ -19240,9 +19262,9 @@
 - Ftnk:
   - coz
   - cz
-  Hnv1: &id787
+  Hnv1: &id788
   - 性
-  Hnv3: *id787
+  Hnv3: *id788
   cf:
   - coz
   dt:
@@ -19259,9 +19281,9 @@
   - coze
   ps:
   - p'
-- Hnv1: &id788
+- Hnv1: &id789
   - 胡
-  Hnv3: *id788
+  Hnv3: *id789
   cf:
   - oN
   - co
@@ -19283,9 +19305,9 @@
   - coN vi kate vi dade?.
 - Ftnk:
   - c'nz
-  Hnv1: &id789
+  Hnv1: &id790
   - 蟲
-  Hnv3: *id789
+  Hnv3: *id790
   dt:
   - 11/12月/2020
   et:
@@ -19322,9 +19344,9 @@
   - vn'
 - Ftnk:
   - '|ct`z'
-  Hnv1: &id790
+  Hnv1: &id791
   - 所耳化
-  Hnv3: *id790
+  Hnv3: *id791
   cf:
   - cuta
   - -iz-
@@ -19347,9 +19369,9 @@
   - v'
 - Ftnk:
   - '|ct`z`k'
-  Hnv1: &id791
+  Hnv1: &id792
   - 所耳化者
-  Hnv3: *id791
+  Hnv3: *id792
   cf:
   - cutiz
   - -ik-
@@ -19372,10 +19394,10 @@
 - Ftnk:
   - '|ct'
   - '|cte'
-  Hnv1: &id792
+  Hnv1: &id793
   - 所耳
   - 所耳e
-  Hnv3: *id792
+  Hnv3: *id793
   cf:
   - cit
   - cuta
@@ -19398,9 +19420,9 @@
   - p'
 - Ftnk:
   - '|cta'
-  Hnv1: &id793
+  Hnv1: &id794
   - 所耳a
-  Hnv3: *id793
+  Hnv3: *id794
   cf:
   - cit
   - cute
@@ -19427,9 +19449,9 @@
   - p'
 - Ftnk:
   - '|ct`va'
-  Hnv1: &id794
+  Hnv1: &id795
   - 所耳衆a
-  Hnv3: *id794
+  Hnv3: *id795
   cf:
   - cuta
   - -ov-
@@ -19449,9 +19471,9 @@
   - p'
 - Ftnk:
   - '|ct`|z'
-  Hnv1: &id795
+  Hnv1: &id796
   - 所耳所化
-  Hnv3: *id795
+  Hnv3: *id796
   cf:
   - cutiz
   cn:
@@ -19490,9 +19512,9 @@
   - vn'
 - Ftnk:
   - '|cl'
-  Hnv1: &id796
+  Hnv1: &id797
   - 所律
-  Hnv3: *id796
+  Hnv3: *id797
   cf:
   - cil
   cn:
@@ -19514,10 +19536,10 @@
 - Ftnk:
   - cr
   - cr_.
-  Hnv1: &id797
+  Hnv1: &id798
   - 定
   - 定.
-  Hnv3: *id797
+  Hnv3: *id798
   cf:
   - cure
   cn:
@@ -19539,10 +19561,10 @@
 - Ftnk:
   - cr
   - cre
-  Hnv1: &id798
+  Hnv1: &id799
   - 定
   - 定e
-  Hnv3: *id798
+  Hnv3: *id799
   cf:
   - cur
   cn:
@@ -19563,9 +19585,9 @@
   - some（停用）
 - Ftnk:
   - cra
-  Hnv1: &id799
+  Hnv1: &id800
   - 定a
-  Hnv3: *id799
+  Hnv3: *id800
   cf:
   - cur
   dt:
@@ -19584,9 +19606,9 @@
   - p'
 - Ftnk:
   - cr`d
-  Hnv1: &id800
+  Hnv1: &id801
   - 定事
-  Hnv3: *id800
+  Hnv3: *id801
   cf:
   - cure
   - -od-
@@ -19606,9 +19628,9 @@
   - p'
 - Ftnk:
   - cr`n
-  Hnv1: &id801
+  Hnv1: &id802
   - 定處
-  Hnv3: *id801
+  Hnv3: *id802
   cf:
   - cur
   - -on-
@@ -19631,9 +19653,9 @@
   - p'
 - Ftnk:
   - cr`m
-  Hnv1: &id802
+  Hnv1: &id803
   - 定太
-  Hnv3: *id802
+  Hnv3: *id803
   cf:
   - cure
   - -um-
@@ -19653,9 +19675,9 @@
   - p'
 - Ftnk:
   - cr`m`d
-  Hnv1: &id803
+  Hnv1: &id804
   - 定太事
-  Hnv3: *id803
+  Hnv3: *id804
   dt:
   - 14/4月/2024
   et:
@@ -19670,9 +19692,9 @@
   - curumoda
   ps:
   - p'
-- Hnv1: &id804
+- Hnv1: &id805
   - 一
-  Hnv3: *id804
+  Hnv3: *id805
   dt:
   - 09/7月/2019
   et:
@@ -19689,9 +19711,9 @@
   - t'
 - Ftnk:
   - JEQ
-  Hnv1: &id805
+  Hnv1: &id806
   - 善
-  Hnv3: *id805
+  Hnv3: *id806
   cf:
   - jehe
   cn:
@@ -19712,9 +19734,9 @@
   - hf'
 - Ftnk:
   - jhi_hf
-  Hnv1: &id806
+  Hnv1: &id807
   - 好i言
-  Hnv3: *id806
+  Hnv3: *id807
   cf:
   - jehe
   - haf
@@ -19734,9 +19756,9 @@
   - v'
 - Ftnk:
   - jhi_pr
-  Hnv1: &id807
+  Hnv1: &id808
   - 好i受
-  Hnv3: *id807
+  Hnv3: *id808
   cf:
   - jehe
   - par
@@ -19759,9 +19781,9 @@
   - v'
 - Ftnk:
   - jhi_dj
-  Hnv1: &id808
+  Hnv1: &id809
   - 好i予
-  Hnv3: *id808
+  Hnv3: *id809
   cf:
   - jehe
   - daj
@@ -19781,9 +19803,9 @@
   - v'
 - Ftnk:
   - jh
-  Hnv1: &id809
+  Hnv1: &id810
   - 好
-  Hnv3: *id809
+  Hnv3: *id810
   cf:
   - jeq
   cn:
@@ -19814,9 +19836,9 @@
   - jehe ki mi egora sor .
 - Ftnk:
   - jh`d
-  Hnv1: &id810
+  Hnv1: &id811
   - 好事
-  Hnv3: *id810
+  Hnv3: *id811
   cf:
   - jehe
   cn:
@@ -19837,9 +19859,9 @@
   - p'
 - Ftnk:
   - jp
-  Hnv1: &id811
+  Hnv1: &id812
   - 葉
-  Hnv3: *id811
+  Hnv3: *id812
   cf:
   - jepa
   cn:
@@ -19860,9 +19882,9 @@
   - p'
 - Ftnk:
   - jpa
-  Hnv1: &id812
+  Hnv1: &id813
   - 葉a
-  Hnv3: *id812
+  Hnv3: *id813
   cf:
   - jepe
   cn:
@@ -19883,9 +19905,9 @@
   - p'
 - Ftnk:
   - '|jt`z'
-  Hnv1: &id813
+  Hnv1: &id814
   - 所舌化
-  Hnv3: *id813
+  Hnv3: *id814
   cf:
   - jete
   - -iz-
@@ -19905,9 +19927,9 @@
   - p'
 - Ftnk:
   - '|jti_nra'
-  Hnv1: &id814
+  Hnv1: &id815
   - 所舌i粘a
-  Hnv3: *id814
+  Hnv3: *id815
   cf:
   - jete
   - nira
@@ -19927,9 +19949,9 @@
   - p'
 - Ftnk:
   - '|jt'
-  Hnv1: &id815
+  Hnv1: &id816
   - 所舌
-  Hnv3: *id815
+  Hnv3: *id816
   cf:
   - jat
   cn:
@@ -19952,9 +19974,9 @@
   - p'
 - Ftnk:
   - jg
-  Hnv1: &id816
+  Hnv1: &id817
   - 唯
-  Hnv3: *id816
+  Hnv3: *id817
   cf:
   - jegu
   dt:
@@ -19973,9 +19995,9 @@
   - p'
 - Ftnk:
   - jgu
-  Hnv1: &id817
+  Hnv1: &id818
   - 唯u
-  Hnv3: *id817
+  Hnv3: *id818
   cf:
   - jege
   dt:
@@ -19996,9 +20018,9 @@
   - samo（停用）
 - Ftnk:
   - js
-  Hnv1: &id818
+  Hnv1: &id819
   - 異
-  Hnv3: *id818
+  Hnv3: *id819
   cf:
   - je
   - si
@@ -20022,9 +20044,9 @@
 - Ftnk:
   - jni_koj
   - JE_NI_koj
-  Hnv1: &id819
+  Hnv1: &id820
   - 一等i季
-  Hnv3: *id819
+  Hnv3: *id820
   cf:
   - je
   - kojo
@@ -20047,9 +20069,9 @@
   - mivo
 - Ftnk:
   - jn`z
-  Hnv1: &id820
+  Hnv1: &id821
   - 一等化
-  Hnv3: *id820
+  Hnv3: *id821
   cf:
   - jenizo
   - jenize
@@ -20069,9 +20091,9 @@
   - v'
 - Ftnk:
   - jn`zi_vpa
-  Hnv1: &id821
+  Hnv1: &id822
   - 一等化i前a
-  Hnv3: *id821
+  Hnv3: *id822
   cf:
   - jeniz
   - vopa
@@ -20095,10 +20117,10 @@
 - Ftnk:
   - jn`z
   - jn`ze
-  Hnv1: &id822
+  Hnv1: &id823
   - 一等化
   - 一等化e
-  Hnv3: *id822
+  Hnv3: *id823
   cf:
   - jeniz
   cn:
@@ -20119,9 +20141,9 @@
   - p'
 - Ftnk:
   - jn`zo
-  Hnv1: &id823
+  Hnv1: &id824
   - 一等化o
-  Hnv3: *id823
+  Hnv3: *id824
   cf:
   - jeniz
   cn:
@@ -20142,9 +20164,9 @@
   - p'
 - Ftnk:
   - jn`z`d
-  Hnv1: &id824
+  Hnv1: &id825
   - 一等化事
-  Hnv3: *id824
+  Hnv3: *id825
   cf:
   - jeniz
   - -od-
@@ -20164,9 +20186,9 @@
   - p'
 - Ftnk:
   - j'nb
-  Hnv1: &id825
+  Hnv1: &id826
   - 鹹
-  Hnv3: *id825
+  Hnv3: *id826
   cf:
   - jeNba
   cn:
@@ -20187,9 +20209,9 @@
   - p'
 - Ftnk:
   - j'nb
-  Hnv1: &id826
+  Hnv1: &id827
   - 鹹a
-  Hnv3: *id826
+  Hnv3: *id827
   cf:
   - jeNbe
   - jeNbove
@@ -20212,9 +20234,9 @@
   - p'
 - Ftnk:
   - j'nb`v
-  Hnv1: &id827
+  Hnv1: &id828
   - 鹹衆
-  Hnv3: *id827
+  Hnv3: *id828
   cf:
   - jenba
   - -ov-
@@ -20234,9 +20256,9 @@
   - p'
 - Ftnk:
   - jeli_pm
-  Hnv1: &id828
+  Hnv1: &id829
   - 電i容
-  Hnv3: *id828
+  Hnv3: *id829
   cf:
   - jele
   - pume
@@ -20259,9 +20281,9 @@
   - p'
 - Ftnk:
   - jel`c_.
-  Hnv1: &id829
+  Hnv1: &id830
   - 電子.
-  Hnv3: *id829
+  Hnv3: *id830
   cf:
   - jelica
   dt:
@@ -20280,9 +20302,9 @@
   - v'
 - Ftnk:
   - jel`c
-  Hnv1: &id830
+  Hnv1: &id831
   - 電子
-  Hnv3: *id830
+  Hnv3: *id831
   cf:
   - jele
   - -ic-
@@ -20303,9 +20325,9 @@
 - Ftnk:
   - jel
   - jl
-  Hnv1: &id831
+  Hnv1: &id832
   - 電
-  Hnv3: *id831
+  Hnv3: *id832
   cf:
   - -el-
   dt:
@@ -20324,9 +20346,9 @@
   - p'
 - Ftnk:
   - jel`n
-  Hnv1: &id832
+  Hnv1: &id833
   - 電處
-  Hnv3: *id832
+  Hnv3: *id833
   cf:
   - jele
   cn:
@@ -20347,9 +20369,9 @@
   - p'
 - Ftnk:
   - JA
-  Hnv1: &id833
+  Hnv1: &id834
   - 而
-  Hnv3: *id833
+  Hnv3: *id834
   cf:
   - jaN
   cn:
@@ -20377,10 +20399,10 @@
 - Ftnk:
   - jb
   - jbe
-  Hnv1: &id834
+  Hnv1: &id835
   - 果
   - 果e
-  Hnv3: *id834
+  Hnv3: *id835
   dt:
   - 10/7月/2019
   et:
@@ -20397,9 +20419,9 @@
   - p'
 - Ftnk:
   - jba
-  Hnv1: &id835
+  Hnv1: &id836
   - 果a
-  Hnv3: *id835
+  Hnv3: *id836
   cf:
   - jabe
   cn:
@@ -20420,9 +20442,9 @@
   - p'
 - Ftnk:
   - jt
-  Hnv1: &id836
+  Hnv1: &id837
   - 舌
-  Hnv3: *id836
+  Hnv3: *id837
   cf:
   - jate
   - jete
@@ -20445,9 +20467,9 @@
   - v'
 - Ftnk:
   - jte
-  Hnv1: &id837
+  Hnv1: &id838
   - 舌e
-  Hnv3: *id837
+  Hnv3: *id838
   cf:
   - jat
   cn:
@@ -20468,9 +20490,9 @@
   - p'
 - Ftnk:
   - jaki_ss
-  Hnv1: &id838
+  Hnv1: &id839
   - 親i國
-  Hnv3: *id838
+  Hnv3: *id839
   cf:
   - jake
   - saso
@@ -20493,9 +20515,9 @@
   - p'
 - Ftnk:
   - jak`l
-  Hnv1: &id839
+  Hnv1: &id840
   - 親類
-  Hnv3: *id839
+  Hnv3: *id840
   cf:
   - jake
   - -il-
@@ -20515,9 +20537,9 @@
   - cp'
 - Ftnk:
   - jak
-  Hnv1: &id840
+  Hnv1: &id841
   - 親
-  Hnv3: *id840
+  Hnv3: *id841
   cf:
   - jaka
   - jako
@@ -20540,9 +20562,9 @@
   - cp'
 - Ftnk:
   - jaka
-  Hnv1: &id841
+  Hnv1: &id842
   - 親a
-  Hnv3: *id841
+  Hnv3: *id842
   cf:
   - jake
   - jako
@@ -20565,9 +20587,9 @@
   - p'
 - Ftnk:
   - jako
-  Hnv1: &id842
+  Hnv1: &id843
   - 親o
-  Hnv3: *id842
+  Hnv3: *id843
   cf:
   - jake
   - jaka
@@ -20590,9 +20612,9 @@
   - p'
 - Ftnk:
   - jak`m
-  Hnv1: &id843
+  Hnv1: &id844
   - 親太
-  Hnv3: *id843
+  Hnv3: *id844
   cf:
   - jake
   - -um-
@@ -20613,9 +20635,9 @@
 - Ftnk:
   - jgd
   - JA_GO_DA
-  Hnv1: &id844
+  Hnv1: &id845
   - 莓
-  Hnv3: *id844
+  Hnv3: *id845
   dt:
   - 19/9月/2021
   et:
@@ -20632,9 +20654,9 @@
   - p'
 - Ftnk:
   - jj
-  Hnv1: &id845
+  Hnv1: &id846
   - 卵
-  Hnv3: *id845
+  Hnv3: *id846
   dt:
   - 10/7月/2019
   et:
@@ -20651,9 +20673,9 @@
   - p'
 - Ftnk:
   - jf
-  Hnv1: &id846
+  Hnv1: &id847
   - 助
-  Hnv3: *id846
+  Hnv3: *id847
   dt:
   - 08/7月/2019
   et:
@@ -20670,9 +20692,9 @@
   - v'
 - Ftnk:
   - jf`k
-  Hnv1: &id847
+  Hnv1: &id848
   - 助者
-  Hnv3: *id847
+  Hnv3: *id848
   cf:
   - jaf
   cn:
@@ -20693,9 +20715,9 @@
   - cp'
 - Ftnk:
   - jfe
-  Hnv1: &id848
+  Hnv1: &id849
   - 助e
-  Hnv3: *id848
+  Hnv3: *id849
   cf:
   - jaf
   dt:
@@ -20714,9 +20736,9 @@
   - p'
 - Ftnk:
   - jfo
-  Hnv1: &id849
+  Hnv1: &id850
   - 助o
-  Hnv3: *id849
+  Hnv3: *id850
   dt:
   - 10/7月/2019
   ge:
@@ -20731,9 +20753,9 @@
   - p'
 - Ftnk:
   - jv
-  Hnv1: &id850
+  Hnv1: &id851
   - 急
-  Hnv3: *id850
+  Hnv3: *id851
   dt:
   - 20/11月/2021
   et:
@@ -20750,9 +20772,9 @@
   - jp'
 - Ftnk:
   - JA`n
-  Hnv1: &id851
+  Hnv1: &id852
   - 亦
-  Hnv3: *id851
+  Hnv3: *id852
   cf:
   - ja
   dt:
@@ -20771,9 +20793,9 @@
   - c'
 - Ftnk:
   - j'nh
-  Hnv1: &id852
+  Hnv1: &id853
   - 羊
-  Hnv3: *id852
+  Hnv3: *id853
   dt:
   - 15/8月/2025
   et:
@@ -20790,9 +20812,9 @@
   - cp'
 - Ftnk:
   - JO
-  Hnv1: &id853
+  Hnv1: &id854
   - 則
-  Hnv3: *id853
+  Hnv3: *id854
   cf:
   - joN
   cn:
@@ -20811,9 +20833,9 @@
   - h'
 - Ftnk:
   - '|jk'
-  Hnv1: &id854
+  Hnv1: &id855
   - 所欲
-  Hnv3: *id854
+  Hnv3: *id855
   cf:
   - juk
   cn:
@@ -20834,9 +20856,9 @@
   - p'
 - Ftnk:
   - JO`n
-  Hnv1: &id855
+  Hnv1: &id856
   - 故
-  Hnv3: *id855
+  Hnv3: *id856
   cf:
   - jo
   cn:
@@ -20857,9 +20879,9 @@
   - h'
 - Ftnk:
   - jn`l
-  Hnv1: &id856
+  Hnv1: &id857
   - 月類
-  Hnv3: *id856
+  Hnv3: *id857
   cf:
   - jona
   cn:
@@ -20881,10 +20903,10 @@
 - Ftnk:
   - jn
   - jna
-  Hnv1: &id857
+  Hnv1: &id858
   - 月
   - 月a
-  Hnv3: *id857
+  Hnv3: *id858
   cf:
   - jono
   cn:
@@ -20905,9 +20927,9 @@
   - p'
 - Ftnk:
   - jno
-  Hnv1: &id858
+  Hnv1: &id859
   - 月o
-  Hnv3: *id858
+  Hnv3: *id859
   cf:
   - jona
   - kojo
@@ -20930,9 +20952,9 @@
   - p'
 - Ftnk:
   - j'nj
-  Hnv1: &id859
+  Hnv1: &id860
   - 魷
-  Hnv3: *id859
+  Hnv3: *id860
   dt:
   - 08/10月/2026
   et:
@@ -20949,9 +20971,9 @@
   - cp'
 - Ftnk:
   - jli_|kg`z
-  Hnv1: &id860
+  Hnv1: &id861
   - 油i所食化
-  Hnv3: *id860
+  Hnv3: *id861
   cf:
   - jolo
   - kegiz
@@ -20974,9 +20996,9 @@
   - v'
 - Ftnk:
   - jl`ci_|kg`z
-  Hnv1: &id861
+  Hnv1: &id862
   - 油子i所食化
-  Hnv3: *id861
+  Hnv3: *id862
   cf:
   - jolo
   - -ic-
@@ -21002,9 +21024,9 @@
 - Ftnk:
   - jla
   - jola
-  Hnv1: &id862
+  Hnv1: &id863
   - 油a
-  Hnv3: *id862
+  Hnv3: *id863
   cf:
   - jolo
   - gogijola
@@ -21030,9 +21052,9 @@
 - Ftnk:
   - jlo
   - jolo
-  Hnv1: &id863
+  Hnv1: &id864
   - 油o
-  Hnv3: *id863
+  Hnv3: *id864
   cf:
   - jola
   dn:
@@ -21053,9 +21075,9 @@
   - p'
 - Ftnk:
   - jl`mi_|kg`z
-  Hnv1: &id864
+  Hnv1: &id865
   - 油太i所食化
-  Hnv3: *id864
+  Hnv3: *id865
   cf:
   - jolo
   - -um-
@@ -21080,9 +21102,9 @@
   - v'
 - Ftnk:
   - JU
-  Hnv1: &id865
+  Hnv1: &id866
   - 甚
-  Hnv3: *id865
+  Hnv3: *id866
   cf:
   - juN
   cn:
@@ -21105,9 +21127,9 @@
   - di dade ju bore k vu kate .
 - Ftnk:
   - jk
-  Hnv1: &id866
+  Hnv1: &id867
   - 欲
-  Hnv3: *id866
+  Hnv3: *id867
   cf:
   - jukum
   cn:
@@ -21128,9 +21150,9 @@
   - v'
 - Ftnk:
   - jk`|m
-  Hnv1: &id867
+  Hnv1: &id868
   - 欲所太
-  Hnv3: *id867
+  Hnv3: *id868
   cf:
   - jukum
   - juk
@@ -21153,9 +21175,9 @@
   - p'
 - Ftnk:
   - jk`m
-  Hnv1: &id868
+  Hnv1: &id869
   - 欲太
-  Hnv3: *id868
+  Hnv3: *id869
   cf:
   - juk
   - jukome
@@ -21178,9 +21200,9 @@
   - v'
 - Ftnk:
   - jc_.
-  Hnv1: &id869
+  Hnv1: &id870
   - 樂.
-  Hnv3: *id869
+  Hnv3: *id870
   an:
   - najuc
   cf:
@@ -21203,9 +21225,9 @@
   - v'
 - Ftnk:
   - jc
-  Hnv1: &id870
+  Hnv1: &id871
   - 樂
-  Hnv3: *id870
+  Hnv3: *id871
   an:
   - najuce
   cf:
@@ -21228,9 +21250,9 @@
   - p'
 - Ftnk:
   - jc`d
-  Hnv1: &id871
+  Hnv1: &id872
   - 樂事
-  Hnv3: *id871
+  Hnv3: *id872
   cf:
   - juc
   cn:
@@ -21252,10 +21274,10 @@
 - Ftnk:
   - jm
   - jm_.
-  Hnv1: &id872
+  Hnv1: &id873
   - 刻
   - 刻.
-  Hnv3: *id872
+  Hnv3: *id873
   cf:
   - jume
   - hodijume
@@ -21280,9 +21302,9 @@
   - blum（停用）
 - Ftnk:
   - jm`k
-  Hnv1: &id873
+  Hnv1: &id874
   - 刻者
-  Hnv3: *id873
+  Hnv3: *id874
   cf:
   - jum
   - -ik-
@@ -21305,9 +21327,9 @@
   - p'
 - Ftnk:
   - jmi_g'pto
-  Hnv1: &id874
+  Hnv1: &id875
   - 刻i美o
-  Hnv3: *id874
+  Hnv3: *id875
   cf:
   - jum
   - gupto
@@ -21331,10 +21353,10 @@
 - Ftnk:
   - jm
   - jme
-  Hnv1: &id875
+  Hnv1: &id876
   - 刻
   - 刻e
-  Hnv3: *id875
+  Hnv3: *id876
   cf:
   - jum
   cn:
@@ -21355,9 +21377,9 @@
   - p'
 - Ftnk:
   - jma
-  Hnv1: &id876
+  Hnv1: &id877
   - 刻a
-  Hnv3: *id876
+  Hnv3: *id877
   cf:
   - jum
   cn:
@@ -21378,9 +21400,9 @@
   - p'
 - Ftnk:
   - JU`n
-  Hnv1: &id877
+  Hnv1: &id878
   - 極
-  Hnv3: *id877
+  Hnv3: *id878
   cf:
   - ju
   dt:
@@ -21399,9 +21421,9 @@
   - c'
 - Ftnk:
   - june
-  Hnv1: &id878
+  Hnv1: &id879
   - 極e
-  Hnv3: *id878
+  Hnv3: *id879
   cf:
   - juN
   dt:
@@ -21420,9 +21442,9 @@
   - p'
 - Ftnk:
   - jun`m
-  Hnv1: &id879
+  Hnv1: &id880
   - 極太
-  Hnv3: *id879
+  Hnv3: *id880
   dt:
   - 01/7月/2025
   et:
@@ -21439,9 +21461,9 @@
   - p'
 - Ftnk:
   - jri_hca
-  Hnv1: &id880
+  Hnv1: &id881
   - 中i系a
-  Hnv3: *id880
+  Hnv3: *id881
   cf:
   - jure
   - haca
@@ -21461,9 +21483,9 @@
   - p'
 - Ftnk:
   - jri_gr`n
-  Hnv1: &id881
+  Hnv1: &id882
   - 中i學處
-  Hnv3: *id881
+  Hnv3: *id882
   cf:
   - jure
   - gorone
@@ -21483,9 +21505,9 @@
   - p'
 - Ftnk:
   - jri_vno
-  Hnv1: &id882
+  Hnv1: &id883
   - 中i位o
-  Hnv3: *id882
+  Hnv3: *id883
   cf:
   - jure
   - vino
@@ -21514,9 +21536,9 @@
   - ·kinbvise
 - Ftnk:
   - jri_rv
-  Hnv1: &id883
+  Hnv1: &id884
   - 中i圓
-  Hnv3: *id883
+  Hnv3: *id884
   cf:
   - jure
   - rave
@@ -21536,9 +21558,9 @@
   - p'
 - Ftnk:
   - jr
-  Hnv1: &id884
+  Hnv1: &id885
   - 中
-  Hnv3: *id884
+  Hnv3: *id885
   dt:
   - 18/9月/2025
   et:
@@ -21555,9 +21577,9 @@
   - p'
   va:
   - hure（停用）
-- Hnv1: &id885
+- Hnv1: &id886
   - 與
-  Hnv3: *id885
+  Hnv3: *id886
   dt:
   - 05/7月/2021
   ge:
@@ -21618,9 +21640,9 @@
   - p'
 - Ftnk:
   - sp
-  Hnv1: &id886
+  Hnv1: &id887
   - 來
-  Hnv3: *id886
+  Hnv3: *id887
   dt:
   - 09/7月/2019
   et:
@@ -21637,9 +21659,9 @@
   - v'
 - Ftnk:
   - sk`l
-  Hnv1: &id887
+  Hnv1: &id888
   - 胞類
-  Hnv3: *id887
+  Hnv3: *id888
   dt:
   - 10/7月/2019
   et:
@@ -21656,9 +21678,9 @@
   - cp'
 - Ftnk:
   - sk
-  Hnv1: &id888
+  Hnv1: &id889
   - 胞
-  Hnv3: *id888
+  Hnv3: *id889
   cf:
   - sikile
   - sule
@@ -21681,9 +21703,9 @@
   - cp'
 - Ftnk:
   - sk`d
-  Hnv1: &id889
+  Hnv1: &id890
   - 胞事
-  Hnv3: *id889
+  Hnv3: *id890
   cf:
   - sike
   - -od-
@@ -21703,9 +21725,9 @@
   - p'
 - Ftnk:
   - si`gr
-  Hnv1: &id890
+  Hnv1: &id891
   - 己學
-  Hnv3: *id890
+  Hnv3: *id891
   cf:
   - si
   - gor
@@ -21725,9 +21747,9 @@
   - v'
 - Ftnk:
   - siv
-  Hnv1: &id891
+  Hnv1: &id892
   - 灰
-  Hnv3: *id891
+  Hnv3: *id892
   dt:
   - 27/6月/2019
   et:
@@ -21745,9 +21767,9 @@
 - Ftnk:
   - sn
   - SIN
-  Hnv1: &id892
+  Hnv1: &id893
   - 諾
-  Hnv3: *id892
+  Hnv3: *id893
   dt:
   - 07/12月/2023
   et:
@@ -21782,9 +21804,9 @@
   - vn'
 - Ftnk:
   - s'ng
-  Hnv1: &id893
+  Hnv1: &id894
   - 辛
-  Hnv3: *id893
+  Hnv3: *id894
   dt:
   - 10/7月/2019
   et:
@@ -21801,9 +21823,9 @@
   - p'
 - Ftnk:
   - s`lp`k
-  Hnv1: &id894
+  Hnv1: &id895
   - 己理者
-  Hnv3: *id894
+  Hnv3: *id895
   cf:
   - si
   - lop
@@ -21823,6 +21845,21 @@
   - cp'
   va:
   - diktatore
+- Hnv1: &id896
+  - 除
+  Hnv3: *id896
+  dt:
+  - 10/7月/2019
+  ge:
+  - divide by
+  gn:
+  - 除以
+  lx:
+  - se
+  ph:
+  - se
+  ps:
+  - t'
 - Ftnk:
   - SE
   Hnv1:
@@ -21841,26 +21878,11 @@
   - se
   ps:
   - vn'
-- Hnv1: &id895
-  - 除
-  Hnv3: *id895
-  dt:
-  - 10/7月/2019
-  ge:
-  - divide by
-  gn:
-  - 除以
-  lx:
-  - se
-  ph:
-  - se
-  ps:
-  - t'
 - Ftnk:
   - '|st'
-  Hnv1: &id896
+  Hnv1: &id897
   - 所感
-  Hnv3: *id896
+  Hnv3: *id897
   cf:
   - sat
   cn:
@@ -21881,9 +21903,9 @@
   - p'
 - Ftnk:
   - s`kf
-  Hnv1: &id897
+  Hnv1: &id898
   - 己信
-  Hnv3: *id897
+  Hnv3: *id898
   cf:
   - si
   - kef
@@ -21906,9 +21928,9 @@
   - p'
 - Ftnk:
   - s`kf`d
-  Hnv1: &id898
+  Hnv1: &id899
   - 己信事
-  Hnv3: *id898
+  Hnv3: *id899
   cf:
   - sekefe
   - kef
@@ -21931,9 +21953,9 @@
   - p'
 - Ftnk:
   - sej
-  Hnv1: &id899
+  Hnv1: &id900
   - 雄
-  Hnv3: *id899
+  Hnv3: *id900
   dt:
   - 09/7月/2019
   et:
@@ -21950,9 +21972,9 @@
   - p'
 - Ftnk:
   - se`jh
-  Hnv1: &id900
+  Hnv1: &id901
   - 己e好
-  Hnv3: *id900
+  Hnv3: *id901
   cf:
   - si
   - jehe
@@ -21993,9 +22015,9 @@
   - vn'
 - Ftnk:
   - s'nt
-  Hnv1: &id901
+  Hnv1: &id902
   - 晶
-  Hnv3: *id901
+  Hnv3: *id902
   dt:
   - 03/11月/2022
   et:
@@ -22013,9 +22035,9 @@
 - Ftnk:
   - sl_.
   - sel_.
-  Hnv1: &id902
+  Hnv1: &id903
   - 齊
-  Hnv3: *id902
+  Hnv3: *id903
   dt:
   - 08/7月/2019
   et:
@@ -22032,9 +22054,9 @@
   - v'
 - Ftnk:
   - sl`z
-  Hnv1: &id903
+  Hnv1: &id904
   - 齊化
-  Hnv3: *id903
+  Hnv3: *id904
   cf:
   - sel
   - -iz-
@@ -22057,9 +22079,9 @@
   - v'
 - Ftnk:
   - sl`z`d
-  Hnv1: &id904
+  Hnv1: &id905
   - 齊化事
-  Hnv3: *id904
+  Hnv3: *id905
   cf:
   - seliz
   - -od-
@@ -22082,9 +22104,9 @@
 - Ftnk:
   - sl
   - sle
-  Hnv1: &id905
+  Hnv1: &id906
   - 齊
-  Hnv3: *id905
+  Hnv3: *id906
   an:
   - nasele
   cf:
@@ -22107,9 +22129,9 @@
   - p'
 - Ftnk:
   - sla
-  Hnv1: &id906
+  Hnv1: &id907
   - 齊a
-  Hnv3: *id906
+  Hnv3: *id907
   cf:
   - sel
   dt:
@@ -22128,9 +22150,9 @@
   - p'
 - Ftnk:
   - sl`d
-  Hnv1: &id907
+  Hnv1: &id908
   - 齊事
-  Hnv3: *id907
+  Hnv3: *id908
   cf:
   - sel
   cn:
@@ -22151,9 +22173,9 @@
   - p'
 - Ftnk:
   - s`rj
-  Hnv1: &id908
+  Hnv1: &id909
   - 己敬
-  Hnv3: *id908
+  Hnv3: *id909
   cf:
   - si
   - roj
@@ -22191,9 +22213,9 @@
   - vn'
 - Ftnk:
   - st
-  Hnv1: &id909
+  Hnv1: &id910
   - 感
-  Hnv3: *id909
+  Hnv3: *id910
   cf:
   - sete
   - satum
@@ -22216,9 +22238,9 @@
   - v'
 - Ftnk:
   - sti_fg
-  Hnv1: &id910
+  Hnv1: &id911
   - 感i風
-  Hnv3: *id910
+  Hnv3: *id911
   cf:
   - sat
   - fug
@@ -22238,9 +22260,9 @@
   - v'
 - Ftnk:
   - st`m
-  Hnv1: &id911
+  Hnv1: &id912
   - 感太
-  Hnv3: *id911
+  Hnv3: *id912
   cf:
   - sat
   - satumoda
@@ -22263,9 +22285,9 @@
   - v'
 - Ftnk:
   - st`m`d
-  Hnv1: &id912
+  Hnv1: &id913
   - 感太事
-  Hnv3: *id912
+  Hnv3: *id913
   cf:
   - satum
   - sat
@@ -22290,9 +22312,9 @@
   - sone（停用）
 - Ftnk:
   - sdi_vka
-  Hnv1: &id913
+  Hnv1: &id914
   - 今i代a
-  Hnv3: *id913
+  Hnv3: *id914
   cf:
   - sade
   - veka
@@ -22315,9 +22337,9 @@
   - p'
 - Ftnk:
   - sdi_ld
-  Hnv1: &id914
+  Hnv1: &id915
   - 今i日
-  Hnv3: *id914
+  Hnv3: *id915
   cf:
   - sade
   - lado
@@ -22350,9 +22372,9 @@
   - (HBS)
 - Ftnk:
   - sd
-  Hnv1: &id915
+  Hnv1: &id916
   - 今
-  Hnv3: *id915
+  Hnv3: *id916
   cf:
   - posade
   - vosade
@@ -22376,9 +22398,9 @@
   - p'
 - Ftnk:
   - sdu
-  Hnv1: &id916
+  Hnv1: &id917
   - 今u
-  Hnv3: *id916
+  Hnv3: *id917
   dt:
   - 16/10月/2025
   ge:
@@ -22397,9 +22419,9 @@
   - sadu mi ugorone .
 - Ftnk:
   - sg
-  Hnv1: &id917
+  Hnv1: &id918
   - 破
-  Hnv3: *id917
+  Hnv3: *id918
   dt:
   - 27/6月/2019
   et:
@@ -22416,9 +22438,9 @@
   - v'
 - Ftnk:
   - sg`si_t'rt
-  Hnv1: &id918
+  Hnv1: &id919
   - 破焉i糕
-  Hnv3: *id918
+  Hnv3: *id919
   cf:
   - sagase
   - torta
@@ -22438,9 +22460,9 @@
   - p'
 - Ftnk:
   - sg`s
-  Hnv1: &id919
+  Hnv1: &id920
   - 破焉
-  Hnv3: *id919
+  Hnv3: *id920
   cf:
   - sag
   - -as-
@@ -22462,9 +22484,9 @@
   - p'
 - Ftnk:
   - sg`p
-  Hnv1: &id920
+  Hnv1: &id921
   - 破可
-  Hnv3: *id920
+  Hnv3: *id921
   cf:
   - sag
   - -op-
@@ -22485,10 +22507,10 @@
 - Ftnk:
   - sj
   - sj_.
-  Hnv1: &id921
+  Hnv1: &id922
   - 正
   - 正.
-  Hnv3: *id921
+  Hnv3: *id922
   cf:
   - saje
   dt:
@@ -22507,9 +22529,9 @@
   - hf'
 - Ftnk:
   - sj
-  Hnv1: &id922
+  Hnv1: &id923
   - 正
-  Hnv3: *id922
+  Hnv3: *id923
   cf:
   - saj
   cn:
@@ -22530,9 +22552,9 @@
   - p'
 - Ftnk:
   - sju
-  Hnv1: &id923
+  Hnv1: &id924
   - 正u
-  Hnv3: *id923
+  Hnv3: *id924
   cf:
   - saje
   - saj
@@ -22555,9 +22577,9 @@
   - c'
 - Ftnk:
   - ssi_bl'n
-  Hnv1: &id924
+  Hnv1: &id925
   - 國i腦
-  Hnv3: *id924
+  Hnv3: *id925
   cf:
   - saso
   - blane
@@ -22582,9 +22604,9 @@
   - p'
 - Ftnk:
   - ssi_kr'l
-  Hnv1: &id925
+  Hnv1: &id926
   - 國i君
-  Hnv3: *id925
+  Hnv3: *id926
   cf:
   - saso
   - krale
@@ -22604,9 +22626,9 @@
   - p'
 - Ftnk:
   - ssi_jn`z
-  Hnv1: &id926
+  Hnv1: &id927
   - 國i一化
-  Hnv3: *id926
+  Hnv3: *id927
   cf:
   - saso
   - jenizo
@@ -22629,9 +22651,9 @@
   - p'
 - Ftnk:
   - ssi_ln
-  Hnv1: &id927
+  Hnv1: &id928
   - 國i人
-  Hnv3: *id927
+  Hnv3: *id928
   dt:
   - 14/4月/2024
   et:
@@ -22648,9 +22670,9 @@
   - p'
 - Ftnk:
   - ss`te
-  Hnv1: &id928
+  Hnv1: &id929
   - 國部e
-  Hnv3: *id928
+  Hnv3: *id929
   cf:
   - saso
   - sasato
@@ -22674,10 +22696,10 @@
 - Ftnk:
   - ss`t
   - ss`to
-  Hnv1: &id929
+  Hnv1: &id930
   - 國部
   - 國部o
-  Hnv3: *id929
+  Hnv3: *id930
   cf:
   - saso
   - sasate
@@ -22703,9 +22725,9 @@
 - Ftnk:
   - ss
   - sso
-  Hnv1: &id930
+  Hnv1: &id931
   - 國
-  Hnv3: *id930
+  Hnv3: *id931
   cf:
   - saseco
   cn:
@@ -22727,10 +22749,10 @@
 - Ftnk:
   - '|sf'
   - '|sfa'
-  Hnv1: &id931
+  Hnv1: &id932
   - 所生
   - 所生a
-  Hnv3: *id931
+  Hnv3: *id932
   cf:
   - sof
   cn:
@@ -22751,9 +22773,9 @@
   - p'
 - Ftnk:
   - s'vr
-  Hnv1: &id932
+  Hnv1: &id933
   - 猿
-  Hnv3: *id932
+  Hnv3: *id933
   dt:
   - 11/2月/2020
   et:
@@ -22790,9 +22812,9 @@
   - vn'
 - Ftnk:
   - s'nh
-  Hnv1: &id933
+  Hnv1: &id934
   - 瑚
-  Hnv3: *id933
+  Hnv3: *id934
   dt:
   - 21/2月/2026
   et:
@@ -22809,9 +22831,9 @@
   - cp'
 - Ftnk:
   - s'nd
-  Hnv1: &id934
+  Hnv1: &id935
   - 蒜
-  Hnv3: *id934
+  Hnv3: *id935
   dt:
   - 10/1月/2025
   et:
@@ -22828,9 +22850,9 @@
   - p'
 - Ftnk:
   - SO
-  Hnv1: &id935
+  Hnv1: &id936
   - 與o
-  Hnv3: *id935
+  Hnv3: *id936
   cf:
   - s
   dt:
@@ -22849,9 +22871,9 @@
   - h'
 - Ftnk:
   - sh
-  Hnv1: &id936
+  Hnv1: &id937
   - 蔥
-  Hnv3: *id936
+  Hnv3: *id937
   dt:
   - 06/3月/2026
   et:
@@ -22872,9 +22894,9 @@
   - soha ravaje
 - Ftnk:
   - '|sb'
-  Hnv1: &id937
+  Hnv1: &id938
   - 所尿
-  Hnv3: *id937
+  Hnv3: *id938
   cf:
   - sub
   - napere
@@ -22897,9 +22919,9 @@
   - p'
 - Ftnk:
   - sc
-  Hnv1: &id938
+  Hnv1: &id939
   - 試
-  Hnv3: *id938
+  Hnv3: *id939
   cf:
   - soco
   cn:
@@ -22920,9 +22942,9 @@
   - v'
 - Ftnk:
   - sco
-  Hnv1: &id939
+  Hnv1: &id940
   - 試o
-  Hnv3: *id939
+  Hnv3: *id940
   cf:
   - soc
   - gorisoco
@@ -22945,9 +22967,9 @@
   - p'
 - Ftnk:
   - s'sn
-  Hnv1: &id940
+  Hnv1: &id941
   - 松
-  Hnv3: *id940
+  Hnv3: *id941
   dt:
   - 10/7月/2019
   et:
@@ -22964,9 +22986,9 @@
   - p'
 - Ftnk:
   - sf
-  Hnv1: &id941
+  Hnv1: &id942
   - 生
-  Hnv3: *id941
+  Hnv3: *id942
   cf:
   - sofa
   - safa
@@ -22989,9 +23011,9 @@
   - v'
 - Ftnk:
   - sfi_|gr
-  Hnv1: &id942
+  Hnv1: &id943
   - 生i所學
-  Hnv3: *id942
+  Hnv3: *id943
   cf:
   - sofa
   - gara
@@ -23011,9 +23033,9 @@
   - p'
 - Ftnk:
   - sfi_jh
-  Hnv1: &id943
+  Hnv1: &id944
   - 生i好
-  Hnv3: *id943
+  Hnv3: *id944
   cf:
   - sofa
   - jehe
@@ -23036,9 +23058,9 @@
   - p'
 - Ftnk:
   - sfa
-  Hnv1: &id944
+  Hnv1: &id945
   - 生a
-  Hnv3: *id944
+  Hnv3: *id945
   cf:
   - sof
   cn:
@@ -23059,9 +23081,9 @@
   - p'
 - Ftnk:
   - sov
-  Hnv1: &id945
+  Hnv1: &id946
   - 弟
-  Hnv3: *id945
+  Hnv3: *id946
   dt:
   - 27/6月/2019
   et:
@@ -23078,9 +23100,9 @@
   - cp'
 - Ftnk:
   - '|sr'
-  Hnv1: &id946
+  Hnv1: &id947
   - 所目
-  Hnv3: *id946
+  Hnv3: *id947
   cf:
   - sur
   cn:
@@ -23101,9 +23123,9 @@
   - p'
 - Ftnk:
   - '|sra'
-  Hnv1: &id947
+  Hnv1: &id948
   - 所目a
-  Hnv3: *id947
+  Hnv3: *id948
   cf:
   - sur
   cn:
@@ -23155,9 +23177,9 @@
   - '3'
 - Ftnk:
   - sb
-  Hnv1: &id948
+  Hnv1: &id949
   - 尿
-  Hnv3: *id948
+  Hnv3: *id949
   cf:
   - sobe
   cn:
@@ -23178,9 +23200,9 @@
   - v'
 - Ftnk:
   - suti_gk
-  Hnv1: &id949
+  Hnv1: &id950
   - 口i下
-  Hnv3: *id949
+  Hnv3: *id950
   cf:
   - sute
   - gike
@@ -23200,9 +23222,9 @@
   - p'
 - Ftnk:
   - suti_cn
-  Hnv1: &id950
+  Hnv1: &id951
   - 口i門
-  Hnv3: *id950
+  Hnv3: *id951
   cf:
   - sute
   - cine
@@ -23225,9 +23247,9 @@
   - p'
 - Ftnk:
   - suti_lt
-  Hnv1: &id951
+  Hnv1: &id952
   - 口i毛
-  Hnv3: *id951
+  Hnv3: *id952
   cf:
   - sute
   - lute
@@ -23247,9 +23269,9 @@
   - p'
 - Ftnk:
   - sut
-  Hnv1: &id952
+  Hnv1: &id953
   - 口
-  Hnv3: *id952
+  Hnv3: *id953
   dt:
   - 10/7月/2019
   et:
@@ -23266,9 +23288,9 @@
   - p'
 - Ftnk:
   - su`gr`k
-  Hnv1: &id953
+  Hnv1: &id954
   - 與學者
-  Hnv3: *id953
+  Hnv3: *id954
   cf:
   - gorike
   cn:
@@ -23289,9 +23311,9 @@
   - p'
 - Ftnk:
   - su`|cta
-  Hnv1: &id954
+  Hnv1: &id955
   - 與所耳a
-  Hnv3: *id954
+  Hnv3: *id955
   cf:
   - s
   - cuta
@@ -23314,9 +23336,9 @@
   - p'
 - Ftnk:
   - s`st
-  Hnv1: &id955
+  Hnv1: &id956
   - 與感
-  Hnv3: *id955
+  Hnv3: *id956
   cf:
   - su-
   - sat
@@ -23337,9 +23359,9 @@
 - Ftnk:
   - sz
   - sz_.
-  Hnv1: &id956
+  Hnv1: &id957
   - 悲
-  Hnv3: *id956
+  Hnv3: *id957
   cf:
   - suze
   cn:
@@ -23360,9 +23382,9 @@
   - v'
 - Ftnk:
   - szi_fon
-  Hnv1: &id957
+  Hnv1: &id958
   - 悲i液
-  Hnv3: *id957
+  Hnv3: *id958
   cf:
   - suz
   - fone
@@ -23386,10 +23408,10 @@
 - Ftnk:
   - sz
   - sze
-  Hnv1: &id958
+  Hnv1: &id959
   - 悲
   - 悲e
-  Hnv3: *id958
+  Hnv3: *id959
   cf:
   - suz
   cn:
@@ -23410,9 +23432,9 @@
   - p'
 - Ftnk:
   - sz`d
-  Hnv1: &id959
+  Hnv1: &id960
   - 悲事
-  Hnv3: *id959
+  Hnv3: *id960
   cf:
   - suze
   - -od-
@@ -23434,9 +23456,9 @@
   - p'
 - Ftnk:
   - smi_hto
-  Hnv1: &id960
+  Hnv1: &id961
   - 時i慎
-  Hnv3: *id960
+  Hnv3: *id961
   cf:
   - sume
   - hato
@@ -23459,9 +23481,9 @@
   - p'
 - Ftnk:
   - smi_tg
-  Hnv1: &id961
+  Hnv1: &id962
   - 時i主
-  Hnv3: *id961
+  Hnv3: *id962
   cf:
   - sume
   - tege
@@ -23481,9 +23503,9 @@
   - p'
 - Ftnk:
   - sm`k
-  Hnv1: &id962
+  Hnv1: &id963
   - 時者
-  Hnv3: *id962
+  Hnv3: *id963
   cf:
   - sume
   cn:
@@ -23504,9 +23526,9 @@
   - p'
 - Ftnk:
   - smi_z`mc
-  Hnv1: &id963
+  Hnv1: &id964
   - 時i自市
-  Hnv3: *id963
+  Hnv3: *id964
   cf:
   - sume
   - zumic
@@ -23529,9 +23551,9 @@
   - v'
 - Ftnk:
   - smi_f`mc
-  Hnv1: &id964
+  Hnv1: &id965
   - 時i向市
-  Hnv3: *id964
+  Hnv3: *id965
   cf:
   - sume
   - fumic
@@ -23554,9 +23576,9 @@
   - v'
 - Ftnk:
   - smi_mc
-  Hnv1: &id965
+  Hnv1: &id966
   - 時i市
-  Hnv3: *id965
+  Hnv3: *id966
   cf:
   - sume
   - mic
@@ -23579,9 +23601,9 @@
   - v'
 - Ftnk:
   - sm
-  Hnv1: &id966
+  Hnv1: &id967
   - 時
-  Hnv3: *id966
+  Hnv3: *id967
   cf:
   - sumo
   cn:
@@ -23602,9 +23624,9 @@
   - p'
 - Ftnk:
   - smo
-  Hnv1: &id967
+  Hnv1: &id968
   - 時o
-  Hnv3: *id967
+  Hnv3: *id968
   cf:
   - sume
   cn:
@@ -23643,9 +23665,9 @@
   - vn'
 - Ftnk:
   - sul
-  Hnv1: &id968
+  Hnv1: &id969
   - 兄
-  Hnv3: *id968
+  Hnv3: *id969
   dt:
   - 27/6月/2019
   et:
@@ -23662,9 +23684,9 @@
   - cp'
 - Ftnk:
   - sr
-  Hnv1: &id969
+  Hnv1: &id970
   - 目
-  Hnv3: *id969
+  Hnv3: *id970
   dt:
   - 27/6月/2019
   et:
@@ -23681,9 +23703,9 @@
   - v'
 - Ftnk:
   - sr`k
-  Hnv1: &id970
+  Hnv1: &id971
   - 目者
-  Hnv3: *id970
+  Hnv3: *id971
   cf:
   - sur
   - -ik-
@@ -23703,9 +23725,9 @@
   - p'
 - Ftnk:
   - sre
-  Hnv1: &id971
+  Hnv1: &id972
   - 目e
-  Hnv3: *id971
+  Hnv3: *id972
   cf:
   - sur
   cn:
@@ -23726,9 +23748,9 @@
   - p'
 - Ftnk:
   - su`rd`k
-  Hnv1: &id972
+  Hnv1: &id973
   - 與工者
-  Hnv3: *id972
+  Hnv3: *id973
   cf:
   - rad
   cn:
@@ -23749,9 +23771,9 @@
   - p'
 - Ftnk:
   - SPI_NA_KA
-  Hnv1: &id973
+  Hnv1: &id974
   - 菠
-  Hnv3: *id973
+  Hnv3: *id974
   dt:
   - 10/7月/2019
   et:
@@ -23768,9 +23790,9 @@
   - p'
 - Ftnk:
   - '|sp''j'
-  Hnv1: &id974
+  Hnv1: &id975
   - 所競
-  Hnv3: *id974
+  Hnv3: *id975
   cf:
   - spaj
   dt:
@@ -23789,9 +23811,9 @@
   - p'
 - Ftnk:
   - sp'j
-  Hnv1: &id975
+  Hnv1: &id976
   - 競
-  Hnv3: *id975
+  Hnv3: *id976
   dt:
   - 11/2月/2021
   et:
@@ -23808,9 +23830,9 @@
   - v'
 - Ftnk:
   - sp'ji_|st
-  Hnv1: &id976
+  Hnv1: &id977
   - 競i所感
-  Hnv3: *id976
+  Hnv3: *id977
   cf:
   - spajisat
   - spaj
@@ -23831,9 +23853,9 @@
   - p'
 - Ftnk:
   - sp'ji_st
-  Hnv1: &id977
+  Hnv1: &id978
   - 競i感
-  Hnv3: *id977
+  Hnv3: *id978
   cf:
   - spaj
   - sat
@@ -23853,9 +23875,9 @@
   - v'
 - Ftnk:
   - sp'ji_|ml
-  Hnv1: &id978
+  Hnv1: &id979
   - 競i所求
-  Hnv3: *id978
+  Hnv3: *id979
   cf:
   - spaj
   - male
@@ -23876,9 +23898,9 @@
   - p'
 - Ftnk:
   - sp'j`n
-  Hnv1: &id979
+  Hnv1: &id980
   - 競處
-  Hnv3: *id979
+  Hnv3: *id980
   cf:
   - spaj
   - -on-
@@ -23898,9 +23920,9 @@
   - p'
 - Ftnk:
   - st'h
-  Hnv1: &id980
+  Hnv1: &id981
   - 詩
-  Hnv3: *id980
+  Hnv3: *id981
   dt:
   - 10/7月/2019
   et:
@@ -23917,9 +23939,9 @@
   - p'
 - Ftnk:
   - st'ni_nra
-  Hnv1: &id981
+  Hnv1: &id982
   - 壁i粘a
-  Hnv3: *id981
+  Hnv3: *id982
   cf:
   - steno
   - nira
@@ -23939,9 +23961,9 @@
   - p'
 - Ftnk:
   - st'na
-  Hnv1: &id982
+  Hnv1: &id983
   - 壁a
-  Hnv3: *id982
+  Hnv3: *id983
   cf:
   - steno
   dt:
@@ -23960,9 +23982,9 @@
   - p'
 - Ftnk:
   - st'n
-  Hnv1: &id983
+  Hnv1: &id984
   - 壁
-  Hnv3: *id983
+  Hnv3: *id984
   cf:
   - stena
   dt:
@@ -23984,10 +24006,10 @@
 - Ftnk:
   - st'li_|gr
   - st'li_|gra
-  Hnv1: &id984
+  Hnv1: &id985
   - 星i所學
   - 星i所學a
-  Hnv3: *id984
+  Hnv3: *id985
   cf:
   - stela
   - gara
@@ -24007,9 +24029,9 @@
   - p'
 - Ftnk:
   - st'l
-  Hnv1: &id985
+  Hnv1: &id986
   - 星
-  Hnv3: *id985
+  Hnv3: *id986
   dt:
   - 27/12月/2020
   et:
@@ -24028,9 +24050,9 @@
   - toze（停用）
 - Ftnk:
   - st'g
-  Hnv1: &id986
+  Hnv1: &id987
   - 夾
-  Hnv3: *id986
+  Hnv3: *id987
   dt:
   - 30/6月/2025
   et:
@@ -24047,9 +24069,9 @@
   - v'
 - Ftnk:
   - st'gi_tt
-  Hnv1: &id987
+  Hnv1: &id988
   - 夾i刀
-  Hnv3: *id987
+  Hnv3: *id988
   cf:
   - stag
   - tat
@@ -24069,9 +24091,9 @@
   - v'
 - Ftnk:
   - st'gi_tt`r
-  Hnv1: &id988
+  Hnv1: &id989
   - 夾i刀具
-  Hnv3: *id988
+  Hnv3: *id989
   cf:
   - stagitat
   - -or-
@@ -24091,9 +24113,9 @@
   - p'
 - Ftnk:
   - st'go
-  Hnv1: &id989
+  Hnv1: &id990
   - 夾o
-  Hnv3: *id989
+  Hnv3: *id990
   cf:
   - stag
   dt:
@@ -24112,9 +24134,9 @@
   - p'
 - Ftnk:
   - sk'p`c
-  Hnv1: &id990
+  Hnv1: &id991
   - 鷹子
-  Hnv3: *id990
+  Hnv3: *id991
   cf:
   - skipe
   - -ic-
@@ -24136,9 +24158,9 @@
   - falko（停用）
 - Ftnk:
   - sk'p
-  Hnv1: &id991
+  Hnv1: &id992
   - 鷹
-  Hnv3: *id991
+  Hnv3: *id992
   dt:
   - 04/7月/2025
   et:
@@ -24157,9 +24179,9 @@
   - qakvilo（停用）
 - Ftnk:
   - sk'p`m
-  Hnv1: &id992
+  Hnv1: &id993
   - 鷹太
-  Hnv3: *id992
+  Hnv3: *id993
   cf:
   - skipe
   - -um-
@@ -24179,9 +24201,9 @@
   - cp'
 - Ftnk:
   - sn'g_.
-  Hnv1: &id993
+  Hnv1: &id994
   - 雪.
-  Hnv3: *id993
+  Hnv3: *id994
   cf:
   - snege
   dt:
@@ -24200,9 +24222,9 @@
   - v'
 - Ftnk:
   - sn'gi_rb
-  Hnv1: &id994
+  Hnv1: &id995
   - 雪i鱼
-  Hnv3: *id994
+  Hnv3: *id995
   cf:
   - snege
   - ribe
@@ -24222,9 +24244,9 @@
   - cp'
 - Ftnk:
   - sn'g
-  Hnv1: &id995
+  Hnv1: &id996
   - 雪
-  Hnv3: *id995
+  Hnv3: *id996
   cf:
   - sneg
   dt:
@@ -24243,9 +24265,9 @@
   - p'
 - Ftnk:
   - sl'k_.
-  Hnv1: &id996
+  Hnv1: &id997
   - 鼻.
-  Hnv3: *id996
+  Hnv3: *id997
   cf:
   - slike
   - sluke
@@ -24268,9 +24290,9 @@
   - v'
 - Ftnk:
   - sl'ki_jh
-  Hnv1: &id997
+  Hnv1: &id998
   - 鼻i好
-  Hnv3: *id997
+  Hnv3: *id998
   cf:
   - slik
   - jehe
@@ -24293,9 +24315,9 @@
   - p'
 - Ftnk:
   - sl'ki_fr
-  Hnv1: &id998
+  Hnv1: &id999
   - 鼻i惡
-  Hnv3: *id998
+  Hnv3: *id999
   cf:
   - slik
   - fare
@@ -24319,10 +24341,10 @@
 - Ftnk:
   - sl'k
   - sl'ke
-  Hnv1: &id999
+  Hnv1: &id1000
   - 鼻
   - 鼻e
-  Hnv3: *id999
+  Hnv3: *id1000
   cf:
   - slik
   cn:
@@ -24343,9 +24365,9 @@
   - p'
 - Ftnk:
   - '|sl''p'
-  Hnv1: &id1000
+  Hnv1: &id1001
   - 所憶
-  Hnv3: *id1000
+  Hnv3: *id1001
   cf:
   - slap
   cn:
@@ -24366,9 +24388,9 @@
   - p'
 - Ftnk:
   - sl'p
-  Hnv1: &id1001
+  Hnv1: &id1002
   - 憶
-  Hnv3: *id1001
+  Hnv3: *id1002
   dt:
   - 14/3月/2021
   et:
@@ -24387,9 +24409,9 @@
   - pam
 - Ftnk:
   - sl'p`n
-  Hnv1: &id1002
+  Hnv1: &id1003
   - 憶處
-  Hnv3: *id1002
+  Hnv3: *id1003
   cf:
   - slap
   - -on-
@@ -24411,9 +24433,9 @@
   - p'
 - Ftnk:
   - sl'di_g'ndo
-  Hnv1: &id1003
+  Hnv1: &id1004
   - 甘i柱o
-  Hnv3: *id1003
+  Hnv3: *id1004
   cf:
   - slade
   - gaNdo
@@ -24433,9 +24455,9 @@
   - p'
 - Ftnk:
   - sl'di_fk
-  Hnv1: &id1004
+  Hnv1: &id1005
   - 甘i菜
-  Hnv3: *id1004
+  Hnv3: *id1005
   cf:
   - slade
   - foka
@@ -24455,9 +24477,9 @@
   - p'
 - Ftnk:
   - sl'd
-  Hnv1: &id1005
+  Hnv1: &id1006
   - 甘
-  Hnv3: *id1005
+  Hnv3: *id1006
   cf:
   - slado
   cn:
@@ -24478,9 +24500,9 @@
   - p'
 - Ftnk:
   - sl'da
-  Hnv1: &id1006
+  Hnv1: &id1007
   - 甘a
-  Hnv3: *id1006
+  Hnv3: *id1007
   cf:
   - slade
   dt:
@@ -24499,9 +24521,9 @@
   - p'
 - Ftnk:
   - sl'do
-  Hnv1: &id1007
+  Hnv1: &id1008
   - 甘o
-  Hnv3: *id1007
+  Hnv3: *id1008
   cf:
   - slade
   - sladove
@@ -24524,9 +24546,9 @@
   - p'
 - Ftnk:
   - sl'd`v
-  Hnv1: &id1008
+  Hnv1: &id1009
   - 甘衆
-  Hnv3: *id1008
+  Hnv3: *id1009
   cf:
   - slado
   - slade
@@ -24549,9 +24571,9 @@
   - p'
 - Ftnk:
   - sl'b`z
-  Hnv1: &id1009
+  Hnv1: &id1010
   - 逸化
-  Hnv3: *id1009
+  Hnv3: *id1010
   cf:
   - slobe
   - -iz-
@@ -24571,9 +24593,9 @@
   - v'
 - Ftnk:
   - sl'b`z`d
-  Hnv1: &id1010
+  Hnv1: &id1011
   - 逸化事
-  Hnv3: *id1010
+  Hnv3: *id1011
   cf:
   - slobiz
   - -od-
@@ -24595,9 +24617,9 @@
   - p'
 - Ftnk:
   - sl'b
-  Hnv1: &id1011
+  Hnv1: &id1012
   - 逸
-  Hnv3: *id1011
+  Hnv3: *id1012
   cf:
   - sloboda
   cn:
@@ -24618,9 +24640,9 @@
   - p'
 - Ftnk:
   - sl'b`d
-  Hnv1: &id1012
+  Hnv1: &id1013
   - 逸事
-  Hnv3: *id1012
+  Hnv3: *id1013
   cf:
   - slobe
   cn:
@@ -24641,9 +24663,9 @@
   - p'
 - Ftnk:
   - sl'n
-  Hnv1: &id1013
+  Hnv1: &id1014
   - 象
-  Hnv3: *id1013
+  Hnv3: *id1014
   dt:
   - 02/6月/2022
   et:
@@ -24660,9 +24682,9 @@
   - cp'
 - Ftnk:
   - '|sl''k'
-  Hnv1: &id1014
+  Hnv1: &id1015
   - 所鼻
-  Hnv3: *id1014
+  Hnv3: *id1015
   cf:
   - slik
   cn:
@@ -24683,9 +24705,9 @@
   - p'
 - Ftnk:
   - sl'm
-  Hnv1: &id1015
+  Hnv1: &id1016
   - 身
-  Hnv3: *id1015
+  Hnv3: *id1016
   dt:
   - 08/7月/2025
   et:
@@ -24702,9 +24724,9 @@
   - p'
 - Ftnk:
   - sl'mo
-  Hnv1: &id1016
+  Hnv1: &id1017
   - 身o
-  Hnv3: *id1016
+  Hnv3: *id1017
   cf:
   - slume
   dt:
@@ -24721,54 +24743,36 @@
   - slumo
   ps:
   - p'
-- Hnv1: &id1017
+- Hnv1: &id1018
   - 自
-  Hnv3: *id1017
-  dn:
-  - 同“z”，可用于辅音开头的与格代词之前。
-  - 五元文“z u-”的拉丁写法。
+  Hnv3: *id1018
   dt:
   - 05/7月/2021
   ge:
   - from, due to
-  - from, due to
   gn:
-  - 从，由于
   - 从，由于
   lx:
   - z
   ph:
   - z
-  - zu
   ps:
   - k'
-  - k'
-  se:
-  - zu
-  sn:
-  - '1'
-  - '2'
   xn:
   - 你从哪里来？
   - 我给他送礼是由于他的帮助。
   - 谢谢你的礼物。
   - 党的胜利源于人民的力量。
-  - 你从哪里来？
-  - 我还击他是因为他打我。
-  - =linam zu deje ta.
   xv:
   - z cu ti sip .? (=zu cu ti sip .?)
   - mi lu jehidaj z ujafi la .
   - linam z udeje ta .
   - luca abamisove z ugico alinove .
-  - zu cu ti sip .? (=z cu ti sip .?)
-  - mi le ratif zu ku li me tif . (=mi le ratif z ku li me tif .)
-  - linam z udeje ta .
 - Ftnk:
   - ZI
-  Hnv1: &id1018
+  Hnv1: &id1019
   - 如
-  Hnv3: *id1018
+  Hnv3: *id1019
   cf:
   - zil
   cn:
@@ -24789,9 +24793,9 @@
   - h'
 - Ftnk:
   - zbi_dr
-  Hnv1: &id1019
+  Hnv1: &id1020
   - 短i木
-  Hnv3: *id1019
+  Hnv3: *id1020
   cf:
   - zibe
   - dere
@@ -24812,10 +24816,10 @@
 - Ftnk:
   - zbi_mc
   - zbi_mce
-  Hnv1: &id1020
+  Hnv1: &id1021
   - 短i市
   - 短i市e
-  Hnv3: *id1020
+  Hnv3: *id1021
   cf:
   - zibe
   - mice
@@ -24838,9 +24842,9 @@
   - p'
 - Ftnk:
   - zb
-  Hnv1: &id1021
+  Hnv1: &id1022
   - 短
-  Hnv3: *id1021
+  Hnv3: *id1022
   dt:
   - 02/7月/2019
   et:
@@ -24857,9 +24861,9 @@
   - p'
 - Ftnk:
   - zz
-  Hnv1: &id1022
+  Hnv1: &id1023
   - 磁
-  Hnv3: *id1022
+  Hnv3: *id1023
   dt:
   - 27/12月/2019
   et:
@@ -24876,9 +24880,9 @@
   - p'
 - Ftnk:
   - zmj
-  Hnv1: &id1023
+  Hnv1: &id1024
   - 蛇
-  Hnv3: *id1023
+  Hnv3: *id1024
   dt:
   - 15/6月/2022
   et:
@@ -24895,9 +24899,9 @@
   - cp'
 - Ftnk:
   - zl_.
-  Hnv1: &id1024
+  Hnv1: &id1025
   - 似
-  Hnv3: *id1024
+  Hnv3: *id1025
   cf:
   - zi
   - zile
@@ -24921,10 +24925,10 @@
 - Ftnk:
   - zl
   - zle
-  Hnv1: &id1025
+  Hnv1: &id1026
   - 似
   - 似e
-  Hnv3: *id1025
+  Hnv3: *id1026
   cf:
   - zil
   cn:
@@ -24945,9 +24949,9 @@
   - p'
 - Ftnk:
   - zlu
-  Hnv1: &id1026
+  Hnv1: &id1027
   - 似u
-  Hnv3: *id1026
+  Hnv3: *id1027
   cf:
   - zil
   cn:
@@ -24968,9 +24972,9 @@
   - c'
 - Ftnk:
   - zt
-  Hnv1: &id1027
+  Hnv1: &id1028
   - 疾
-  Hnv3: *id1027
+  Hnv3: *id1028
   cf:
   - nazet
   cn:
@@ -24991,9 +24995,9 @@
   - v'
 - Ftnk:
   - zt`c
-  Hnv1: &id1028
+  Hnv1: &id1029
   - 疾子
-  Hnv3: *id1028
+  Hnv3: *id1029
   dt:
   - 18/9月/2025
   et:
@@ -25011,10 +25015,10 @@
 - Ftnk:
   - zt
   - zte
-  Hnv1: &id1029
+  Hnv1: &id1030
   - 疾
   - 疾e
-  Hnv3: *id1029
+  Hnv3: *id1030
   cf:
   - zet
   dt:
@@ -25033,9 +25037,9 @@
   - p'
 - Ftnk:
   - zt`s
-  Hnv1: &id1030
+  Hnv1: &id1031
   - 疾焉
-  Hnv3: *id1030
+  Hnv3: *id1031
   cf:
   - zet
   - -as-
@@ -25055,9 +25059,9 @@
   - p'
 - Ftnk:
   - '|zse'
-  Hnv1: &id1031
+  Hnv1: &id1032
   - 所愛e
-  Hnv3: *id1031
+  Hnv3: *id1032
   cf:
   - zas
   dt:
@@ -25076,9 +25080,9 @@
   - cp'
 - Ftnk:
   - zvi_bn
-  Hnv1: &id1032
+  Hnv1: &id1033
   - 邑i邊
-  Hnv3: *id1032
+  Hnv3: *id1033
   cf:
   - zevo
   - bune
@@ -25098,9 +25102,9 @@
   - p'
 - Ftnk:
   - zvi_kr'l
-  Hnv1: &id1033
+  Hnv1: &id1034
   - 邑i君
-  Hnv3: *id1033
+  Hnv3: *id1034
   cf:
   - zevo
   - krale
@@ -25120,9 +25124,9 @@
   - p'
 - Ftnk:
   - zv`c
-  Hnv1: &id1034
+  Hnv1: &id1035
   - 邑子
-  Hnv3: *id1034
+  Hnv3: *id1035
   cf:
   - zevo
   - gustove
@@ -25147,9 +25151,9 @@
   - p'
 - Ftnk:
   - zvi_st'n
-  Hnv1: &id1035
+  Hnv1: &id1036
   - 邑i壁
-  Hnv3: *id1035
+  Hnv3: *id1036
   cf:
   - zevo
   - steno
@@ -25169,9 +25173,9 @@
   - p'
 - Ftnk:
   - zvi_fjo
-  Hnv1: &id1036
+  Hnv1: &id1037
   - 邑i鐵o
-  Hnv3: *id1036
+  Hnv3: *id1037
   cf:
   - zevo
   - fejo
@@ -25194,9 +25198,9 @@
   - p'
 - Ftnk:
   - zvi_ln
-  Hnv1: &id1037
+  Hnv1: &id1038
   - 邑i人
-  Hnv3: *id1037
+  Hnv3: *id1038
   cf:
   - zevo
   - line
@@ -25216,9 +25220,9 @@
   - p'
 - Ftnk:
   - zv`le
-  Hnv1: &id1038
+  Hnv1: &id1039
   - 邑類e
-  Hnv3: *id1038
+  Hnv3: *id1039
   cf:
   - zevo
   - zevilo
@@ -25242,10 +25246,10 @@
 - Ftnk:
   - zv`l
   - zv`lo
-  Hnv1: &id1039
+  Hnv1: &id1040
   - 邑類
   - 邑類o
-  Hnv3: *id1039
+  Hnv3: *id1040
   cf:
   - zevo
   - zevile
@@ -25268,9 +25272,9 @@
   - p'
 - Ftnk:
   - zvi_lb`v
-  Hnv1: &id1040
+  Hnv1: &id1041
   - 邑i室衆
-  Hnv3: *id1040
+  Hnv3: *id1041
   cf:
   - zevo
   - lubove
@@ -25290,9 +25294,9 @@
   - p'
 - Ftnk:
   - zve
-  Hnv1: &id1041
+  Hnv1: &id1042
   - 邑e
-  Hnv3: *id1041
+  Hnv3: *id1042
   cf:
   - zevo
   cn:
@@ -25319,9 +25323,9 @@
   - zeve selope
 - Ftnk:
   - zv`t
-  Hnv1: &id1042
+  Hnv1: &id1043
   - 邑部
-  Hnv3: *id1042
+  Hnv3: *id1043
   cf:
   - zevo
   cn:
@@ -25345,10 +25349,10 @@
 - Ftnk:
   - zv
   - zvo
-  Hnv1: &id1043
+  Hnv1: &id1044
   - 邑
   - 邑o
-  Hnv3: *id1043
+  Hnv3: *id1044
   cf:
   - zevica
   - zeve
@@ -25379,9 +25383,9 @@
   - zevo sasate
 - Ftnk:
   - zmi_pfo
-  Hnv1: &id1044
+  Hnv1: &id1045
   - 地i包o
-  Hnv3: *id1044
+  Hnv3: *id1045
   cf:
   - zemo
   - pifo
@@ -25401,9 +25405,9 @@
   - p'
 - Ftnk:
   - zmi_|tp
-  Hnv1: &id1045
+  Hnv1: &id1046
   - 地i所衣
-  Hnv3: *id1045
+  Hnv3: *id1046
   cf:
   - zeme
   - tepe
@@ -25423,9 +25427,9 @@
   - p'
 - Ftnk:
   - zmi_|gr
-  Hnv1: &id1046
+  Hnv1: &id1047
   - 地i所學
-  Hnv3: *id1046
+  Hnv3: *id1047
   cf:
   - zeme
   - gara
@@ -25445,9 +25449,9 @@
   - p'
 - Ftnk:
   - zm
-  Hnv1: &id1047
+  Hnv1: &id1048
   - 地
-  Hnv3: *id1047
+  Hnv3: *id1048
   dt:
   - 09/7月/2025
   et:
@@ -25464,9 +25468,9 @@
   - p'
 - Ftnk:
   - zmo
-  Hnv1: &id1048
+  Hnv1: &id1049
   - 地o
-  Hnv3: *id1048
+  Hnv3: *id1049
   cf:
   - zeme
   dt:
@@ -25485,9 +25489,9 @@
   - p'
 - Ftnk:
   - zm`m
-  Hnv1: &id1049
+  Hnv1: &id1050
   - 地太
-  Hnv3: *id1049
+  Hnv3: *id1050
   cf:
   - zeme
   - -um-
@@ -25505,9 +25509,9 @@
   - zemume
   ps:
   - p'
-- Hnv1: &id1050
+- Hnv1: &id1051
   - 九
-  Hnv3: *id1050
+  Hnv3: *id1051
   dt:
   - 09/7月/2019
   et:
@@ -25524,9 +25528,9 @@
   - t'
 - Ftnk:
   - zc
-  Hnv1: &id1051
+  Hnv1: &id1052
   - 從
-  Hnv3: *id1051
+  Hnv3: *id1052
   dt:
   - 22/6月/2022
   et:
@@ -25543,9 +25547,9 @@
   - v'
 - Ftnk:
   - zs
-  Hnv1: &id1052
+  Hnv1: &id1053
   - 心
-  Hnv3: *id1052
+  Hnv3: *id1053
   cf:
   - zase
   cn:
@@ -25566,9 +25570,9 @@
   - v'
 - Ftnk:
   - zsi_gt
-  Hnv1: &id1053
+  Hnv1: &id1054
   - 心i躍
-  Hnv3: *id1053
+  Hnv3: *id1054
   cf:
   - zase
   - git
@@ -25592,10 +25596,10 @@
 - Ftnk:
   - zs
   - zse
-  Hnv1: &id1054
+  Hnv1: &id1055
   - 心
   - 心e
-  Hnv3: *id1054
+  Hnv3: *id1055
   cf:
   - zas
   cn:
@@ -25616,9 +25620,9 @@
   - p'
 - Ftnk:
   - zs`s
-  Hnv1: &id1055
+  Hnv1: &id1056
   - 心焉
-  Hnv3: *id1055
+  Hnv3: *id1056
   dt:
   - 15/2月/2022
   et:
@@ -25635,9 +25639,9 @@
   - p'
 - Ftnk:
   - zs`d
-  Hnv1: &id1056
+  Hnv1: &id1057
   - 心事
-  Hnv3: *id1056
+  Hnv3: *id1057
   dt:
   - 15/2月/2022
   et:
@@ -25654,9 +25658,9 @@
   - p'
 - Ftnk:
   - zf
-  Hnv1: &id1057
+  Hnv1: &id1058
   - 磨
-  Hnv3: *id1057
+  Hnv3: *id1058
   cf:
   - zafe
   cn:
@@ -25677,9 +25681,9 @@
   - v'
 - Ftnk:
   - zfe
-  Hnv1: &id1058
+  Hnv1: &id1059
   - 磨e
-  Hnv3: *id1058
+  Hnv3: *id1059
   cf:
   - zaf
   cn:
@@ -25700,9 +25704,9 @@
   - p'
 - Ftnk:
   - z'nbi_hco
-  Hnv1: &id1059
+  Hnv1: &id1060
   - 蠶i系o
-  Hnv3: *id1059
+  Hnv3: *id1060
   cf:
   - zanbe
   - haco
@@ -25722,9 +25726,9 @@
   - p'
 - Ftnk:
   - z'nb
-  Hnv1: &id1060
+  Hnv1: &id1061
   - 蠶
-  Hnv3: *id1060
+  Hnv3: *id1061
   dt:
   - 09/10月/2025
   et:
@@ -25741,9 +25745,9 @@
   - p'
 - Ftnk:
   - z'ngi_l'nh
-  Hnv1: &id1061
+  Hnv1: &id1062
   - 鐘i蘭
-  Hnv3: *id1061
+  Hnv3: *id1062
   cf:
   - zange
   - lanha
@@ -25763,9 +25767,9 @@
   - p'
 - Ftnk:
   - z'ng
-  Hnv1: &id1062
+  Hnv1: &id1063
   - 鐘
-  Hnv3: *id1062
+  Hnv3: *id1063
   dt:
   - 02/10月/2022
   et:
@@ -25782,9 +25786,9 @@
   - p'
 - Ftnk:
   - z'ng`m
-  Hnv1: &id1063
+  Hnv1: &id1064
   - 鐘太
-  Hnv3: *id1063
+  Hnv3: *id1064
   cf:
   - zange
   - -um-
@@ -25804,9 +25808,9 @@
   - p'
 - Ftnk:
   - z'ng`m`v
-  Hnv1: &id1064
+  Hnv1: &id1065
   - 鐘太集
-  Hnv3: *id1064
+  Hnv3: *id1065
   dt:
   - 12/4月/2024
   et:
@@ -25823,9 +25827,9 @@
   - p'
 - Ftnk:
   - ZO
-  Hnv1: &id1065
+  Hnv1: &id1066
   - 自o
-  Hnv3: *id1065
+  Hnv3: *id1066
   cf:
   - z
   dt:
@@ -25844,9 +25848,9 @@
   - h'
 - Ftnk:
   - zd
-  Hnv1: &id1066
+  Hnv1: &id1067
   - 蓋
-  Hnv3: *id1066
+  Hnv3: *id1067
   cf:
   - zodo
   - zoda
@@ -25869,9 +25873,9 @@
   - v'
 - Ftnk:
   - zdi_bva
-  Hnv1: &id1067
+  Hnv1: &id1068
   - 蓋i皿a
-  Hnv3: *id1067
+  Hnv3: *id1068
   cf:
   - zoda
   - biva
@@ -25894,9 +25898,9 @@
   - p'
 - Ftnk:
   - zdi_|tp
-  Hnv1: &id1068
+  Hnv1: &id1069
   - 蓋i所衣
-  Hnv3: *id1068
+  Hnv3: *id1069
   cf:
   - zod
   - tepe
@@ -25916,9 +25920,9 @@
   - p'
 - Ftnk:
   - zda
-  Hnv1: &id1069
+  Hnv1: &id1070
   - 蓋a
-  Hnv3: *id1069
+  Hnv3: *id1070
   cf:
   - zod
   cn:
@@ -25939,9 +25943,9 @@
   - p'
 - Ftnk:
   - zdo
-  Hnv1: &id1070
+  Hnv1: &id1071
   - 蓋o
-  Hnv3: *id1070
+  Hnv3: *id1071
   cf:
   - zod
   cn:
@@ -25962,9 +25966,9 @@
   - p'
 - Ftnk:
   - zd`m
-  Hnv1: &id1071
+  Hnv1: &id1072
   - 蓋太
-  Hnv3: *id1071
+  Hnv3: *id1072
   cf:
   - zod
   - -um-
@@ -25984,9 +25988,9 @@
   - p'
 - Ftnk:
   - z'kr
-  Hnv1: &id1072
+  Hnv1: &id1073
   - 皂
-  Hnv3: *id1072
+  Hnv3: *id1073
   dt:
   - 27/10月/2022
   et:
@@ -26003,9 +26007,9 @@
   - p'
 - Ftnk:
   - '|zg'
-  Hnv1: &id1073
+  Hnv1: &id1074
   - 所作
-  Hnv3: *id1073
+  Hnv3: *id1074
   cf:
   - zug
   cn:
@@ -26026,9 +26030,9 @@
   - p'
 - Ftnk:
   - zji_rk`k
-  Hnv1: &id1074
+  Hnv1: &id1075
   - 獸i手者
-  Hnv3: *id1074
+  Hnv3: *id1075
   cf:
   - zoje
   - ruk
@@ -26049,9 +26053,9 @@
   - p'
 - Ftnk:
   - zj
-  Hnv1: &id1075
+  Hnv1: &id1076
   - 獸
-  Hnv3: *id1075
+  Hnv3: *id1076
   dt:
   - 01/11月/2020
   et:
@@ -26070,9 +26074,9 @@
   - lipe（停用）
 - Ftnk:
   - z`
-  Hnv1: &id1076
+  Hnv1: &id1077
   - 自
-  Hnv3: *id1076
+  Hnv3: *id1077
   cf:
   - z
   cn:
@@ -26091,9 +26095,9 @@
   - zu-
   ps:
   - s'
-- Hnv1: &id1077
+- Hnv1: &id1078
   - 自u
-  Hnv3: *id1077
+  Hnv3: *id1078
   dn:
   - 同“z”，可用于辅音开头的与格代词之前。
   - 五元文“z u-”的拉丁写法。
@@ -26122,9 +26126,9 @@
   - linam z udeje ta .
 - Ftnk:
   - z`pt
-  Hnv1: &id1078
+  Hnv1: &id1079
   - 自行
-  Hnv3: *id1078
+  Hnv3: *id1079
   cf:
   - pit
   cn:
@@ -26145,9 +26149,9 @@
   - v'
 - Ftnk:
   - zk
-  Hnv1: &id1079
+  Hnv1: &id1080
   - 肉
-  Hnv3: *id1079
+  Hnv3: *id1080
   cf:
   - huzizuke
   - migizuke
@@ -26170,9 +26174,9 @@
   - p'
 - Ftnk:
   - zg
-  Hnv1: &id1080
+  Hnv1: &id1081
   - 作
-  Hnv3: *id1080
+  Hnv3: *id1081
   cf:
   - zugoda
   - zoge
@@ -26195,9 +26199,9 @@
   - v'
 - Ftnk:
   - zg`k
-  Hnv1: &id1081
+  Hnv1: &id1082
   - 作者
-  Hnv3: *id1081
+  Hnv3: *id1082
   cf:
   - zug
   - -ik-
@@ -26217,9 +26221,9 @@
   - p'
 - Ftnk:
   - zgi_|rd
-  Hnv1: &id1082
+  Hnv1: &id1083
   - 作i所工
-  Hnv3: *id1082
+  Hnv3: *id1083
   cf:
   - zug
   - rede
@@ -26239,9 +26243,9 @@
   - p'
 - Ftnk:
   - zg`d
-  Hnv1: &id1083
+  Hnv1: &id1084
   - 作事
-  Hnv3: *id1083
+  Hnv3: *id1084
   cf:
   - zug
   - -od-
@@ -26261,9 +26265,9 @@
   - p'
 - Ftnk:
   - zg`n
-  Hnv1: &id1084
+  Hnv1: &id1085
   - 作處
-  Hnv3: *id1084
+  Hnv3: *id1085
   cf:
   - zug
   - -on-
@@ -26283,9 +26287,9 @@
   - p'
 - Ftnk:
   - zus
-  Hnv1: &id1085
+  Hnv1: &id1086
   - 宜
-  Hnv3: *id1085
+  Hnv3: *id1086
   cf:
   - z
   - si
@@ -26308,9 +26312,9 @@
   - p'
 - Ftnk:
   - zusu
-  Hnv1: &id1086
+  Hnv1: &id1087
   - 宜u
-  Hnv3: *id1086
+  Hnv3: *id1087
   cf:
   - zuse
   dt:
@@ -26329,9 +26333,9 @@
   - c'
 - Ftnk:
   - z`mc
-  Hnv1: &id1087
+  Hnv1: &id1088
   - 自市
-  Hnv3: *id1087
+  Hnv3: *id1088
   cf:
   - mic
   cn:
@@ -26353,9 +26357,9 @@
 - Ftnk:
   - zun
   - zn
-  Hnv1: &id1088
+  Hnv1: &id1089
   - 源
-  Hnv3: *id1088
+  Hnv3: *id1089
   cf:
   - z
   dt:
@@ -26374,9 +26378,9 @@
   - p'
 - Ftnk:
   - z`rk
-  Hnv1: &id1089
+  Hnv1: &id1090
   - 自手
-  Hnv3: *id1089
+  Hnv3: *id1090
   cf:
   - z
   - ruk
@@ -26396,9 +26400,9 @@
   - v'
 - Ftnk:
   - f
-  Hnv1: &id1090
+  Hnv1: &id1091
   - 向
-  Hnv3: *id1090
+  Hnv3: *id1091
   cf:
   - fu
   dt:
@@ -26425,9 +26429,9 @@
   - f cu miN gar .? f ku ·JuNqhva se gicu bib .
 - Ftnk:
   - FI
-  Hnv1: &id1091
+  Hnv1: &id1092
   - 某
-  Hnv3: *id1091
+  Hnv3: *id1092
   cf:
   - fiN
   cn:
@@ -26446,9 +26450,9 @@
   - vn'
 - Ftnk:
   - '|fpa'
-  Hnv1: &id1092
+  Hnv1: &id1093
   - 所書a
-  Hnv3: *id1092
+  Hnv3: *id1093
   cf:
   - fep
   cn:
@@ -26470,10 +26474,10 @@
 - Ftnk:
   - '|fp'
   - '|fpo'
-  Hnv1: &id1093
+  Hnv1: &id1094
   - 所書
   - 所書o
-  Hnv3: *id1093
+  Hnv3: *id1094
   cf:
   - fep
   cn:
@@ -26494,9 +26498,9 @@
   - p'
 - Ftnk:
   - fit
-  Hnv1: &id1094
+  Hnv1: &id1095
   - 特
-  Hnv3: *id1094
+  Hnv3: *id1095
   cf:
   - ·fiteNka
   cn:
@@ -26517,9 +26521,9 @@
   - p'
 - Ftnk:
   - fdi_hco
-  Hnv1: &id1095
+  Hnv1: &id1096
   - 網i系o
-  Hnv3: *id1095
+  Hnv3: *id1096
   cf:
   - fido
   - haco
@@ -26539,9 +26543,9 @@
   - p'
 - Ftnk:
   - fdi_pr
-  Hnv1: &id1096
+  Hnv1: &id1097
   - 網i受
-  Hnv3: *id1096
+  Hnv3: *id1097
   cf:
   - fida
   - par
@@ -26564,9 +26568,9 @@
   - v'
 - Ftnk:
   - fdi_dj
-  Hnv1: &id1097
+  Hnv1: &id1098
   - 網i予
-  Hnv3: *id1097
+  Hnv3: *id1098
   cf:
   - fida
   - daj
@@ -26589,35 +26593,29 @@
   - v'
 - Ftnk:
   - fd
-  Hnv1: &id1098
+  Hnv1: &id1099
   - 網
-  Hnv3: *id1098
+  Hnv3: *id1099
   dt:
   - 05/7月/2021
   ge:
   - Internet
-  - Online, online
   gn:
   - 互联网
-  - 在线，网上
   lx:
   - fida
   nt: '新造 '
   ph:
   - fida
-  - fidu
   ps:
   - p'
-  - c'
-  se:
-  - fidu
   va:
   - fino（停用）
 - Ftnk:
   - fdo
-  Hnv1: &id1099
+  Hnv1: &id1100
   - 網o
-  Hnv3: *id1099
+  Hnv3: *id1100
   dt:
   - 05/7月/2021
   ge:
@@ -26633,7 +26631,15 @@
   - p'
   va:
   - fino（停用）
-- dt:
+- Ftnk:
+  - fdu
+  Hnv1: &id1101
+  - 網u
+  Hnv3: *id1101
+  cf:
+  - fida
+  - -u
+  dt:
   - 05/7月/2021
   ge:
   - online
@@ -26641,6 +26647,7 @@
   - 在线，网上
   lx:
   - fidu
+  nt: fida + -u
   ph:
   - fidu
   ps:
@@ -26648,9 +26655,9 @@
 - Ftnk:
   - fis_.
   - fs_.
-  Hnv1: &id1100
+  Hnv1: &id1102
   - 喜.
-  Hnv3: *id1100
+  Hnv3: *id1102
   cf:
   - fise
   cn:
@@ -26671,9 +26678,9 @@
   - v'
 - Ftnk:
   - fis
-  Hnv1: &id1101
+  Hnv1: &id1103
   - 喜
-  Hnv3: *id1101
+  Hnv3: *id1103
   cf:
   - fis
   cn:
@@ -26694,9 +26701,9 @@
   - p'
 - Ftnk:
   - fis`d
-  Hnv1: &id1102
+  Hnv1: &id1104
   - 喜事
-  Hnv3: *id1102
+  Hnv3: *id1104
   cf:
   - fise
   - -od-
@@ -26718,9 +26725,9 @@
   - p'
 - Ftnk:
   - FI`n
-  Hnv1: &id1103
+  Hnv1: &id1105
   - 某等
-  Hnv3: *id1103
+  Hnv3: *id1105
   cf:
   - fi
   cn:
@@ -26741,9 +26748,9 @@
   - c'
 - Ftnk:
   - f'nb
-  Hnv1: &id1104
+  Hnv1: &id1106
   - 糞
-  Hnv3: *id1104
+  Hnv3: *id1106
   cf:
   - fuNbe
   cn:
@@ -26764,9 +26771,9 @@
   - v'
 - Ftnk:
   - fl
-  Hnv1: &id1105
+  Hnv1: &id1107
   - 通
-  Hnv3: *id1105
+  Hnv3: *id1107
   cf:
   - filo
   - file
@@ -26790,10 +26797,10 @@
 - Ftnk:
   - fl
   - fle
-  Hnv1: &id1106
+  Hnv1: &id1108
   - 通
   - 通e
-  Hnv3: *id1106
+  Hnv3: *id1108
   cf:
   - fil
   cn:
@@ -26814,9 +26821,9 @@
   - p'
 - Ftnk:
   - flo
-  Hnv1: &id1107
+  Hnv1: &id1109
   - 通o
-  Hnv3: *id1107
+  Hnv3: *id1109
   cf:
   - fil
   cn:
@@ -26837,9 +26844,9 @@
   - p'
 - Ftnk:
   - FE
-  Hnv1: &id1108
+  Hnv1: &id1110
   - 或
-  Hnv3: *id1108
+  Hnv3: *id1110
   dt:
   - 13/6月/2022
   et:
@@ -26856,9 +26863,9 @@
   - c'
 - Ftnk:
   - fp
-  Hnv1: &id1109
+  Hnv1: &id1111
   - 書
-  Hnv3: *id1109
+  Hnv3: *id1111
   cf:
   - fepo
   cn:
@@ -26879,9 +26886,9 @@
   - v'
 - Ftnk:
   - fpi_fn
-  Hnv1: &id1110
+  Hnv1: &id1112
   - 書i液
-  Hnv3: *id1110
+  Hnv3: *id1112
   cf:
   - fep
   - fone
@@ -26904,9 +26911,9 @@
   - p'
 - Ftnk:
   - fpo
-  Hnv1: &id1111
+  Hnv1: &id1113
   - 書o
-  Hnv3: *id1111
+  Hnv3: *id1113
   cf:
   - fep
   - nirifepo
@@ -26933,9 +26940,9 @@
   - p'
 - Ftnk:
   - '|ft'
-  Hnv1: &id1112
+  Hnv1: &id1114
   - 所議
-  Hnv3: *id1112
+  Hnv3: *id1114
   cf:
   - fat
   dt:
@@ -26954,9 +26961,9 @@
   - p'
 - Ftnk:
   - fji_|pt
-  Hnv1: &id1113
+  Hnv1: &id1115
   - 鐵i所行
-  Hnv3: *id1113
+  Hnv3: *id1115
   cf:
   - feje
   - puto
@@ -26981,9 +26988,9 @@
   - p'
 - Ftnk:
   - fj
-  Hnv1: &id1114
+  Hnv1: &id1116
   - 鐵
-  Hnv3: *id1114
+  Hnv3: *id1116
   dt:
   - 09/7月/2019
   et:
@@ -27000,9 +27007,9 @@
   - p'
 - Ftnk:
   - fjo
-  Hnv1: &id1115
+  Hnv1: &id1117
   - 鐵o
-  Hnv3: *id1115
+  Hnv3: *id1117
   cf:
   - fejiputo
   cn:
@@ -27025,9 +27032,9 @@
   - p'
 - Ftnk:
   - fj`m
-  Hnv1: &id1116
+  Hnv1: &id1118
   - 鐵太
-  Hnv3: *id1116
+  Hnv3: *id1118
   cf:
   - feje
   cn:
@@ -27048,9 +27055,9 @@
   - p'
 - Ftnk:
   - fn
-  Hnv1: &id1117
+  Hnv1: &id1119
   - 他
-  Hnv3: *id1117
+  Hnv3: *id1119
   cf:
   - fe
   cn:
@@ -27069,9 +27076,9 @@
   - fene
   ps:
   - p'
-- Hnv1: &id1118
+- Hnv1: &id1120
   - 四
-  Hnv3: *id1118
+  Hnv3: *id1120
   dt:
   - 09/7月/2019
   et:
@@ -27088,9 +27095,9 @@
   - t'
 - Ftnk:
   - fh
-  Hnv1: &id1119
+  Hnv1: &id1121
   - 雲
-  Hnv3: *id1119
+  Hnv3: *id1121
   dt:
   - 10/7月/2019
   et:
@@ -27107,9 +27114,9 @@
   - p'
 - Ftnk:
   - ft
-  Hnv1: &id1120
+  Hnv1: &id1122
   - 議
-  Hnv3: *id1120
+  Hnv3: *id1122
   cf:
   - fatov
   cn:
@@ -27130,9 +27137,9 @@
   - v'
 - Ftnk:
   - fti_|kv
-  Hnv1: &id1121
+  Hnv1: &id1123
   - 議i所集
-  Hnv3: *id1121
+  Hnv3: *id1123
   cf:
   - fat
   - kave
@@ -27152,9 +27159,9 @@
   - p'
 - Ftnk:
   - ft`v_.
-  Hnv1: &id1122
+  Hnv1: &id1124
   - 議衆.
-  Hnv3: *id1122
+  Hnv3: *id1124
   cf:
   - fat
   - -ov-
@@ -27175,9 +27182,9 @@
   - v'
 - Ftnk:
   - ft`v
-  Hnv1: &id1123
+  Hnv1: &id1125
   - 議衆
-  Hnv3: *id1123
+  Hnv3: *id1125
   cf:
   - fatov
   - fat
@@ -27197,9 +27204,9 @@
   - p'
 - Ftnk:
   - fv
-  Hnv1: &id1124
+  Hnv1: &id1126
   - 豆
-  Hnv3: *id1124
+  Hnv3: *id1126
   dt:
   - 13/6月/2020
   et:
@@ -27216,9 +27223,9 @@
   - p'
 - Ftnk:
   - FA_NI_koj
-  Hnv1: &id1125
+  Hnv1: &id1127
   - 四等i季
-  Hnv3: *id1125
+  Hnv3: *id1127
   cf:
   - fa
   - kojo
@@ -27240,9 +27247,9 @@
   - kolo
 - Ftnk:
   - f'nhi_sgo
-  Hnv1: &id1126
+  Hnv1: &id1128
   - 方i破o
-  Hnv3: *id1126
+  Hnv3: *id1128
   cf:
   - fanhe
   - sag
@@ -27262,9 +27269,9 @@
   - p'
 - Ftnk:
   - f'nhi_fd
-  Hnv1: &id1127
+  Hnv1: &id1129
   - 方i網
-  Hnv3: *id1127
+  Hnv3: *id1129
   cf:
   - faNhe
   - fido
@@ -27287,9 +27294,9 @@
   - p'
 - Ftnk:
   - f'nh
-  Hnv1: &id1128
+  Hnv1: &id1130
   - 方
-  Hnv3: *id1128
+  Hnv3: *id1130
   cf:
   - faNhaje
   cn:
@@ -27310,9 +27317,9 @@
   - p'
 - Ftnk:
   - f'nha
-  Hnv1: &id1129
+  Hnv1: &id1131
   - 方a
-  Hnv3: *id1129
+  Hnv3: *id1131
   cf:
   - faNhe
   cn:
@@ -27333,9 +27340,9 @@
   - p'
 - Ftnk:
   - f'nh`j
-  Hnv1: &id1130
+  Hnv1: &id1132
   - 方欸
-  Hnv3: *id1130
+  Hnv3: *id1132
   cf:
   - faNhe
   cn:
@@ -27360,9 +27367,9 @@
   - faNhaje·rubik
 - Ftnk:
   - f'nho
-  Hnv1: &id1131
+  Hnv1: &id1133
   - 方o
-  Hnv3: *id1131
+  Hnv3: *id1133
   cf:
   - faNhe
   cn:
@@ -27383,9 +27390,9 @@
   - p'
 - Ftnk:
   - fri_hf
-  Hnv1: &id1132
+  Hnv1: &id1134
   - 惡i言
-  Hnv3: *id1132
+  Hnv3: *id1134
   cf:
   - fare
   - haf
@@ -27405,9 +27412,9 @@
   - v'
 - Ftnk:
   - fri_gl's
-  Hnv1: &id1133
+  Hnv1: &id1135
   - 惡i音
-  Hnv3: *id1133
+  Hnv3: *id1135
   cf:
   - fare
   - glase
@@ -27430,9 +27437,9 @@
   - p'
 - Ftnk:
   - fri_rk
-  Hnv1: &id1134
+  Hnv1: &id1136
   - 惡i手
-  Hnv3: *id1134
+  Hnv3: *id1136
   cf:
   - fare
   - ruk
@@ -27449,9 +27456,9 @@
   - fariruk
   ps:
   - v'
-- Hnv1: &id1135
+- Hnv1: &id1137
   - 惡i手者
-  Hnv3: *id1135
+  Hnv3: *id1137
   cf:
   - fariruk
   - -ik-
@@ -27471,9 +27478,9 @@
   - v'
 - Ftnk:
   - fr
-  Hnv1: &id1136
+  Hnv1: &id1138
   - 惡
-  Hnv3: *id1136
+  Hnv3: *id1138
   dt:
   - 20/11月/2019
   et:
@@ -27492,9 +27499,9 @@
   - zale（停用）
 - Ftnk:
   - FO
-  Hnv1: &id1137
+  Hnv1: &id1139
   - 向o
-  Hnv3: *id1137
+  Hnv3: *id1139
   cf:
   - f
   dt:
@@ -27513,9 +27520,9 @@
   - h'
 - Ftnk:
   - fb_.
-  Hnv1: &id1138
+  Hnv1: &id1140
   - 右.
-  Hnv3: *id1138
+  Hnv3: *id1140
   dt:
   - 14/10月/2025
   et:
@@ -27532,9 +27539,9 @@
   - v'
 - Ftnk:
   - fb
-  Hnv1: &id1139
+  Hnv1: &id1141
   - 右
-  Hnv3: *id1139
+  Hnv3: *id1141
   cf:
   - fob
   dt:
@@ -27553,9 +27560,9 @@
   - p'
 - Ftnk:
   - fk
-  Hnv1: &id1140
+  Hnv1: &id1142
   - 菜
-  Hnv3: *id1140
+  Hnv3: *id1142
   dt:
   - 09/4月/2021
   et:
@@ -27574,9 +27581,9 @@
   - boka（停用）
 - Ftnk:
   - fc
-  Hnv1: &id1141
+  Hnv1: &id1143
   - 止
-  Hnv3: *id1141
+  Hnv3: *id1143
   dt:
   - 08/7月/2025
   et:
@@ -27593,9 +27600,9 @@
   - v'
 - Ftnk:
   - fc`n
-  Hnv1: &id1142
+  Hnv1: &id1144
   - 止處
-  Hnv3: *id1142
+  Hnv3: *id1144
   cf:
   - foc
   cn:
@@ -27616,9 +27623,9 @@
   - p'
 - Ftnk:
   - fc`r
-  Hnv1: &id1143
+  Hnv1: &id1145
   - 止具
-  Hnv3: *id1143
+  Hnv3: *id1145
   cf:
   - foc
   - -or-
@@ -27638,9 +27645,9 @@
   - p'
 - Ftnk:
   - fs_.
-  Hnv1: &id1144
+  Hnv1: &id1146
   - 水.
-  Hnv3: *id1144
+  Hnv3: *id1146
   cf:
   - foso
   cn:
@@ -27661,9 +27668,9 @@
   - v'
 - Ftnk:
   - fsi_pt
-  Hnv1: &id1145
+  Hnv1: &id1147
   - 水i行
-  Hnv3: *id1145
+  Hnv3: *id1147
   cf:
   - foso
   - pit
@@ -27686,9 +27693,9 @@
   - v'
 - Ftnk:
   - fsi_bm
-  Hnv1: &id1146
+  Hnv1: &id1148
   - 水i土
-  Hnv3: *id1146
+  Hnv3: *id1148
   cf:
   - foso
   - bume
@@ -27708,9 +27715,9 @@
   - p'
 - Ftnk:
   - fsi_|kg`z
-  Hnv1: &id1147
+  Hnv1: &id1149
   - 水i所食化
-  Hnv3: *id1147
+  Hnv3: *id1149
   cf:
   - foso
   - kegiz
@@ -27733,9 +27740,9 @@
   - v'
 - Ftnk:
   - fsa
-  Hnv1: &id1148
+  Hnv1: &id1150
   - 水a
-  Hnv3: *id1148
+  Hnv3: *id1150
   cf:
   - foso
   - putifosa
@@ -27759,10 +27766,10 @@
 - Ftnk:
   - fs`si_vt
   - fs`si_vto
-  Hnv1: &id1149
+  Hnv1: &id1151
   - 水焉i片
   - 水焉i片o
-  Hnv3: *id1149
+  Hnv3: *id1151
   cf:
   - fosase
   - vato
@@ -27785,9 +27792,9 @@
   - p'
 - Ftnk:
   - fs`s
-  Hnv1: &id1150
+  Hnv1: &id1152
   - 水焉
-  Hnv3: *id1150
+  Hnv3: *id1152
   cf:
   - foso
   - -as-
@@ -27808,10 +27815,10 @@
 - Ftnk:
   - fs
   - fso
-  Hnv1: &id1151
+  Hnv1: &id1153
   - 水
   - 水o
-  Hnv3: *id1151
+  Hnv3: *id1153
   cf:
   - fosa
   cn:
@@ -27836,9 +27843,9 @@
   - foso gono
 - Ftnk:
   - ff_.
-  Hnv1: &id1152
+  Hnv1: &id1154
   - 北.
-  Hnv3: *id1152
+  Hnv3: *id1154
   dt:
   - 14/10月/2025
   et:
@@ -27857,9 +27864,9 @@
   - sol（停用）
 - Ftnk:
   - ffi_fg
-  Hnv1: &id1153
+  Hnv1: &id1155
   - 北i風
-  Hnv3: *id1153
+  Hnv3: *id1155
   cf:
   - fofe
   - fuga
@@ -27882,9 +27889,9 @@
   - p'
 - Ftnk:
   - ff
-  Hnv1: &id1154
+  Hnv1: &id1156
   - 北
-  Hnv3: *id1154
+  Hnv3: *id1156
   cf:
   - fof
   dt:
@@ -27903,9 +27910,9 @@
   - p'
 - Ftnk:
   - fni_fpo
-  Hnv1: &id1155
+  Hnv1: &id1157
   - 液i書o
-  Hnv3: *id1155
+  Hnv3: *id1157
   cf:
   - fone
   - fepifone
@@ -27930,9 +27937,9 @@
   - p'
 - Ftnk:
   - fon
-  Hnv1: &id1156
+  Hnv1: &id1158
   - 液
-  Hnv3: *id1156
+  Hnv3: *id1158
   cf:
   - foso
   cn:
@@ -27953,9 +27960,9 @@
   - p'
 - Ftnk:
   - fol
-  Hnv1: &id1157
+  Hnv1: &id1159
   - 藍
-  Hnv3: *id1157
+  Hnv3: *id1159
   dt:
   - 27/6月/2019
   et:
@@ -27972,9 +27979,9 @@
   - p'
 - Ftnk:
   - f'rm
-  Hnv1: &id1158
+  Hnv1: &id1160
   - 蟻
-  Hnv3: *id1158
+  Hnv3: *id1160
   dt:
   - 31/8月/2022
   et:
@@ -27989,9 +27996,9 @@
   - forme
   ps:
   - jp'
-- Hnv1: &id1159
+- Hnv1: &id1161
   - 向u
-  Hnv3: *id1159
+  Hnv3: *id1161
   dn:
   - 同“f”，可用于辅音开头的与格代词之前。
   - 五元文“f u-”的拉丁写法。
@@ -28020,9 +28027,9 @@
   - f ujakisaso miN vise daj .
 - Ftnk:
   - f`pt
-  Hnv1: &id1160
+  Hnv1: &id1162
   - 向行
-  Hnv3: *id1160
+  Hnv3: *id1162
   cf:
   - f
   - pit
@@ -28045,9 +28052,9 @@
   - v'
 - Ftnk:
   - fg_.
-  Hnv1: &id1161
+  Hnv1: &id1163
   - 風.
-  Hnv3: *id1161
+  Hnv3: *id1163
   cf:
   - fuga
   cn:
@@ -28068,9 +28075,9 @@
   - v'
 - Ftnk:
   - fg`c
-  Hnv1: &id1162
+  Hnv1: &id1164
   - 風子
-  Hnv3: *id1162
+  Hnv3: *id1164
   cf:
   - fuga
   cn:
@@ -28091,9 +28098,9 @@
   - p'
 - Ftnk:
   - fg
-  Hnv1: &id1163
+  Hnv1: &id1165
   - 風
-  Hnv3: *id1163
+  Hnv3: *id1165
   dt:
   - 16/6月/2025
   et:
@@ -28110,9 +28117,9 @@
   - p'
 - Ftnk:
   - fg`m
-  Hnv1: &id1164
+  Hnv1: &id1166
   - 風太
-  Hnv3: *id1164
+  Hnv3: *id1166
   cf:
   - fuga
   - -um-
@@ -28132,9 +28139,9 @@
   - p'
 - Ftnk:
   - fmi_ds`r
-  Hnv1: &id1165
+  Hnv1: &id1167
   - 煙i氣具
-  Hnv3: *id1165
+  Hnv3: *id1167
   cf:
   - fume
   - dus
@@ -28155,9 +28162,9 @@
   - p'
 - Ftnk:
   - f`mc
-  Hnv1: &id1166
+  Hnv1: &id1168
   - 向市
-  Hnv3: *id1166
+  Hnv3: *id1168
   cf:
   - mic
   cn:
@@ -28178,9 +28185,9 @@
   - v'
 - Ftnk:
   - fmi_|fl'r
-  Hnv1: &id1167
+  Hnv1: &id1169
   - 煙i所花
-  Hnv3: *id1167
+  Hnv3: *id1169
   cf:
   - fume
   - flore
@@ -28200,9 +28207,9 @@
   - p'
 - Ftnk:
   - fm
-  Hnv1: &id1168
+  Hnv1: &id1170
   - 煙
-  Hnv3: *id1168
+  Hnv3: *id1170
   dt:
   - 26/11月/2019
   et:
@@ -28219,9 +28226,9 @@
   - p'
 - Ftnk:
   - fun
-  Hnv1: &id1169
+  Hnv1: &id1171
   - 的
-  Hnv3: *id1169
+  Hnv3: *id1171
   cf:
   - f
   dt:
@@ -28240,9 +28247,9 @@
   - p'
 - Ftnk:
   - '|f''nb'
-  Hnv1: &id1170
+  Hnv1: &id1172
   - 所糞
-  Hnv3: *id1170
+  Hnv3: *id1172
   cf:
   - fiNb
   - napere
@@ -28265,9 +28272,9 @@
   - p'
 - Ftnk:
   - f'ng
-  Hnv1: &id1171
+  Hnv1: &id1173
   - 菇
-  Hnv3: *id1171
+  Hnv3: *id1173
   cf:
   - fungove
   cn:
@@ -28288,9 +28295,9 @@
   - p'
 - Ftnk:
   - f'ng`v
-  Hnv1: &id1172
+  Hnv1: &id1174
   - 菇衆
-  Hnv3: *id1172
+  Hnv3: *id1174
   cf:
   - funge
   cn:
@@ -28311,9 +28318,9 @@
   - p'
 - Ftnk:
   - fl'g
-  Hnv1: &id1173
+  Hnv1: &id1175
   - 飛
-  Hnv3: *id1173
+  Hnv3: *id1175
   dt:
   - 17/9月/2025
   et:
@@ -28332,9 +28339,9 @@
   - lat（停用）
 - Ftnk:
   - fl'gi_kh
-  Hnv1: &id1174
+  Hnv1: &id1176
   - 飛i車
-  Hnv3: *id1174
+  Hnv3: *id1176
   dt:
   - 12/3月/2021
   et:
@@ -28351,9 +28358,9 @@
   - p'
 - Ftnk:
   - fl'gi_kh`n
-  Hnv1: &id1175
+  Hnv1: &id1177
   - 飛i車處
-  Hnv3: *id1175
+  Hnv3: *id1177
   cf:
   - fligikiha
   - -on-
@@ -28376,9 +28383,9 @@
   - p'
 - Ftnk:
   - fl'gi_r'pt
-  Hnv1: &id1176
+  Hnv1: &id1178
   - 飛i鱷
-  Hnv3: *id1176
+  Hnv3: *id1178
   cf:
   - flig
   - repte
@@ -28398,9 +28405,9 @@
   - p'
 - Ftnk:
   - fl'ge
-  Hnv1: &id1177
+  Hnv1: &id1179
   - 飛e
-  Hnv3: *id1177
+  Hnv3: *id1179
   cf:
   - flig
   cn:
@@ -28423,9 +28430,9 @@
   - late
 - Ftnk:
   - fl'g`r
-  Hnv1: &id1178
+  Hnv1: &id1180
   - 飛具
-  Hnv3: *id1178
+  Hnv3: *id1180
   cf:
   - flig
   cn:
@@ -28446,9 +28453,9 @@
   - cp'
 - Ftnk:
   - fl'v_.
-  Hnv1: &id1179
+  Hnv1: &id1181
   - 雨.
-  Hnv3: *id1179
+  Hnv3: *id1181
   cf:
   - flive
   dt:
@@ -28467,9 +28474,9 @@
   - v'
 - Ftnk:
   - fl'v
-  Hnv1: &id1180
+  Hnv1: &id1182
   - 雨
-  Hnv3: *id1180
+  Hnv3: *id1182
   cf:
   - fliv
   dt:
@@ -28488,9 +28495,9 @@
   - p'
 - Ftnk:
   - fl's
-  Hnv1: &id1181
+  Hnv1: &id1183
   - 司
-  Hnv3: *id1181
+  Hnv3: *id1183
   dt:
   - 28/7月/2019
   et:
@@ -28507,9 +28514,9 @@
   - p'
 - Ftnk:
   - fl's`v
-  Hnv1: &id1182
+  Hnv1: &id1184
   - 司衆
-  Hnv3: *id1182
+  Hnv3: *id1184
   cf:
   - flase
   - -ov-
@@ -28529,9 +28536,9 @@
   - p'
 - Ftnk:
   - '|fl''r'
-  Hnv1: &id1183
+  Hnv1: &id1185
   - 所花
-  Hnv3: *id1183
+  Hnv3: *id1185
   cf:
   - flur
   cn:
@@ -28552,9 +28559,9 @@
   - cp'
 - Ftnk:
   - '|fl''r`n'
-  Hnv1: &id1184
+  Hnv1: &id1186
   - 所花處
-  Hnv3: *id1184
+  Hnv3: *id1186
   cf:
   - flore
   - -on-
@@ -28575,9 +28582,9 @@
   - p'
 - Ftnk:
   - fl'r
-  Hnv1: &id1185
+  Hnv1: &id1187
   - 花
-  Hnv3: *id1185
+  Hnv3: *id1187
   cf:
   - flore
   cn:
@@ -28602,9 +28609,9 @@
   - flor liN jabuka liN kruce ,'
 - Ftnk:
   - '|fr''ti_kah'
-  Hnv1: &id1186
+  Hnv1: &id1188
   - 所遊i塊
-  Hnv3: *id1186
+  Hnv3: *id1188
   cf:
   - frite
   - kahe
@@ -28624,9 +28631,9 @@
   - p'
 - Ftnk:
   - '|fr''ti_vt`c'
-  Hnv1: &id1187
+  Hnv1: &id1189
   - 所遊i片子
-  Hnv3: *id1187
+  Hnv3: *id1189
   cf:
   - frite
   - vatice
@@ -28646,9 +28653,9 @@
   - p'
 - Ftnk:
   - '|fr''t'
-  Hnv1: &id1188
+  Hnv1: &id1190
   - 所遊
-  Hnv3: *id1188
+  Hnv3: *id1190
   cf:
   - fret
   cn:
@@ -28669,9 +28676,9 @@
   - p'
 - Ftnk:
   - fr't
-  Hnv1: &id1189
+  Hnv1: &id1191
   - 遊
-  Hnv3: *id1189
+  Hnv3: *id1191
   cf:
   - frite
   cn:
@@ -28692,9 +28699,9 @@
   - v'
 - Ftnk:
   - fr't`k
-  Hnv1: &id1190
+  Hnv1: &id1192
   - 遊者
-  Hnv3: *id1190
+  Hnv3: *id1192
   cf:
   - fret
   - -ik-
@@ -28714,9 +28721,9 @@
   - p'
 - Ftnk:
   - fr't`n
-  Hnv1: &id1191
+  Hnv1: &id1193
   - 遊處
-  Hnv3: *id1191
+  Hnv3: *id1193
   cf:
   - fret
   - -on-
@@ -28738,9 +28745,9 @@
   - p'
 - Ftnk:
   - fr'j
-  Hnv1: &id1192
+  Hnv1: &id1194
   - 恣
-  Hnv3: *id1192
+  Hnv3: *id1194
   dt:
   - 14/3月/2021
   et:
@@ -28757,9 +28764,9 @@
   - p'
 - Ftnk:
   - fr'l`c
-  Hnv1: &id1193
+  Hnv1: &id1195
   - 笛子
-  Hnv3: *id1193
+  Hnv3: *id1195
   cf:
   - frula
   - -ic-
@@ -28779,9 +28786,9 @@
   - p'
 - Ftnk:
   - fr'l
-  Hnv1: &id1194
+  Hnv1: &id1196
   - 笛
-  Hnv3: *id1194
+  Hnv3: *id1196
   dt:
   - 18/9月/2025
   et:
@@ -28835,9 +28842,9 @@
   - ·gavrila , ci vi .?
 - Ftnk:
   - vsi_smu
-  Hnv1: &id1195
+  Hnv1: &id1197
   - 全i時u
-  Hnv3: *id1195
+  Hnv3: *id1197
   cf:
   - vise
   - sume
@@ -28860,9 +28867,9 @@
   - c'
 - Ftnk:
   - vs
-  Hnv1: &id1196
+  Hnv1: &id1198
   - 全
-  Hnv3: *id1196
+  Hnv3: *id1198
   cf:
   - visu
   cn:
@@ -28883,9 +28890,9 @@
   - p'
 - Ftnk:
   - vsu
-  Hnv1: &id1197
+  Hnv1: &id1199
   - 全u
-  Hnv3: *id1197
+  Hnv3: *id1199
   cf:
   - vise
   cn:
@@ -28906,9 +28913,9 @@
   - c'
 - Ftnk:
   - v'zb
-  Hnv1: &id1198
+  Hnv1: &id1200
   - 板
-  Hnv3: *id1198
+  Hnv3: *id1200
   dt:
   - 10/2月/2021
   et:
@@ -28943,9 +28950,9 @@
   - vn'
 - Ftnk:
   - vni_|bs
-  Hnv1: &id1199
+  Hnv1: &id1201
   - 位i所畫
-  Hnv3: *id1199
+  Hnv3: *id1201
   cf:
   - vine
   - bise
@@ -28969,10 +28976,10 @@
 - Ftnk:
   - vn`z
   - vn`z_.
-  Hnv1: &id1200
+  Hnv1: &id1202
   - 位化
   - 位化.
-  Hnv3: *id1200
+  Hnv3: *id1202
   cf:
   - vine
   - vinize
@@ -28996,9 +29003,9 @@
   - v'
 - Ftnk:
   - vn`zi_tv
-  Hnv1: &id1201
+  Hnv1: &id1203
   - 位化i曲
-  Hnv3: *id1201
+  Hnv3: *id1203
   cf:
   - vinize
   - tave
@@ -29022,10 +29029,10 @@
 - Ftnk:
   - vn`z
   - vn`ze
-  Hnv1: &id1202
+  Hnv1: &id1204
   - 位化
   - 位化e
-  Hnv3: *id1202
+  Hnv3: *id1204
   cf:
   - viniz
   cn:
@@ -29046,9 +29053,9 @@
   - p'
 - Ftnk:
   - vn`za
-  Hnv1: &id1203
+  Hnv1: &id1205
   - 位化a
-  Hnv3: *id1203
+  Hnv3: *id1205
   cf:
   - viniz
   cn:
@@ -29069,9 +29076,9 @@
   - p'
 - Ftnk:
   - vn`zo
-  Hnv1: &id1204
+  Hnv1: &id1206
   - 位化o
-  Hnv3: *id1204
+  Hnv3: *id1206
   cf:
   - viniz
   cn:
@@ -29092,9 +29099,9 @@
   - p'
 - Ftnk:
   - vn`z`r
-  Hnv1: &id1205
+  Hnv1: &id1207
   - 位化具
-  Hnv3: *id1205
+  Hnv3: *id1207
   cf:
   - viniz
   cn:
@@ -29115,9 +29122,9 @@
   - p'
 - Ftnk:
   - vn
-  Hnv1: &id1206
+  Hnv1: &id1208
   - 位
-  Hnv3: *id1206
+  Hnv3: *id1208
   cf:
   - vino
   cn:
@@ -29138,9 +29145,9 @@
   - p'
 - Ftnk:
   - vno
-  Hnv1: &id1207
+  Hnv1: &id1209
   - 位o
-  Hnv3: *id1207
+  Hnv3: *id1209
   cf:
   - vine
   - -on-
@@ -29168,9 +29175,9 @@
   - p'
 - Ftnk:
   - vn`d
-  Hnv1: &id1208
+  Hnv1: &id1210
   - 位事
-  Hnv3: *id1208
+  Hnv3: *id1210
   cf:
   - vine
   cn:
@@ -29191,9 +29198,9 @@
   - p'
 - Ftnk:
   - v'ns
-  Hnv1: &id1209
+  Hnv1: &id1211
   - 置
-  Hnv3: *id1209
+  Hnv3: *id1211
   cf:
   - vine
   cn:
@@ -29214,9 +29221,9 @@
   - v'
 - Ftnk:
   - '|vli_|ms'
-  Hnv1: &id1210
+  Hnv1: &id1212
   - 所寢i所思
-  Hnv3: *id1210
+  Hnv3: *id1212
   cf:
   - vilimes
   - vel
@@ -29241,9 +29248,9 @@
   - p'
 - Ftnk:
   - '|vli_ms'
-  Hnv1: &id1211
+  Hnv1: &id1213
   - 所寢i思
-  Hnv3: *id1211
+  Hnv3: *id1213
   cf:
   - vel
   - mes
@@ -29284,9 +29291,9 @@
   - vn'
 - Ftnk:
   - VEQ
-  Hnv1: &id1212
+  Hnv1: &id1214
   - 耶
-  Hnv3: *id1212
+  Hnv3: *id1214
   dt:
   - 08/7月/2025
   et:
@@ -29303,9 +29310,9 @@
   - hf'
 - Ftnk:
   - '|vb'
-  Hnv1: &id1213
+  Hnv1: &id1215
   - 所穴
-  Hnv3: *id1213
+  Hnv3: *id1215
   cf:
   - vab
   - lipivebe
@@ -29328,9 +29335,9 @@
   - p'
 - Ftnk:
   - '|vb-ln'
-  Hnv1: &id1214
+  Hnv1: &id1216
   - 所穴-人
-  Hnv3: *id1214
+  Hnv3: *id1216
   cf:
   - vebe
   - line
@@ -29350,9 +29357,9 @@
   - p'
 - Ftnk:
   - vka
-  Hnv1: &id1215
+  Hnv1: &id1217
   - 代a
-  Hnv3: *id1215
+  Hnv3: *id1217
   cf:
   - veko
   cn:
@@ -29385,9 +29392,9 @@
   - kovekilehe
 - Ftnk:
   - vko
-  Hnv1: &id1216
+  Hnv1: &id1218
   - 代o
-  Hnv3: *id1216
+  Hnv3: *id1218
   cf:
   - veka
   cn:
@@ -29408,9 +29415,9 @@
   - p'
 - Ftnk:
   - v'sp`c
-  Hnv1: &id1217
+  Hnv1: &id1219
   - 社子
-  Hnv3: *id1217
+  Hnv3: *id1219
   cf:
   - vespa
   cn:
@@ -29431,9 +29438,9 @@
   - p'
 - Ftnk:
   - v'spi_jh
-  Hnv1: &id1218
+  Hnv1: &id1220
   - 社i好
-  Hnv3: *id1218
+  Hnv3: *id1220
   cf:
   - vespa
   - jehe
@@ -29453,9 +29460,9 @@
   - p'
 - Ftnk:
   - v'spi_jh`d
-  Hnv1: &id1219
+  Hnv1: &id1221
   - 社i好事
-  Hnv3: *id1219
+  Hnv3: *id1221
   cf:
   - vespijehe
   - -od-
@@ -29477,9 +29484,9 @@
   - p'
 - Ftnk:
   - v'spi_fr
-  Hnv1: &id1220
+  Hnv1: &id1222
   - 社i惡
-  Hnv3: *id1220
+  Hnv3: *id1222
   cf:
   - vespa
   - fare
@@ -29499,9 +29506,9 @@
   - p'
 - Ftnk:
   - v'spi_vn
-  Hnv1: &id1221
+  Hnv1: &id1223
   - 社i位
-  Hnv3: *id1221
+  Hnv3: *id1223
   cf:
   - vespa
   - vine
@@ -29521,9 +29528,9 @@
   - p'
 - Ftnk:
   - v'spi_|ms
-  Hnv1: &id1222
+  Hnv1: &id1224
   - 社i所思
-  Hnv3: *id1222
+  Hnv3: *id1224
   cf:
   - vespa
   - mise
@@ -29558,9 +29565,9 @@
   - ·rosíja·sovjeti saso vespimise jena u·zema .
 - Ftnk:
   - v'spi_|ms`d
-  Hnv1: &id1223
+  Hnv1: &id1225
   - 社i所思事
-  Hnv3: *id1223
+  Hnv3: *id1225
   cf:
   - vespimise
   - vespa
@@ -29589,9 +29596,9 @@
   - p'
 - Ftnk:
   - v'sp
-  Hnv1: &id1224
+  Hnv1: &id1226
   - 社
-  Hnv3: *id1224
+  Hnv3: *id1226
   cf:
   - vespica
   cn:
@@ -29612,9 +29619,9 @@
   - p'
 - Ftnk:
   - vm`z
-  Hnv1: &id1225
+  Hnv1: &id1227
   - 血化
-  Hnv3: *id1225
+  Hnv3: *id1227
   cf:
   - veme
   - -iz-
@@ -29634,9 +29641,9 @@
   - v'
 - Ftnk:
   - vm
-  Hnv1: &id1226
+  Hnv1: &id1228
   - 血
-  Hnv3: *id1226
+  Hnv3: *id1228
   dt:
   - 10/7月/2019
   et:
@@ -29653,9 +29660,9 @@
   - p'
 - Ftnk:
   - vm`s
-  Hnv1: &id1227
+  Hnv1: &id1229
   - 血焉
-  Hnv3: *id1227
+  Hnv3: *id1229
   cf:
   - veme
   - -as-
@@ -29693,9 +29700,9 @@
   - vn'
 - Ftnk:
   - v'nc
-  Hnv1: &id1228
+  Hnv1: &id1230
   - 婚
-  Hnv3: *id1228
+  Hnv3: *id1230
   dt:
   - 11/12月/2020
   et:
@@ -29714,9 +29721,9 @@
   - poj（停用）
 - Ftnk:
   - v'nci_|tc
-  Hnv1: &id1229
+  Hnv1: &id1231
   - 婚i所示o
-  Hnv3: *id1229
+  Hnv3: *id1231
   cf:
   - veNc
   - toco
@@ -29737,10 +29744,10 @@
 - Ftnk:
   - v'nc
   - v'nce
-  Hnv1: &id1230
+  Hnv1: &id1232
   - 婚
   - 婚e
-  Hnv3: *id1230
+  Hnv3: *id1232
   cf:
   - veNc
   - veNca
@@ -29765,9 +29772,9 @@
   - cp'
 - Ftnk:
   - v'nca
-  Hnv1: &id1231
+  Hnv1: &id1233
   - 婚a
-  Hnv3: *id1231
+  Hnv3: *id1233
   cf:
   - veNce
   - veNco
@@ -29790,9 +29797,9 @@
   - p'
 - Ftnk:
   - v'nco
-  Hnv1: &id1232
+  Hnv1: &id1234
   - 婚o
-  Hnv3: *id1232
+  Hnv3: *id1234
   cf:
   - veNce
   - veNca
@@ -29815,9 +29822,9 @@
   - p'
 - Ftnk:
   - vl
-  Hnv1: &id1233
+  Hnv1: &id1235
   - 寢
-  Hnv3: *id1233
+  Hnv3: *id1235
   cf:
   - velone
   cn:
@@ -29838,9 +29845,9 @@
   - v'
 - Ftnk:
   - vl`n
-  Hnv1: &id1234
+  Hnv1: &id1236
   - 寢處
-  Hnv3: *id1234
+  Hnv3: *id1236
   cf:
   - vel
   cn:
@@ -29861,9 +29868,9 @@
   - p'
 - Ftnk:
   - vr`z
-  Hnv1: &id1235
+  Hnv1: &id1237
   - 真化
-  Hnv3: *id1235
+  Hnv3: *id1237
   cf:
   - vere
   - -iz-
@@ -29883,9 +29890,9 @@
   - v'
 - Ftnk:
   - vr
-  Hnv1: &id1236
+  Hnv1: &id1238
   - 真
-  Hnv3: *id1236
+  Hnv3: *id1238
   cf:
   - verume
   cn:
@@ -29906,9 +29913,9 @@
   - p'
 - Ftnk:
   - vro
-  Hnv1: &id1237
+  Hnv1: &id1239
   - 真o
-  Hnv3: *id1237
+  Hnv3: *id1239
   cf:
   - vere
   cn:
@@ -29929,9 +29936,9 @@
   - p'
 - Ftnk:
   - vr`d
-  Hnv1: &id1238
+  Hnv1: &id1240
   - 真事
-  Hnv3: *id1238
+  Hnv3: *id1240
   cf:
   - vere
   cn:
@@ -29952,9 +29959,9 @@
   - p'
 - Ftnk:
   - vr`m
-  Hnv1: &id1239
+  Hnv1: &id1241
   - 真太
-  Hnv3: *id1239
+  Hnv3: *id1241
   cf:
   - vere
   - -um-
@@ -29977,9 +29984,9 @@
   - p'
 - Ftnk:
   - vr`m`d
-  Hnv1: &id1240
+  Hnv1: &id1242
   - 真太事
-  Hnv3: *id1240
+  Hnv3: *id1242
   cf:
   - verume
   - -od-
@@ -30002,9 +30009,9 @@
   - p'
 - Ftnk:
   - v'rb
-  Hnv1: &id1241
+  Hnv1: &id1243
   - 柳
-  Hnv3: *id1241
+  Hnv3: *id1243
   dt:
   - 07/2月/2023
   et:
@@ -30039,9 +30046,9 @@
   - vn'
 - Ftnk:
   - vb
-  Hnv1: &id1242
+  Hnv1: &id1244
   - 穴
-  Hnv3: *id1242
+  Hnv3: *id1244
   cf:
   - vabo
   - vabica
@@ -30064,9 +30071,9 @@
   - v'
 - Ftnk:
   - vb`ca
-  Hnv1: &id1243
+  Hnv1: &id1245
   - 穴子a
-  Hnv3: *id1243
+  Hnv3: *id1245
   cf:
   - vab
   - -ic-
@@ -30089,9 +30096,9 @@
   - p'
 - Ftnk:
   - vbo
-  Hnv1: &id1244
+  Hnv1: &id1246
   - 穴o
-  Hnv3: *id1244
+  Hnv3: *id1246
   cf:
   - vab
   cn:
@@ -30112,9 +30119,9 @@
   - p'
 - Ftnk:
   - vt`c
-  Hnv1: &id1245
+  Hnv1: &id1247
   - 片子
-  Hnv3: *id1245
+  Hnv3: *id1247
   cf:
   - vate
   - vato
@@ -30140,10 +30147,10 @@
 - Ftnk:
   - vt
   - vte
-  Hnv1: &id1246
+  Hnv1: &id1248
   - 片
   - 片e
-  Hnv3: *id1246
+  Hnv3: *id1248
   cf:
   - vato
   - vatice
@@ -30166,9 +30173,9 @@
   - p'
 - Ftnk:
   - vto
-  Hnv1: &id1247
+  Hnv1: &id1249
   - 片o
-  Hnv3: *id1247
+  Hnv3: *id1249
   cf:
   - vate
   - vatove
@@ -30191,9 +30198,9 @@
   - p'
 - Ftnk:
   - vt`v
-  Hnv1: &id1248
+  Hnv1: &id1250
   - 片衆
-  Hnv3: *id1248
+  Hnv3: *id1250
   cf:
   - vato
   cn:
@@ -30214,9 +30221,9 @@
   - p'
 - Ftnk:
   - '|vde'
-  Hnv1: &id1249
+  Hnv1: &id1251
   - 所持e
-  Hnv3: *id1249
+  Hnv3: *id1251
   cf:
   - vod
   cn:
@@ -30237,9 +30244,9 @@
   - p'
 - Ftnk:
   - '|vj'
-  Hnv1: &id1250
+  Hnv1: &id1252
   - 所計
-  Hnv3: *id1250
+  Hnv3: *id1252
   cf:
   - voj
   dt:
@@ -30258,9 +30265,9 @@
   - p'
 - Ftnk:
   - v'st
-  Hnv1: &id1251
+  Hnv1: &id1253
   - 斤
-  Hnv3: *id1251
+  Hnv3: *id1253
   cf:
   - bafte
   cn:
@@ -30283,9 +30290,9 @@
   - p'
 - Ftnk:
   - vf_.
-  Hnv1: &id1252
+  Hnv1: &id1254
   - 後.
-  Hnv3: *id1252
+  Hnv3: *id1254
   dt:
   - 14/10月/2025
   et:
@@ -30304,9 +30311,9 @@
   - mel（停用）
 - Ftnk:
   - vf
-  Hnv1: &id1253
+  Hnv1: &id1255
   - 後
-  Hnv3: *id1253
+  Hnv3: *id1255
   cf:
   - vaf
   dt:
@@ -30345,9 +30352,9 @@
   - vn'
 - Ftnk:
   - v'rd
-  Hnv1: &id1254
+  Hnv1: &id1256
   - 薔
-  Hnv3: *id1254
+  Hnv3: *id1256
   dt:
   - 16/10月/2025
   et:
@@ -30364,9 +30371,9 @@
   - p'
 - Ftnk:
   - VO
-  Hnv1: &id1255
+  Hnv1: &id1257
   - 且
-  Hnv3: *id1255
+  Hnv3: *id1257
   dt:
   - 13/6月/2022
   ge:
@@ -30381,9 +30388,9 @@
   - c'
 - Ftnk:
   - vh
-  Hnv1: &id1256
+  Hnv1: &id1258
   - 酸
-  Hnv3: *id1256
+  Hnv3: *id1258
   cf:
   - voha
   cn:
@@ -30404,9 +30411,9 @@
   - p'
 - Ftnk:
   - vha
-  Hnv1: &id1257
+  Hnv1: &id1259
   - 酸a
-  Hnv3: *id1257
+  Hnv3: *id1259
   cf:
   - vohe
   cn:
@@ -30430,10 +30437,10 @@
 - Ftnk:
   - vp
   - vp_.
-  Hnv1: &id1258
+  Hnv1: &id1260
   - 前
   - 前.
-  Hnv3: *id1258
+  Hnv3: *id1260
   dt:
   - 14/10月/2025
   et:
@@ -30453,9 +30460,9 @@
   - kus（停用）
 - Ftnk:
   - vpi_hd
-  Hnv1: &id1259
+  Hnv1: &id1261
   - 前i足
-  Hnv3: *id1259
+  Hnv3: *id1261
   cf:
   - vop
   - hod
@@ -30478,9 +30485,9 @@
   - v'
 - Ftnk:
   - vpi_hd`d
-  Hnv1: &id1260
+  Hnv1: &id1262
   - 前i足事
-  Hnv3: *id1260
+  Hnv3: *id1262
   cf:
   - vopihod
   - -od-
@@ -30502,9 +30509,9 @@
   - p'
 - Ftnk:
   - vp
-  Hnv1: &id1261
+  Hnv1: &id1263
   - 前
-  Hnv3: *id1261
+  Hnv3: *id1263
   cf:
   - vop
   dt:
@@ -30523,9 +30530,9 @@
   - p'
 - Ftnk:
   - vpa
-  Hnv1: &id1262
+  Hnv1: &id1264
   - 前a
-  Hnv3: *id1262
+  Hnv3: *id1264
   cf:
   - vop
   cn:
@@ -30546,9 +30553,9 @@
   - p'
 - Ftnk:
   - vd
-  Hnv1: &id1263
+  Hnv1: &id1265
   - 引
-  Hnv3: *id1263
+  Hnv3: *id1265
   dt:
   - 27/6月/2025
   et:
@@ -30567,9 +30574,9 @@
   - nos（停用）
 - Ftnk:
   - vd`k
-  Hnv1: &id1264
+  Hnv1: &id1266
   - 引者
-  Hnv3: *id1264
+  Hnv3: *id1266
   dt:
   - 27/6月/2025
   et:
@@ -30586,9 +30593,9 @@
   - p'
 - Ftnk:
   - vkl
-  Hnv1: &id1265
+  Hnv1: &id1267
   - 韻
-  Hnv3: *id1265
+  Hnv3: *id1267
   cf:
   - koNso
   cn:
@@ -30607,9 +30614,9 @@
   - p'
 - Ftnk:
   - vg
-  Hnv1: &id1266
+  Hnv1: &id1268
   - 動
-  Hnv3: *id1266
+  Hnv3: *id1268
   dt:
   - 27/6月/2019
   et:
@@ -30626,9 +30633,9 @@
   - v'
 - Ftnk:
   - vgi_|bs
-  Hnv1: &id1267
+  Hnv1: &id1269
   - 動i所畫
-  Hnv3: *id1267
+  Hnv3: *id1269
   cf:
   - vog
   - bise
@@ -30649,10 +30656,10 @@
 - Ftnk:
   - vgi_lf
   - vgi_lfe
-  Hnv1: &id1268
+  Hnv1: &id1270
   - 動i鬥
   - 動i鬥e
-  Hnv3: *id1268
+  Hnv3: *id1270
   cf:
   - vog
   - laf
@@ -30672,9 +30679,9 @@
   - p'
 - Ftnk:
   - vge
-  Hnv1: &id1269
+  Hnv1: &id1271
   - 動e
-  Hnv3: *id1269
+  Hnv3: *id1271
   cf:
   - vog
   dt:
@@ -30693,9 +30700,9 @@
   - p'
 - Ftnk:
   - vg`j
-  Hnv1: &id1270
+  Hnv1: &id1272
   - 動欸
-  Hnv3: *id1270
+  Hnv3: *id1272
   cf:
   - vog
   dt:
@@ -30714,9 +30721,9 @@
   - v'
 - Ftnk:
   - vg`p
-  Hnv1: &id1271
+  Hnv1: &id1273
   - 動可
-  Hnv3: *id1271
+  Hnv3: *id1273
   cf:
   - vog
   - -op-
@@ -30736,9 +30743,9 @@
   - p'
 - Ftnk:
   - vg`m
-  Hnv1: &id1272
+  Hnv1: &id1274
   - 動太
-  Hnv3: *id1272
+  Hnv3: *id1274
   cf:
   - vog
   cn:
@@ -30759,9 +30766,9 @@
   - p'
 - Ftnk:
   - vj
-  Hnv1: &id1273
+  Hnv1: &id1275
   - 計
-  Hnv3: *id1273
+  Hnv3: *id1275
   cf:
   - vo
   dt:
@@ -30780,9 +30787,9 @@
   - v'
 - Ftnk:
   - vos
-  Hnv1: &id1274
+  Hnv1: &id1276
   - 衫
-  Hnv3: *id1274
+  Hnv3: *id1276
   dt:
   - 10/7月/2019
   et:
@@ -30799,9 +30806,9 @@
   - p'
 - Ftnk:
   - v`sd
-  Hnv1: &id1275
+  Hnv1: &id1277
   - 且今
-  Hnv3: *id1275
+  Hnv3: *id1277
   cf:
   - vo
   - sade
@@ -30822,9 +30829,9 @@
   - p'
 - Ftnk:
   - v`sdu
-  Hnv1: &id1276
+  Hnv1: &id1278
   - 且今u
-  Hnv3: *id1276
+  Hnv3: *id1278
   dt:
   - 15/6月/2022
   ge:
@@ -30839,9 +30846,9 @@
   - c'
 - Ftnk:
   - vz
-  Hnv1: &id1277
+  Hnv1: &id1279
   - 震
-  Hnv3: *id1277
+  Hnv3: *id1279
   dt:
   - 18/9月/2025
   et:
@@ -30858,9 +30865,9 @@
   - v'
 - Ftnk:
   - vv
-  Hnv1: &id1278
+  Hnv1: &id1280
   - 呼
-  Hnv3: *id1278
+  Hnv3: *id1280
   dt:
   - 08/7月/2019
   et:
@@ -30913,9 +30920,9 @@
   - vn'
 - Ftnk:
   - v'lp
-  Hnv1: &id1279
+  Hnv1: &id1281
   - 狐
-  Hnv3: *id1279
+  Hnv3: *id1281
   dt:
   - 26/6月/2025
   et:
@@ -30954,9 +30961,9 @@
   - mi ehafa·seniva vol .
 - Ftnk:
   - '|mp'
-  Hnv1: &id1280
+  Hnv1: &id1282
   - 所有
-  Hnv3: *id1280
+  Hnv3: *id1282
   cf:
   - mep
   - mipove
@@ -30976,9 +30983,9 @@
   - p'
 - Ftnk:
   - '|mp`v'
-  Hnv1: &id1281
+  Hnv1: &id1283
   - 所有衆
-  Hnv3: *id1281
+  Hnv3: *id1283
   cf:
   - mipe
   - -ov-
@@ -30999,9 +31006,9 @@
   - p'
 - Ftnk:
   - mb
-  Hnv1: &id1282
+  Hnv1: &id1284
   - 末
-  Hnv3: *id1282
+  Hnv3: *id1284
   cf:
   - mibe
   cn:
@@ -31022,9 +31029,9 @@
   - v'
 - Ftnk:
   - mbe
-  Hnv1: &id1283
+  Hnv1: &id1285
   - 末e
-  Hnv3: *id1283
+  Hnv3: *id1285
   dt:
   - 18/9月/2025
   et:
@@ -31041,9 +31048,9 @@
   - p'
 - Ftnk:
   - mbo
-  Hnv1: &id1284
+  Hnv1: &id1286
   - 末o
-  Hnv3: *id1284
+  Hnv3: *id1286
   cf:
   - mib
   cn:
@@ -31064,9 +31071,9 @@
   - p'
 - Ftnk:
   - mg
-  Hnv1: &id1285
+  Hnv1: &id1287
   - 力
-  Hnv3: *id1285
+  Hnv3: *id1287
   cf:
   - miga
   - ramig
@@ -31088,9 +31095,9 @@
   - v'
 - Ftnk:
   - mgi_zk
-  Hnv1: &id1286
+  Hnv1: &id1288
   - 力i肉
-  Hnv3: *id1286
+  Hnv3: *id1288
   cf:
   - mig
   - zuke
@@ -31113,9 +31120,9 @@
   - p'
 - Ftnk:
   - mga
-  Hnv1: &id1287
+  Hnv1: &id1289
   - 力a
-  Hnv3: *id1287
+  Hnv3: *id1289
   cf:
   - mig
   cn:
@@ -31140,9 +31147,9 @@
   - miga njutn 1 ejaje cice 2 vod .
 - Ftnk:
   - mg`p
-  Hnv1: &id1288
+  Hnv1: &id1290
   - 力可
-  Hnv3: *id1288
+  Hnv3: *id1290
   cf:
   - mig
   - -op-
@@ -31165,9 +31172,9 @@
   - p'
 - Ftnk:
   - mc
-  Hnv1: &id1289
+  Hnv1: &id1291
   - 市
-  Hnv3: *id1289
+  Hnv3: *id1291
   cf:
   - fumic
   - zumic
@@ -31190,9 +31197,9 @@
   - v'
 - Ftnk:
   - mce
-  Hnv1: &id1290
+  Hnv1: &id1292
   - 市e
-  Hnv3: *id1290
+  Hnv3: *id1292
   cf:
   - mic
   - mice-lubo
@@ -31215,9 +31222,9 @@
   - p'
 - Ftnk:
   - mce-|ms
-  Hnv1: &id1291
+  Hnv1: &id1293
   - 市e-所思
-  Hnv3: *id1291
+  Hnv3: *id1293
   cf:
   - mice
   - mise
@@ -31247,9 +31254,9 @@
 - Ftnk:
   - mce-|ms`d
   - mc-|ms`d
-  Hnv1: &id1292
+  Hnv1: &id1294
   - 市e-所思
-  Hnv3: *id1292
+  Hnv3: *id1294
   cf:
   - mice-mise
   - mice
@@ -31278,9 +31285,9 @@
   - p'
 - Ftnk:
   - mce-lb
-  Hnv1: &id1293
+  Hnv1: &id1295
   - 市e-室
-  Hnv3: *id1293
+  Hnv3: *id1295
   cf:
   - mice
   - lubo
@@ -31303,9 +31310,9 @@
   - p'
 - Ftnk:
   - mc`s
-  Hnv1: &id1294
+  Hnv1: &id1296
   - 市焉
-  Hnv3: *id1294
+  Hnv3: *id1296
   dt:
   - 16/10月/2025
   et:
@@ -31322,9 +31329,9 @@
   - p'
 - Ftnk:
   - mc`v
-  Hnv1: &id1295
+  Hnv1: &id1297
   - 市衆
-  Hnv3: *id1295
+  Hnv3: *id1297
   cf:
   - mic
   - -ov-
@@ -31344,9 +31351,9 @@
   - p'
 - Ftnk:
   - mc`n
-  Hnv1: &id1296
+  Hnv1: &id1298
   - 市處
-  Hnv3: *id1296
+  Hnv3: *id1298
   cf:
   - mic
   - -on-
@@ -31368,9 +31375,9 @@
   - p'
 - Ftnk:
   - mc`n`m
-  Hnv1: &id1297
+  Hnv1: &id1299
   - 市處太
-  Hnv3: *id1297
+  Hnv3: *id1299
   cf:
   - micone
   - -um-
@@ -31392,9 +31399,9 @@
   - p'
 - Ftnk:
   - '|ms'
-  Hnv1: &id1298
+  Hnv1: &id1300
   - 所思
-  Hnv3: *id1298
+  Hnv3: *id1300
   cf:
   - mes
   cn:
@@ -31415,9 +31422,9 @@
   - p'
 - Ftnk:
   - mm
-  Hnv1: &id1299
+  Hnv1: &id1301
   - 愛
-  Hnv3: *id1299
+  Hnv3: *id1301
   an:
   - namim
   dt:
@@ -31474,9 +31481,9 @@
   - vn'
 - Ftnk:
   - mp
-  Hnv1: &id1300
+  Hnv1: &id1302
   - 有
-  Hnv3: *id1300
+  Hnv3: *id1302
   dt:
   - 27/6月/2019
   et:
@@ -31493,9 +31500,9 @@
   - v'
 - Ftnk:
   - m'tr
-  Hnv1: &id1301
+  Hnv1: &id1303
   - 丈
-  Hnv3: *id1301
+  Hnv3: *id1303
   dn:
   - 米。长度单位。
   dt:
@@ -31512,9 +31519,9 @@
   - p'
 - Ftnk:
   - mdi_c'nz
-  Hnv1: &id1302
+  Hnv1: &id1304
   - 蜜i蟲
-  Hnv3: *id1302
+  Hnv3: *id1304
   cf:
   - mede
   - conze
@@ -31534,9 +31541,9 @@
   - p'
 - Ftnk:
   - md
-  Hnv1: &id1303
+  Hnv1: &id1305
   - 蜜
-  Hnv3: *id1303
+  Hnv3: *id1305
   dt:
   - 27/3月/2020
   et:
@@ -31554,10 +31561,10 @@
 - Ftnk:
   - mk
   - mk_.
-  Hnv1: &id1304
+  Hnv1: &id1306
   - 走
   - 走.
-  Hnv3: *id1304
+  Hnv3: *id1306
   cf:
   - meke
   - hemek
@@ -31580,9 +31587,9 @@
   - v'
 - Ftnk:
   - mki_|dj
-  Hnv1: &id1305
+  Hnv1: &id1307
   - 走i所予
-  Hnv3: *id1305
+  Hnv3: *id1307
   cf:
   - mekidaj
   cn:
@@ -31603,9 +31610,9 @@
   - p'
 - Ftnk:
   - mki_dj
-  Hnv1: &id1306
+  Hnv1: &id1308
   - 走i予
-  Hnv3: *id1306
+  Hnv3: *id1308
   cf:
   - meke
   - daj
@@ -31628,9 +31635,9 @@
   - v'
 - Ftnk:
   - mk`z
-  Hnv1: &id1307
+  Hnv1: &id1309
   - 走化
-  Hnv3: *id1307
+  Hnv3: *id1309
   cf:
   - meke
   - -iz-
@@ -31653,9 +31660,9 @@
   - v'
 - Ftnk:
   - mki_fjo
-  Hnv1: &id1308
+  Hnv1: &id1310
   - 走i鐵o
-  Hnv3: *id1308
+  Hnv3: *id1310
   cf:
   - meke
   - fejo
@@ -31679,10 +31686,10 @@
 - Ftnk:
   - mk
   - mke
-  Hnv1: &id1309
+  Hnv1: &id1311
   - 走
   - 走e
-  Hnv3: *id1309
+  Hnv3: *id1311
   an:
   - leNte
   cf:
@@ -31705,9 +31712,9 @@
   - p'
 - Ftnk:
   - mj
-  Hnv1: &id1310
+  Hnv1: &id1312
   - 雌
-  Hnv3: *id1310
+  Hnv3: *id1312
   dt:
   - 09/7月/2019
   et:
@@ -31724,9 +31731,9 @@
   - p'
 - Ftnk:
   - ms
-  Hnv1: &id1311
+  Hnv1: &id1313
   - 思
-  Hnv3: *id1311
+  Hnv3: *id1313
   dt:
   - 27/6月/2019
   et:
@@ -31744,10 +31751,10 @@
 - Ftnk:
   - msi_|gr
   - msi_|gra
-  Hnv1: &id1312
+  Hnv1: &id1314
   - 思i所學
   - 思i所學a
-  Hnv3: *id1312
+  Hnv3: *id1314
   cf:
   - mes
   - gara
@@ -31770,9 +31777,9 @@
   - p'
 - Ftnk:
   - msi_jh
-  Hnv1: &id1313
+  Hnv1: &id1315
   - 思i好
-  Hnv3: *id1313
+  Hnv3: *id1315
   cf:
   - mes
   - jehe
@@ -31794,9 +31801,9 @@
   - mesigice
 - Ftnk:
   - msi_jh`d
-  Hnv1: &id1314
+  Hnv1: &id1316
   - 思i好事
-  Hnv3: *id1314
+  Hnv3: *id1316
   cf:
   - mesijehe
   - -od-
@@ -31818,9 +31825,9 @@
   - p'
 - Ftnk:
   - msi_fr
-  Hnv1: &id1315
+  Hnv1: &id1317
   - 思i惡
-  Hnv3: *id1315
+  Hnv3: *id1317
   cf:
   - mes
   - fare
@@ -31840,9 +31847,9 @@
   - p'
 - Ftnk:
   - mse
-  Hnv1: &id1316
+  Hnv1: &id1318
   - 思e
-  Hnv3: *id1316
+  Hnv3: *id1318
   cf:
   - mes
   cn:
@@ -31863,9 +31870,9 @@
   - p'
 - Ftnk:
   - ms`m`d
-  Hnv1: &id1317
+  Hnv1: &id1319
   - 思太事
-  Hnv3: *id1317
+  Hnv3: *id1319
   dt:
   - 27/6月/2019
   et:
@@ -31882,9 +31889,9 @@
   - p'
 - Ftnk:
   - m'st
-  Hnv1: &id1318
+  Hnv1: &id1320
   - 麪
-  Hnv3: *id1318
+  Hnv3: *id1320
   dt:
   - 21/2月/2026
   et:
@@ -31919,9 +31926,9 @@
   - vn'
 - Ftnk:
   - m'nd
-  Hnv1: &id1319
+  Hnv1: &id1321
   - 變
-  Hnv3: *id1319
+  Hnv3: *id1321
   dt:
   - 17/9月/2025
   et:
@@ -31941,10 +31948,10 @@
 - Ftnk:
   - m'ndi_|gr
   - m'ndi_|gra
-  Hnv1: &id1320
+  Hnv1: &id1322
   - 變i所學
   - 變i所學a
-  Hnv3: *id1320
+  Hnv3: *id1322
   cf:
   - meNd
   - gara
@@ -31966,9 +31973,9 @@
   - hemigara（停用）
 - Ftnk:
   - mr
-  Hnv1: &id1321
+  Hnv1: &id1323
   - 沒
-  Hnv3: *id1321
+  Hnv3: *id1323
   cf:
   - humer
   cn:
@@ -31993,9 +32000,9 @@
   - mer ve naluse uhilo , molim .
 - Ftnk:
   - mr`s
-  Hnv1: &id1322
+  Hnv1: &id1324
   - 沒焉
-  Hnv3: *id1322
+  Hnv3: *id1324
   cf:
   - mer
   - -as-
@@ -32033,9 +32040,9 @@
   - vn'
 - Ftnk:
   - '|mt'
-  Hnv1: &id1323
+  Hnv1: &id1325
   - 所坐
-  Hnv3: *id1323
+  Hnv3: *id1325
   cf:
   - mot
   cn:
@@ -32056,9 +32063,9 @@
   - p'
 - Ftnk:
   - '|mto'
-  Hnv1: &id1324
+  Hnv1: &id1326
   - 所坐o
-  Hnv3: *id1324
+  Hnv3: *id1326
   cf:
   - mot
   cn:
@@ -32079,9 +32086,9 @@
   - p'
 - Ftnk:
   - mgri_k'bl
-  Hnv1: &id1325
+  Hnv1: &id1327
   - 驢i馬
-  Hnv3: *id1325
+  Hnv3: *id1327
   cf:
   - magare
   - kable
@@ -32104,9 +32111,9 @@
   - cp'
 - Ftnk:
   - mgr
-  Hnv1: &id1326
+  Hnv1: &id1328
   - 驢
-  Hnv3: *id1326
+  Hnv3: *id1328
   dt:
   - 22/6月/2022
   et:
@@ -32123,9 +32130,9 @@
   - cp'
 - Ftnk:
   - m'gl
-  Hnv1: &id1327
+  Hnv1: &id1329
   - 霧
-  Hnv3: *id1327
+  Hnv3: *id1329
   dt:
   - 10/7月/2019
   et:
@@ -32142,9 +32149,9 @@
   - p'
 - Ftnk:
   - m'jg
-  Hnv1: &id1328
+  Hnv1: &id1330
   - 麥
-  Hnv3: *id1328
+  Hnv3: *id1330
   dt:
   - 21/2月/2026
   et:
@@ -32161,9 +32168,9 @@
   - p'
 - Ftnk:
   - m'js
-  Hnv1: &id1329
+  Hnv1: &id1331
   - 䊈
-  Hnv3: *id1329
+  Hnv3: *id1331
   dt:
   - 05/1月/2022
   et:
@@ -32198,9 +32205,9 @@
   - vn'
 - Ftnk:
   - m'nt
-  Hnv1: &id1330
+  Hnv1: &id1332
   - 傲
-  Hnv3: *id1330
+  Hnv3: *id1332
   dt:
   - 22/8月/2019
   et:
@@ -32217,9 +32224,9 @@
   - p'
 - Ftnk:
   - '|ml'
-  Hnv1: &id1331
+  Hnv1: &id1333
   - 所求
-  Hnv3: *id1331
+  Hnv3: *id1333
   cf:
   - mol
   dt:
@@ -32238,9 +32245,9 @@
   - p'
 - Ftnk:
   - MO
-  Hnv1: &id1332
+  Hnv1: &id1334
   - 些
-  Hnv3: *id1332
+  Hnv3: *id1334
   dt:
   - 10/7月/2025
   et:
@@ -32263,9 +32270,9 @@
   - '2'
 - Ftnk:
   - mt
-  Hnv1: &id1333
+  Hnv1: &id1335
   - 坐
-  Hnv3: *id1333
+  Hnv3: *id1335
   dt:
   - 21/7月/2025
   et:
@@ -32282,9 +32289,9 @@
   - v'
 - Ftnk:
   - mz
-  Hnv1: &id1334
+  Hnv1: &id1336
   - 襪
-  Hnv3: *id1334
+  Hnv3: *id1336
   dt:
   - 17/12月/2019
   et:
@@ -32301,9 +32308,9 @@
   - p'
 - Ftnk:
   - mf
-  Hnv1: &id1335
+  Hnv1: &id1337
   - 臥
-  Hnv3: *id1335
+  Hnv3: *id1337
   dt:
   - 28/7月/2019
   et:
@@ -32322,9 +32329,9 @@
   - laz（停用）
 - Ftnk:
   - mfi_kr
-  Hnv1: &id1336
+  Hnv1: &id1338
   - 臥i長
-  Hnv3: *id1336
+  Hnv3: *id1338
   cf:
   - mofe
   - kare
@@ -32344,9 +32351,9 @@
   - p'
 - Ftnk:
   - mfe
-  Hnv1: &id1337
+  Hnv1: &id1339
   - 臥e
-  Hnv3: *id1337
+  Hnv3: *id1339
   cf:
   - mof
   cn:
@@ -32367,9 +32374,9 @@
   - p'
 - Ftnk:
   - m'ml
-  Hnv1: &id1338
+  Hnv1: &id1340
   - 沙
-  Hnv3: *id1338
+  Hnv3: *id1340
   cf:
   - momlova
   cn:
@@ -32390,9 +32397,9 @@
   - p'
 - Ftnk:
   - m'ml`v
-  Hnv1: &id1339
+  Hnv1: &id1341
   - 沙衆
-  Hnv3: *id1339
+  Hnv3: *id1341
   cf:
   - momla
   cn:
@@ -32413,9 +32420,9 @@
   - p'
 - Ftnk:
   - ml
-  Hnv1: &id1340
+  Hnv1: &id1342
   - 求
-  Hnv3: *id1340
+  Hnv3: *id1342
   dt:
   - 02/7月/2019
   et:
@@ -32453,9 +32460,9 @@
   - h'
 - Ftnk:
   - ml`s
-  Hnv1: &id1341
+  Hnv1: &id1343
   - 求焉
-  Hnv3: *id1341
+  Hnv3: *id1343
   cf:
   - mol
   - -as-
@@ -32475,9 +32482,9 @@
   - p'
 - Ftnk:
   - ml`s`d
-  Hnv1: &id1342
+  Hnv1: &id1344
   - 求焉事
-  Hnv3: *id1342
+  Hnv3: *id1344
   cf:
   - molase
   - -od-
@@ -32517,9 +32524,9 @@
   - vn'
 - Ftnk:
   - mh
-  Hnv1: &id1343
+  Hnv1: &id1345
   - 籽
-  Hnv3: *id1343
+  Hnv3: *id1345
   dt:
   - 27/10月/2022
   et:
@@ -32536,9 +32543,9 @@
   - p'
 - Ftnk:
   - m'sk
-  Hnv1: &id1344
+  Hnv1: &id1346
   - 鼠
-  Hnv3: *id1344
+  Hnv3: *id1346
   dt:
   - 20/7月/2021
   et:
@@ -32573,9 +32580,9 @@
   - vn'
 - Ftnk:
   - mn
-  Hnv1: &id1345
+  Hnv1: &id1347
   - 胸
-  Hnv3: *id1345
+  Hnv3: *id1347
   dt:
   - 03/8月/2019
   et:
@@ -32636,9 +32643,9 @@
   - p'
 - Ftnk:
   - m'nh
-  Hnv1: &id1346
+  Hnv1: &id1348
   - 俗
-  Hnv3: *id1346
+  Hnv3: *id1348
   dt:
   - 06/9月/2021
   et:
@@ -32655,9 +32662,9 @@
   - p'
 - Ftnk:
   - m'nz
-  Hnv1: &id1347
+  Hnv1: &id1349
   - 蚊
-  Hnv3: *id1347
+  Hnv3: *id1349
   dt:
   - 22/6月/2022
   et:
@@ -32674,9 +32681,9 @@
   - cp'
 - Ftnk:
   - _N
-  Hnv1: &id1348
+  Hnv1: &id1350
   - 等
-  Hnv3: *id1348
+  Hnv3: *id1350
   dn:
   - 复数。用于格介词或代词。
   - 泛指。用于名词。
@@ -32725,9 +32732,9 @@
   - mi ne dade sur .
 - Ftnk:
   - nti_psa
-  Hnv1: &id1349
+  Hnv1: &id1351
   - 陽i光a
-  Hnv3: *id1349
+  Hnv3: *id1351
   cf:
   - nito
   - posa
@@ -32750,9 +32757,9 @@
   - p'
 - Ftnk:
   - nti_|fl'r
-  Hnv1: &id1350
+  Hnv1: &id1352
   - 陽i所花
-  Hnv3: *id1350
+  Hnv3: *id1352
   cf:
   - nito
   - flore
@@ -32775,9 +32782,9 @@
   - p'
 - Ftnk:
   - nt`l
-  Hnv1: &id1351
+  Hnv1: &id1353
   - 陽類
-  Hnv3: *id1351
+  Hnv3: *id1353
   cf:
   - nito
   cn:
@@ -32799,10 +32806,10 @@
 - Ftnk:
   - nt
   - nto
-  Hnv1: &id1352
+  Hnv1: &id1354
   - 陽
   - 陽o
-  Hnv3: *id1352
+  Hnv3: *id1354
   cf:
   - nitile
   cn:
@@ -32823,9 +32830,9 @@
   - p'
 - Ftnk:
   - n'tf
-  Hnv1: &id1353
+  Hnv1: &id1355
   - 平
-  Hnv3: *id1353
+  Hnv3: *id1355
   dt:
   - 06/9月/2021
   et:
@@ -32844,9 +32851,9 @@
   - nitife（停用）
 - Ftnk:
   - n'tfa
-  Hnv1: &id1354
+  Hnv1: &id1356
   - 平a
-  Hnv3: *id1354
+  Hnv3: *id1356
   cf:
   - nitfe
   dt:
@@ -32865,9 +32872,9 @@
   - p'
 - Ftnk:
   - n'nh
-  Hnv1: &id1355
+  Hnv1: &id1357
   - 莕
-  Hnv3: *id1355
+  Hnv3: *id1357
   dt:
   - 15/2月/2022
   et:
@@ -32885,9 +32892,9 @@
 - Ftnk:
   - nr
   - nr_.
-  Hnv1: &id1356
+  Hnv1: &id1358
   - 粘
-  Hnv3: *id1356
+  Hnv3: *id1358
   cf:
   - nire
   - nira
@@ -32910,9 +32917,9 @@
   - v'
 - Ftnk:
   - nri_fpo
-  Hnv1: &id1357
+  Hnv1: &id1359
   - 粘i書o
-  Hnv3: *id1357
+  Hnv3: *id1359
   cf:
   - nire
   - fepo
@@ -32936,10 +32943,10 @@
 - Ftnk:
   - nr
   - nre
-  Hnv1: &id1358
+  Hnv1: &id1360
   - 粘
   - 粘e
-  Hnv3: *id1358
+  Hnv3: *id1360
   cf:
   - nir
   dt:
@@ -32958,9 +32965,9 @@
   - p'
 - Ftnk:
   - nra
-  Hnv1: &id1359
+  Hnv1: &id1361
   - 粘a
-  Hnv3: *id1359
+  Hnv3: *id1361
   cf:
   - nir
   - goninira
@@ -33000,9 +33007,9 @@
   - vn'
 - Ftnk:
   - n'pr
-  Hnv1: &id1360
+  Hnv1: &id1362
   - 腎
-  Hnv3: *id1360
+  Hnv3: *id1362
   dt:
   - 22/6月/2022
   et:
@@ -33019,9 +33026,9 @@
   - p'
 - Ftnk:
   - nb
-  Hnv1: &id1361
+  Hnv1: &id1363
   - 天
-  Hnv3: *id1361
+  Hnv3: *id1363
   dt:
   - 10/7月/2019
   et:
@@ -33038,9 +33045,9 @@
   - p'
 - Ftnk:
   - ns
-  Hnv1: &id1362
+  Hnv1: &id1364
   - 安
-  Hnv3: *id1362
+  Hnv3: *id1364
   dt:
   - 05/1月/2022
   et:
@@ -33063,9 +33070,9 @@
   - '2'
 - Ftnk:
   - na`
-  Hnv1: &id1363
+  Hnv1: &id1365
   - 非
-  Hnv3: *id1363
+  Hnv3: *id1365
   dt:
   - 10/7月/2019
   ge:
@@ -33098,9 +33105,9 @@
   - vn'
 - Ftnk:
   - na`|htu
-  Hnv1: &id1364
+  Hnv1: &id1366
   - 非所慎u
-  Hnv3: *id1364
+  Hnv3: *id1366
   cf:
   - hetu
   cn:
@@ -33121,9 +33128,9 @@
   - c'
 - Ftnk:
   - na`hc
-  Hnv1: &id1365
+  Hnv1: &id1367
   - 非系
-  Hnv3: *id1365
+  Hnv3: *id1367
   cf:
   - na-
   - hac
@@ -33143,9 +33150,9 @@
   - p'
 - Ftnk:
   - na`|hm
-  Hnv1: &id1366
+  Hnv1: &id1368
   - 非所限
-  Hnv3: *id1366
+  Hnv3: *id1368
   cf:
   - hom
   cn:
@@ -33166,9 +33173,9 @@
   - p'
 - Ftnk:
   - na`p'ns
-  Hnv1: &id1367
+  Hnv1: &id1369
   - 非勇
-  Hnv3: *id1367
+  Hnv3: *id1369
   cf:
   - piNs
   cn:
@@ -33189,9 +33196,9 @@
   - v'
 - Ftnk:
   - na`p'ns
-  Hnv1: &id1368
+  Hnv1: &id1370
   - 非勇
-  Hnv3: *id1368
+  Hnv3: *id1370
   cf:
   - na-
   - piNse
@@ -33211,9 +33218,9 @@
   - p'
 - Ftnk:
   - na`p'ns`d
-  Hnv1: &id1369
+  Hnv1: &id1371
   - 非勇事
-  Hnv3: *id1369
+  Hnv3: *id1371
   cf:
   - napiNs
   - -od-
@@ -33233,9 +33240,9 @@
   - p'
 - Ftnk:
   - na`|pr
-  Hnv1: &id1370
+  Hnv1: &id1372
   - 非所受
-  Hnv3: *id1370
+  Hnv3: *id1372
   cf:
   - napar
   cn:
@@ -33256,9 +33263,9 @@
   - p'
 - Ftnk:
   - na`|pk
-  Hnv1: &id1371
+  Hnv1: &id1373
   - 非所保
-  Hnv3: *id1371
+  Hnv3: *id1373
   cf:
   - na-
   - pake
@@ -33278,9 +33285,9 @@
   - p'
 - Ftnk:
   - na`|ps
-  Hnv1: &id1372
+  Hnv1: &id1374
   - 非所光
-  Hnv3: *id1372
+  Hnv3: *id1374
   cf:
   - na-
   - pase
@@ -33300,9 +33307,9 @@
   - p'
 - Ftnk:
   - na`|psa
-  Hnv1: &id1373
+  Hnv1: &id1375
   - 非所光a
-  Hnv3: *id1373
+  Hnv3: *id1375
   cf:
   - na-
   - pase
@@ -33324,9 +33331,9 @@
   - p'
 - Ftnk:
   - na`pr
-  Hnv1: &id1374
+  Hnv1: &id1376
   - 非受
-  Hnv3: *id1374
+  Hnv3: *id1376
   cf:
   - na-
   - par
@@ -33351,9 +33358,9 @@
   - v'
 - Ftnk:
   - na`|p'ns
-  Hnv1: &id1375
+  Hnv1: &id1377
   - 非所勇
-  Hnv3: *id1375
+  Hnv3: *id1377
   cf:
   - napiNs
   dt:
@@ -33372,9 +33379,9 @@
   - p'
 - Ftnk:
   - na`pl
-  Hnv1: &id1376
+  Hnv1: &id1378
   - 非滿
-  Hnv3: *id1376
+  Hnv3: *id1378
   cf:
   - na-
   - pule
@@ -33394,9 +33401,9 @@
   - p'
 - Ftnk:
   - na`plo
-  Hnv1: &id1377
+  Hnv1: &id1379
   - 非盈o
-  Hnv3: *id1377
+  Hnv3: *id1379
   cf:
   - napule
   - na-
@@ -33417,9 +33424,9 @@
   - p'
 - Ftnk:
   - na`pl's
-  Hnv1: &id1378
+  Hnv1: &id1380
   - 非簡
-  Hnv3: *id1378
+  Hnv3: *id1380
   cf:
   - plise
   - gahe
@@ -33442,9 +33449,9 @@
   - p'
 - Ftnk:
   - na`pr'v
-  Hnv1: &id1379
+  Hnv1: &id1381
   - 非義
-  Hnv3: *id1379
+  Hnv3: *id1381
   cf:
   - na-
   - prave
@@ -33464,9 +33471,9 @@
   - p'
 - Ftnk:
   - na`bt
-  Hnv1: &id1380
+  Hnv1: &id1382
   - 非爲
-  Hnv3: *id1380
+  Hnv3: *id1382
   cf:
   - na-
   - bit
@@ -33486,9 +33493,9 @@
   - v'
 - Ftnk:
   - na`b'nl
-  Hnv1: &id1381
+  Hnv1: &id1383
   - 非便
-  Hnv3: *id1381
+  Hnv3: *id1383
   cf:
   - na-
   - beNle
@@ -33510,9 +33517,9 @@
   - p'
 - Ftnk:
   - na`bat
-  Hnv1: &id1382
+  Hnv1: &id1384
   - 非友
-  Hnv3: *id1382
+  Hnv3: *id1384
   cf:
   - na-
   - bate
@@ -33537,9 +33544,9 @@
   - pavene（停用）
 - Ftnk:
   - na`bat`d
-  Hnv1: &id1383
+  Hnv1: &id1385
   - 非友事
-  Hnv3: *id1383
+  Hnv3: *id1385
   dt:
   - 16/10月/2025
   et:
@@ -33556,9 +33563,9 @@
   - p'
 - Ftnk:
   - na`bl
-  Hnv1: &id1384
+  Hnv1: &id1386
   - 非貴
-  Hnv3: *id1384
+  Hnv3: *id1386
   cf:
   - na-
   - bule
@@ -33578,9 +33585,9 @@
   - p'
 - Ftnk:
   - na`tg
-  Hnv1: &id1385
+  Hnv1: &id1387
   - 非主
-  Hnv3: *id1385
+  Hnv3: *id1387
   cf:
   - na-
   - tege
@@ -33600,9 +33607,9 @@
   - p'
 - Ftnk:
   - na`tp
-  Hnv1: &id1386
+  Hnv1: &id1388
   - 非衣
-  Hnv3: *id1386
+  Hnv3: *id1388
   cf:
   - na-
   - tap
@@ -33624,9 +33631,9 @@
   - v'
 - Ftnk:
   - na`|tb
-  Hnv1: &id1387
+  Hnv1: &id1389
   - 非所恆
-  Hnv3: *id1387
+  Hnv3: *id1389
   cf:
   - tobe
   dt:
@@ -33645,9 +33652,9 @@
   - p'
 - Ftnk:
   - na`|tb`d
-  Hnv1: &id1388
+  Hnv1: &id1390
   - 非所恆事
-  Hnv3: *id1388
+  Hnv3: *id1390
   cf:
   - natobe
   - -od-
@@ -33669,9 +33676,9 @@
   - p'
 - Ftnk:
   - na`tk`s
-  Hnv1: &id1389
+  Hnv1: &id1391
   - 非觸焉
-  Hnv3: *id1389
+  Hnv3: *id1391
   cf:
   - na-
   - tokase
@@ -33693,9 +33700,9 @@
   - p'
 - Ftnk:
   - na`ts`s
-  Hnv1: &id1390
+  Hnv1: &id1392
   - 非知焉
-  Hnv3: *id1390
+  Hnv3: *id1392
   dt:
   - 08/7月/2025
   et:
@@ -33712,9 +33719,9 @@
   - p'
 - Ftnk:
   - na`tc
-  Hnv1: &id1391
+  Hnv1: &id1393
   - 非示
-  Hnv3: *id1391
+  Hnv3: *id1393
   cf:
   - tuc
   - natuce
@@ -33737,10 +33744,10 @@
 - Ftnk:
   - na`tc
   - na`tce
-  Hnv1: &id1392
+  Hnv1: &id1394
   - 非示
   - 非示e
-  Hnv3: *id1392
+  Hnv3: *id1394
   cf:
   - tuc
   - natuc
@@ -33762,9 +33769,9 @@
   - p'
 - Ftnk:
   - na`tri_|gr
-  Hnv1: &id1393
+  Hnv1: &id1395
   - 非轉i所學
-  Hnv3: *id1393
+  Hnv3: *id1395
   cf:
   - natura
   - gara
@@ -33784,9 +33791,9 @@
   - p'
 - Ftnk:
   - na`tr
-  Hnv1: &id1394
+  Hnv1: &id1396
   - 非轉
-  Hnv3: *id1394
+  Hnv3: *id1396
   cf:
   - natura
   dt:
@@ -33805,9 +33812,9 @@
   - p'
 - Ftnk:
   - na`tra
-  Hnv1: &id1395
+  Hnv1: &id1397
   - 非轉a
-  Hnv3: *id1395
+  Hnv3: *id1397
   cf:
   - tur
   - nature
@@ -33830,9 +33837,9 @@
   - p'
 - Ftnk:
   - na`kz
-  Hnv1: &id1396
+  Hnv1: &id1398
   - 非同
-  Hnv3: *id1396
+  Hnv3: *id1398
   cf:
   - na-
   - kize
@@ -33854,9 +33861,9 @@
   - p'
 - Ftnk:
   - na`kj`r
-  Hnv1: &id1397
+  Hnv1: &id1399
   - 非開具
-  Hnv3: *id1397
+  Hnv3: *id1399
   cf:
   - kajore
   - kaj
@@ -33899,9 +33906,9 @@
   - p'
 - Ftnk:
   - na`gc
-  Hnv1: &id1398
+  Hnv1: &id1400
   - 非能
-  Hnv3: *id1398
+  Hnv3: *id1400
   cf:
   - na-
   - gice
@@ -33921,9 +33928,9 @@
   - p'
 - Ftnk:
   - na`gh
-  Hnv1: &id1399
+  Hnv1: &id1401
   - 非難
-  Hnv3: *id1399
+  Hnv3: *id1401
   cf:
   - gahe
   - plise
@@ -33948,9 +33955,9 @@
   - p'
 - Ftnk:
   - na`gb
-  Hnv1: &id1400
+  Hnv1: &id1402
   - 非密
-  Hnv3: *id1400
+  Hnv3: *id1402
   cf:
   - na-
   - gobe
@@ -33970,9 +33977,9 @@
   - p'
 - Ftnk:
   - na`gl's`s
-  Hnv1: &id1401
+  Hnv1: &id1403
   - 非音焉
-  Hnv3: *id1401
+  Hnv3: *id1403
   cf:
   - na-
   - glasase
@@ -33994,9 +34001,9 @@
   - p'
 - Ftnk:
   - na`ct`p
-  Hnv1: &id1402
+  Hnv1: &id1404
   - 非耳可
-  Hnv3: *id1402
+  Hnv3: *id1404
   cf:
   - na-
   - cit
@@ -34017,9 +34024,9 @@
   - p'
 - Ftnk:
   - NA_CE_QO_VE
-  Hnv1: &id1403
+  Hnv1: &id1405
   - 非碳衆
-  Hnv3: *id1403
+  Hnv3: *id1405
   cf:
   - ceqove
   cn:
@@ -34040,9 +34047,9 @@
   - p'
 - Ftnk:
   - na`cd`z
-  Hnv1: &id1404
+  Hnv1: &id1406
   - 非狹化
-  Hnv3: *id1404
+  Hnv3: *id1406
   cf:
   - nacade
   - -iz
@@ -34062,9 +34069,9 @@
   - v'
 - Ftnk:
   - na`cd
-  Hnv1: &id1405
+  Hnv1: &id1407
   - 非狹
-  Hnv3: *id1405
+  Hnv3: *id1407
   cf:
   - na-
   - cade
@@ -34084,9 +34091,9 @@
   - p'
 - Ftnk:
   - na`cr
-  Hnv1: &id1406
+  Hnv1: &id1408
   - 非定
-  Hnv3: *id1406
+  Hnv3: *id1408
   cf:
   - na-
   - cure
@@ -34106,9 +34113,9 @@
   - p'
 - Ftnk:
   - nj
-  Hnv1: &id1407
+  Hnv1: &id1409
   - 耐
-  Hnv3: *id1407
+  Hnv3: *id1409
   dt:
   - 27/6月/2025
   et:
@@ -34125,9 +34132,9 @@
   - v'
 - Ftnk:
   - na`jel`c_.
-  Hnv1: &id1408
+  Hnv1: &id1410
   - 非電子.
-  Hnv3: *id1408
+  Hnv3: *id1410
   cf:
   - na-
   - jelic
@@ -34147,9 +34154,9 @@
   - v'
 - Ftnk:
   - na`jc_.
-  Hnv1: &id1409
+  Hnv1: &id1411
   - 非樂.
-  Hnv3: *id1409
+  Hnv3: *id1411
   an:
   - juc
   cf:
@@ -34174,9 +34181,9 @@
   - v'
 - Ftnk:
   - na`jc
-  Hnv1: &id1410
+  Hnv1: &id1412
   - 非樂
-  Hnv3: *id1410
+  Hnv3: *id1412
   cf:
   - juce
   cn:
@@ -34197,9 +34204,9 @@
   - p'
 - Ftnk:
   - na`se`jh
-  Hnv1: &id1411
+  Hnv1: &id1413
   - 非己好
-  Hnv3: *id1411
+  Hnv3: *id1413
   cf:
   - na-
   - sejehe
@@ -34219,9 +34226,9 @@
   - p'
 - Ftnk:
   - na`sl
-  Hnv1: &id1412
+  Hnv1: &id1414
   - 非齊
-  Hnv3: *id1412
+  Hnv3: *id1414
   cf:
   - na-
   - sel
@@ -34241,9 +34248,9 @@
   - v'
 - Ftnk:
   - na`sl
-  Hnv1: &id1413
+  Hnv1: &id1415
   - 非齊
-  Hnv3: *id1413
+  Hnv3: *id1415
   cf:
   - sele
   - sel
@@ -34266,9 +34273,9 @@
   - p'
 - Ftnk:
   - na`sg`s
-  Hnv1: &id1414
+  Hnv1: &id1416
   - 非破焉
-  Hnv3: *id1414
+  Hnv3: *id1416
   cf:
   - na-
   - sagase
@@ -34291,10 +34298,10 @@
 - Ftnk:
   - na`sj
   - na`sj_.
-  Hnv1: &id1415
+  Hnv1: &id1417
   - 非正
   - 非正.
-  Hnv3: *id1415
+  Hnv3: *id1417
   cf:
   - na-
   - saj
@@ -34314,9 +34321,9 @@
   - hf'
 - Ftnk:
   - na`sj
-  Hnv1: &id1416
+  Hnv1: &id1418
   - 非正
-  Hnv3: *id1416
+  Hnv3: *id1418
   cf:
   - na-
   - saje
@@ -34336,9 +34343,9 @@
   - p'
 - Ftnk:
   - na`sl'p
-  Hnv1: &id1417
+  Hnv1: &id1419
   - 非憶
-  Hnv3: *id1417
+  Hnv3: *id1419
   cf:
   - na-
   - slap
@@ -34358,9 +34365,9 @@
   - v'
 - Ftnk:
   - na`sl'b
-  Hnv1: &id1418
+  Hnv1: &id1420
   - 非逸
-  Hnv3: *id1418
+  Hnv3: *id1420
   cf:
   - slobe
   cn:
@@ -34381,9 +34388,9 @@
   - p'
 - Ftnk:
   - na`zt
-  Hnv1: &id1419
+  Hnv1: &id1421
   - 非疾
-  Hnv3: *id1419
+  Hnv3: *id1421
   cf:
   - zet
   - nazetone
@@ -34409,9 +34416,9 @@
   - v'
 - Ftnk:
   - na`zt`k
-  Hnv1: &id1420
+  Hnv1: &id1422
   - 非疾者
-  Hnv3: *id1420
+  Hnv3: *id1422
   cf:
   - nazet
   - zet
@@ -34438,9 +34445,9 @@
   - cp'
 - Ftnk:
   - na`zt`n
-  Hnv1: &id1421
+  Hnv1: &id1423
   - 非疾處
-  Hnv3: *id1421
+  Hnv3: *id1423
   cf:
   - nazet
   - zet
@@ -34467,9 +34474,9 @@
   - p'
 - Ftnk:
   - na`zt`r
-  Hnv1: &id1422
+  Hnv1: &id1424
   - 非疾具
-  Hnv3: *id1422
+  Hnv3: *id1424
   cf:
   - nazet
   - zet
@@ -34500,9 +34507,9 @@
   - micone anazetore
 - Ftnk:
   - na`zc
-  Hnv1: &id1423
+  Hnv1: &id1425
   - 非從
-  Hnv3: *id1423
+  Hnv3: *id1425
   cf:
   - zac
   cn:
@@ -34521,9 +34528,9 @@
   - nazac
   ps:
   - v'
-- Hnv1: &id1424
+- Hnv1: &id1426
   - 非水焉
-  Hnv3: *id1424
+  Hnv3: *id1426
   cf:
   - na-
   - fosase
@@ -34543,9 +34550,9 @@
   - p'
 - Ftnk:
   - na`vel
-  Hnv1: &id1425
+  Hnv1: &id1427
   - 非寢
-  Hnv3: *id1425
+  Hnv3: *id1427
   cf:
   - vel
   cn:
@@ -34566,9 +34573,9 @@
   - v'
 - Ftnk:
   - na`mm
-  Hnv1: &id1426
+  Hnv1: &id1428
   - 非愛
-  Hnv3: *id1426
+  Hnv3: *id1428
   cf:
   - mim
   cn:
@@ -34589,9 +34596,9 @@
   - v'
 - Ftnk:
   - na`mp
-  Hnv1: &id1427
+  Hnv1: &id1429
   - 非有
-  Hnv3: *id1427
+  Hnv3: *id1429
   cf:
   - mep
   dt:
@@ -34610,9 +34617,9 @@
   - v'
 - Ftnk:
   - na`mr`s
-  Hnv1: &id1428
+  Hnv1: &id1430
   - 非沒焉
-  Hnv3: *id1428
+  Hnv3: *id1430
   cf:
   - na-
   - merase
@@ -34634,9 +34641,9 @@
   - p'
 - Ftnk:
   - nl
-  Hnv1: &id1429
+  Hnv1: &id1431
   - 釋
-  Hnv3: *id1429
+  Hnv3: *id1431
   dt:
   - 08/9月/2019
   et:
@@ -34654,9 +34661,9 @@
 - Ftnk:
   - nl
   - nle
-  Hnv1: &id1430
+  Hnv1: &id1432
   - 釋
-  Hnv3: *id1430
+  Hnv3: *id1432
   cf:
   - nal
   dt:
@@ -34675,9 +34682,9 @@
   - p'
 - Ftnk:
   - na`lg
-  Hnv1: &id1431
+  Hnv1: &id1433
   - 非登
-  Hnv3: *id1431
+  Hnv3: *id1433
   cf:
   - na-
   - log
@@ -34697,9 +34704,9 @@
   - v'
 - Ftnk:
   - na`lc
-  Hnv1: &id1432
+  Hnv1: &id1434
   - 非勝
-  Hnv3: *id1432
+  Hnv3: *id1434
   cf:
   - na-
   - luc
@@ -34719,9 +34726,9 @@
   - v'
 - Ftnk:
   - na`ls
-  Hnv1: &id1433
+  Hnv1: &id1435
   - 非淨
-  Hnv3: *id1433
+  Hnv3: *id1435
   cf:
   - luse
   cn:
@@ -34742,9 +34749,9 @@
   - p'
 - Ftnk:
   - na`rd
-  Hnv1: &id1434
+  Hnv1: &id1436
   - 非工
-  Hnv3: *id1434
+  Hnv3: *id1436
   cf:
   - rad
   cn:
@@ -34765,9 +34772,9 @@
   - v'
 - Ftnk:
   - na`rdi_g'st
-  Hnv1: &id1435
+  Hnv1: &id1437
   - 非工i屯
-  Hnv3: *id1435
+  Hnv3: *id1437
   cf:
   - narad
   - gusta
@@ -34790,9 +34797,9 @@
   - p'
 - Ftnk:
   - na`rdo
-  Hnv1: &id1436
+  Hnv1: &id1438
   - 非工o
-  Hnv3: *id1436
+  Hnv3: *id1438
   cf:
   - narad
   cn:
@@ -34813,9 +34820,9 @@
   - p'
 - Ftnk:
   - na`rd`p
-  Hnv1: &id1437
+  Hnv1: &id1439
   - 非工可
-  Hnv3: *id1437
+  Hnv3: *id1439
   cf:
   - na-
   - radope
@@ -34837,9 +34844,9 @@
   - hobe（停用）
 - Ftnk:
   - na`rvi_lc
-  Hnv1: &id1438
+  Hnv1: &id1440
   - 非圓i勝
-  Hnv3: *id1438
+  Hnv3: *id1440
   cf:
   - na-
   - raviluce
@@ -34862,9 +34869,9 @@
   - p'
 - Ftnk:
   - na`rj
-  Hnv1: &id1439
+  Hnv1: &id1441
   - 非敬
-  Hnv3: *id1439
+  Hnv3: *id1441
   cf:
   - na-
   - roj
@@ -34884,9 +34891,9 @@
   - v'
 - Ftnk:
   - na`r`ps
-  Hnv1: &id1440
+  Hnv1: &id1442
   - 非由光
-  Hnv3: *id1440
+  Hnv3: *id1442
   cf:
   - na-
   - rupose
@@ -34906,9 +34913,9 @@
   - p'
 - Ftnk:
   - na`rk
-  Hnv1: &id1441
+  Hnv1: &id1443
   - 非手
-  Hnv3: *id1441
+  Hnv3: *id1443
   cf:
   - na-
   - ruk
@@ -34928,9 +34935,9 @@
   - v'
 - Ftnk:
   - 'NO'
-  Hnv1: &id1442
+  Hnv1: &id1444
   - 不
-  Hnv3: *id1442
+  Hnv3: *id1444
   cf:
   - ni
   dt:
@@ -34951,9 +34958,9 @@
   - mi edade no sur.
 - Ftnk:
   - ngi_hf
-  Hnv1: &id1443
+  Hnv1: &id1445
   - 多i言
-  Hnv3: *id1443
+  Hnv3: *id1445
   cf:
   - noge
   - haf
@@ -34976,9 +34983,9 @@
   - v'
 - Ftnk:
   - ngi_hf
-  Hnv1: &id1444
+  Hnv1: &id1446
   - 多i言
-  Hnv3: *id1444
+  Hnv3: *id1446
   cf:
   - nogihaf
   cn:
@@ -34999,9 +35006,9 @@
   - p'
 - Ftnk:
   - ngi_|ts
-  Hnv1: &id1445
+  Hnv1: &id1447
   - 多i所知
-  Hnv3: *id1445
+  Hnv3: *id1447
   cf:
   - noge
   - tos
@@ -35024,9 +35031,9 @@
   - p'
 - Ftnk:
   - ngi_|rd
-  Hnv1: &id1446
+  Hnv1: &id1448
   - 多i工.
-  Hnv3: *id1446
+  Hnv3: *id1448
   cf:
   - noge
   - rad
@@ -35049,9 +35056,9 @@
   - v'
 - Ftnk:
   - ngi_|rd
-  Hnv1: &id1447
+  Hnv1: &id1449
   - 多i工
-  Hnv3: *id1447
+  Hnv3: *id1449
   cf:
   - mogirad
   cn:
@@ -35072,9 +35079,9 @@
   - p'
 - Ftnk:
   - ng
-  Hnv1: &id1448
+  Hnv1: &id1450
   - 多
-  Hnv3: *id1448
+  Hnv3: *id1450
   dt:
   - 26/6月/2025
   et:
@@ -35091,9 +35098,9 @@
   - p'
 - Ftnk:
   - nc
-  Hnv1: &id1449
+  Hnv1: &id1451
   - 夜
-  Hnv3: *id1449
+  Hnv3: *id1451
   cf:
   - poso
   cn:
@@ -35116,9 +35123,9 @@
   - naposo
 - Ftnk:
   - nv
-  Hnv1: &id1450
+  Hnv1: &id1452
   - 新
-  Hnv3: *id1450
+  Hnv3: *id1452
   cf:
   - novo
   cn:
@@ -35139,9 +35146,9 @@
   - p'
 - Ftnk:
   - nvo
-  Hnv1: &id1451
+  Hnv1: &id1453
   - 新o
-  Hnv3: *id1451
+  Hnv3: *id1453
   cf:
   - nove
   cn:
@@ -35162,9 +35169,9 @@
   - p'
 - Ftnk:
   - nvo-hv
-  Hnv1: &id1452
+  Hnv1: &id1454
   - 新o-問
-  Hnv3: *id1452
+  Hnv3: *id1454
   cf:
   - novo
   - hov
@@ -35189,9 +35196,9 @@
   - v'
 - Ftnk:
   - nvo-hv`k
-  Hnv1: &id1453
+  Hnv1: &id1455
   - 新o-問者
-  Hnv3: *id1453
+  Hnv3: *id1455
   cf:
   - novo-hov
   - novo
@@ -35217,9 +35224,9 @@
   - cp'
 - Ftnk:
   - nv`m
-  Hnv1: &id1454
+  Hnv1: &id1456
   - 新太
-  Hnv3: *id1454
+  Hnv3: *id1456
   cf:
   - nove
   - -um-
@@ -35241,9 +35248,9 @@
   - p'
 - Ftnk:
   - '|nm'
-  Hnv1: &id1455
+  Hnv1: &id1457
   - 所數
-  Hnv3: *id1455
+  Hnv3: *id1457
   cf:
   - num
   cn:
@@ -35262,9 +35269,9 @@
   - nome
   ps:
   - p'
-- Hnv1: &id1456
+- Hnv1: &id1458
   - 〇
-  Hnv3: *id1456
+  Hnv3: *id1458
   dt:
   - 09/7月/2019
   et:
@@ -35281,9 +35288,9 @@
   - t'
 - Ftnk:
   - nu`
-  Hnv1: &id1457
+  Hnv1: &id1459
   - 否
-  Hnv3: *id1457
+  Hnv3: *id1459
   dt:
   - 10/7月/2019
   ge:
@@ -35316,9 +35323,9 @@
   - vn'
 - Ftnk:
   - nu`tc
-  Hnv1: &id1458
+  Hnv1: &id1460
   - 否示
-  Hnv3: *id1458
+  Hnv3: *id1460
   cf:
   - nu-
   - tuce
@@ -35340,9 +35347,9 @@
   - p'
 - Ftnk:
   - ndi_pt
-  Hnv1: &id1459
+  Hnv1: &id1461
   - 相i行
-  Hnv3: *id1459
+  Hnv3: *id1461
   cf:
   - nude
   - pit
@@ -35365,9 +35372,9 @@
   - v'
 - Ftnk:
   - nd
-  Hnv1: &id1460
+  Hnv1: &id1462
   - 相
-  Hnv3: *id1460
+  Hnv3: *id1462
   dt:
   - 14/10月/2025
   et:
@@ -35384,9 +35391,9 @@
   - p'
 - Ftnk:
   - ndu
-  Hnv1: &id1461
+  Hnv1: &id1463
   - 相u
-  Hnv3: *id1461
+  Hnv3: *id1463
   cf:
   - nude
   cn:
@@ -35409,9 +35416,9 @@
   - fesi（停用）
 - Ftnk:
   - nu`js
-  Hnv1: &id1462
+  Hnv1: &id1464
   - 否異
-  Hnv3: *id1462
+  Hnv3: *id1464
   cf:
   - nu
   - jese
@@ -35431,9 +35438,9 @@
   - p'
 - Ftnk:
   - nzi_pd
-  Hnv1: &id1463
+  Hnv1: &id1465
   - 年i古
-  Hnv3: *id1463
+  Hnv3: *id1465
   cf:
   - nuza
   - pade
@@ -35456,9 +35463,9 @@
   - p'
 - Ftnk:
   - nzi_nv
-  Hnv1: &id1464
+  Hnv1: &id1466
   - 年i新
-  Hnv3: *id1464
+  Hnv3: *id1466
   cf:
   - nuza
   - nove
@@ -35481,9 +35488,9 @@
   - p'
 - Ftnk:
   - nza
-  Hnv1: &id1465
+  Hnv1: &id1467
   - 年a
-  Hnv3: *id1465
+  Hnv3: *id1467
   cf:
   - nuzo
   - nuzinove
@@ -35509,10 +35516,10 @@
 - Ftnk:
   - nz
   - nzo
-  Hnv1: &id1466
+  Hnv1: &id1468
   - 年
   - 年o
-  Hnv3: *id1466
+  Hnv3: *id1468
   cf:
   - nuza
   cn:
@@ -35533,9 +35540,9 @@
   - p'
 - Ftnk:
   - nm_.
-  Hnv1: &id1467
+  Hnv1: &id1469
   - 數.
-  Hnv3: *id1467
+  Hnv3: *id1469
   cf:
   - nume
   - numo
@@ -35559,10 +35566,10 @@
 - Ftnk:
   - nmi_|gr
   - nmi_|gra
-  Hnv1: &id1468
+  Hnv1: &id1470
   - 數i所學
   - 數i所學a
-  Hnv3: *id1468
+  Hnv3: *id1470
   cf:
   - num
   - gara
@@ -35585,9 +35592,9 @@
   - p'
 - Ftnk:
   - nm
-  Hnv1: &id1469
+  Hnv1: &id1471
   - 數
-  Hnv3: *id1469
+  Hnv3: *id1471
   cf:
   - num
   - numo
@@ -35610,9 +35617,9 @@
   - p'
 - Ftnk:
   - nmo
-  Hnv1: &id1470
+  Hnv1: &id1472
   - 數o
-  Hnv3: *id1470
+  Hnv3: *id1472
   cf:
   - nume
   - num
@@ -35635,9 +35642,9 @@
   - p'
 - Ftnk:
   - nu`lc
-  Hnv1: &id1471
+  Hnv1: &id1473
   - 否勝
-  Hnv3: *id1471
+  Hnv3: *id1473
   cf:
   - nu-
   - luc
@@ -35658,9 +35665,9 @@
 - Ftnk:
   - NJO_KE
   - nj'k
-  Hnv1: &id1472
+  Hnv1: &id1474
   - 玉
-  Hnv3: *id1472
+  Hnv3: *id1474
   dt:
   - 10/7月/2019
   et:
@@ -35697,9 +35704,9 @@
   - vn'
 - Ftnk:
   - lp
-  Hnv1: &id1473
+  Hnv1: &id1475
   - 立
-  Hnv3: *id1473
+  Hnv3: *id1475
   dt:
   - 27/6月/2019
   et:
@@ -35718,9 +35725,9 @@
   - plic（停用）
 - Ftnk:
   - lpi_c'sk
-  Hnv1: &id1474
+  Hnv1: &id1476
   - 立i篋
-  Hnv3: *id1474
+  Hnv3: *id1476
   cf:
   - lipe
   - coska
@@ -35743,9 +35750,9 @@
   - p'
 - Ftnk:
   - lpi_|vb
-  Hnv1: &id1475
+  Hnv1: &id1477
   - 立i所穴
-  Hnv3: *id1475
+  Hnv3: *id1477
   cf:
   - lipe
   - vebe
@@ -35768,9 +35775,9 @@
   - p'
 - Ftnk:
   - lpe
-  Hnv1: &id1476
+  Hnv1: &id1478
   - 立e
-  Hnv3: *id1476
+  Hnv3: *id1478
   cf:
   - lip
   - zoje
@@ -35811,9 +35818,9 @@
   - vn'
 - Ftnk:
   - ln`c
-  Hnv1: &id1477
+  Hnv1: &id1479
   - 人子
-  Hnv3: *id1477
+  Hnv3: *id1479
   cf:
   - line
   cn:
@@ -35834,9 +35841,9 @@
   - cp'
 - Ftnk:
   - lni_|ms
-  Hnv1: &id1478
+  Hnv1: &id1480
   - 人i所思
-  Hnv3: *id1478
+  Hnv3: *id1480
   cf:
   - line
   - mise
@@ -35856,9 +35863,9 @@
   - p'
 - Ftnk:
   - ln
-  Hnv1: &id1479
+  Hnv1: &id1481
   - 人
-  Hnv3: *id1479
+  Hnv3: *id1481
   cf:
   - linice
   - linove
@@ -35881,9 +35888,9 @@
   - cp'
 - Ftnk:
   - ln`s
-  Hnv1: &id1480
+  Hnv1: &id1482
   - 人焉
-  Hnv3: *id1480
+  Hnv3: *id1482
   cf:
   - line
   - -as-
@@ -35905,9 +35912,9 @@
   - p'
 - Ftnk:
   - lnm
-  Hnv1: &id1481
+  Hnv1: &id1483
   - 謝
-  Hnv3: *id1481
+  Hnv3: *id1483
   dt:
   - 26/6月/2025
   et:
@@ -35930,9 +35937,9 @@
   - '2'
 - Ftnk:
   - ln`vi_kv`mi_ss
-  Hnv1: &id1482
+  Hnv1: &id1484
   - 人衆i集太i國
-  Hnv3: *id1482
+  Hnv3: *id1484
   cf:
   - linove
   - kovumisaso
@@ -35952,9 +35959,9 @@
   - p'
 - Ftnk:
   - ln`vi_lp
-  Hnv1: &id1483
+  Hnv1: &id1485
   - 人衆i理
-  Hnv3: *id1483
+  Hnv3: *id1485
   cf:
   - linove
   - lop
@@ -35977,9 +35984,9 @@
   - p'
 - Ftnk:
   - ln`v
-  Hnv1: &id1484
+  Hnv1: &id1486
   - 人衆
-  Hnv3: *id1484
+  Hnv3: *id1486
   cf:
   - line
   cn:
@@ -36000,9 +36007,9 @@
   - p'
 - Ftnk:
   - ln`vo
-  Hnv1: &id1485
+  Hnv1: &id1487
   - 人衆o
-  Hnv3: *id1485
+  Hnv3: *id1487
   cf:
   - line
   - -ov-
@@ -36024,9 +36031,9 @@
   - linikave（停用）
 - Ftnk:
   - ll_.
-  Hnv1: &id1486
+  Hnv1: &id1488
   - 近
-  Hnv3: *id1486
+  Hnv3: *id1488
   cf:
   - -il-
   dt:
@@ -36045,9 +36052,9 @@
   - v'
 - Ftnk:
   - ll`z
-  Hnv1: &id1487
+  Hnv1: &id1489
   - 近化
-  Hnv3: *id1487
+  Hnv3: *id1489
   cf:
   - lile
   - -iz-
@@ -36067,9 +36074,9 @@
   - v'
 - Ftnk:
   - ll
-  Hnv1: &id1488
+  Hnv1: &id1490
   - 近
-  Hnv3: *id1488
+  Hnv3: *id1490
   cf:
   - lil
   cn:
@@ -36090,9 +36097,9 @@
   - p'
 - Ftnk:
   - llu
-  Hnv1: &id1489
+  Hnv1: &id1491
   - 近u
-  Hnv3: *id1489
+  Hnv3: *id1491
   cf:
   - lile
   cn:
@@ -36131,9 +36138,9 @@
   - vn'
 - Ftnk:
   - lh
-  Hnv1: &id1490
+  Hnv1: &id1492
   - 兒
-  Hnv3: *id1490
+  Hnv3: *id1492
   dt:
   - 11/12月/2020
   et:
@@ -36153,9 +36160,9 @@
   - sine（停用）
 - Ftnk:
   - l'sk
-  Hnv1: &id1491
+  Hnv1: &id1493
   - 榛
-  Hnv3: *id1491
+  Hnv3: *id1493
   dt:
   - 13/10月/2022
   et:
@@ -36190,9 +36197,9 @@
   - vn'
 - Ftnk:
   - l'nt
-  Hnv1: &id1492
+  Hnv1: &id1494
   - 徐
-  Hnv3: *id1492
+  Hnv3: *id1494
   an:
   - meke
   dt:
@@ -36211,9 +36218,9 @@
   - p'
 - Ftnk:
   - lri_bb
-  Hnv1: &id1493
+  Hnv1: &id1495
   - 山i上
-  Hnv3: *id1493
+  Hnv3: *id1495
   cf:
   - lere
   - bibe
@@ -36233,9 +36240,9 @@
   - p'
 - Ftnk:
   - lri_gk
-  Hnv1: &id1494
+  Hnv1: &id1496
   - 山i下
-  Hnv3: *id1494
+  Hnv3: *id1496
   cf:
   - lere
   - gike
@@ -36255,9 +36262,9 @@
   - p'
 - Ftnk:
   - lri_j'nh
-  Hnv1: &id1495
+  Hnv1: &id1497
   - 山i羊
-  Hnv3: *id1495
+  Hnv3: *id1497
   cf:
   - lere
   - janhe
@@ -36277,9 +36284,9 @@
   - cp'
 - Ftnk:
   - lr
-  Hnv1: &id1496
+  Hnv1: &id1498
   - 山
-  Hnv3: *id1496
+  Hnv3: *id1498
   dt:
   - 15/5月/2025
   et:
@@ -36314,9 +36321,9 @@
   - la
   ps:
   - vn'
-- Hnv1: &id1497
+- Hnv1: &id1499
   - 冪
-  Hnv3: *id1497
+  Hnv3: *id1499
   dt:
   - 01/10月/2019
   ge:
@@ -36331,9 +36338,9 @@
   - t'
 - Ftnk:
   - l'pr
-  Hnv1: &id1498
+  Hnv1: &id1500
   - 兔
-  Hnv3: *id1498
+  Hnv3: *id1500
   dt:
   - 22/8月/2019
   et:
@@ -36350,9 +36357,9 @@
   - cp'
 - Ftnk:
   - LA_BE_kr
-  Hnv1: &id1499
+  Hnv1: &id1501
   - 冪二長
-  Hnv3: *id1499
+  Hnv3: *id1501
   cf:
   - la
   - be
@@ -36374,9 +36381,9 @@
   - p'
 - Ftnk:
   - LA_BE_kr`d
-  Hnv1: &id1500
+  Hnv1: &id1502
   - 冪二長事
-  Hnv3: *id1500
+  Hnv3: *id1502
   cf:
   - la
   - be
@@ -36403,9 +36410,9 @@
   - p'
 - Ftnk:
   - ldi_|fpo
-  Hnv1: &id1501
+  Hnv1: &id1503
   - 日i所書o
-  Hnv3: *id1501
+  Hnv3: *id1503
   cf:
   - lado
   - fipo
@@ -36428,9 +36435,9 @@
   - p'
 - Ftnk:
   - ld
-  Hnv1: &id1502
+  Hnv1: &id1504
   - 日
-  Hnv3: *id1502
+  Hnv3: *id1504
   cf:
   - sadilado
   - ranilado
@@ -36455,9 +36462,9 @@
   - p'
 - Ftnk:
   - lk_.
-  Hnv1: &id1503
+  Hnv1: &id1505
   - 養.
-  Hnv3: *id1503
+  Hnv3: *id1505
   cf:
   - lako
   cn:
@@ -36478,9 +36485,9 @@
   - v'
 - Ftnk:
   - lk
-  Hnv1: &id1504
+  Hnv1: &id1506
   - 養
-  Hnv3: *id1504
+  Hnv3: *id1506
   cf:
   - lak
   cn:
@@ -36501,9 +36508,9 @@
   - p'
 - Ftnk:
   - LA_KO_kr`d
-  Hnv1: &id1505
+  Hnv1: &id1507
   - 冪三長事
-  Hnv3: *id1505
+  Hnv3: *id1507
   cf:
   - la
   - ko
@@ -36530,9 +36537,9 @@
   - p'
 - Ftnk:
   - l'kt
-  Hnv1: &id1506
+  Hnv1: &id1508
   - 駝
-  Hnv3: *id1506
+  Hnv3: *id1508
   dt:
   - 27/11月/2021
   et:
@@ -36549,9 +36556,9 @@
   - cp'
 - Ftnk:
   - l'smi_|tco
-  Hnv1: &id1507
+  Hnv1: &id1509
   - 旗i所示o
-  Hnv3: *id1507
+  Hnv3: *id1509
   cf:
   - lasme
   - toco
@@ -36571,9 +36578,9 @@
   - p'
 - Ftnk:
   - l'smi_ln
-  Hnv1: &id1508
+  Hnv1: &id1510
   - 旗i人
-  Hnv3: *id1508
+  Hnv3: *id1510
   cf:
   - lasme
   - line
@@ -36593,9 +36600,9 @@
   - p'
 - Ftnk:
   - l'sm
-  Hnv1: &id1509
+  Hnv1: &id1511
   - 旗
-  Hnv3: *id1509
+  Hnv3: *id1511
   dt:
   - 10/7月/2019
   et:
@@ -36612,9 +36619,9 @@
   - p'
 - Ftnk:
   - lf
-  Hnv1: &id1510
+  Hnv1: &id1512
   - 鬥
-  Hnv3: *id1510
+  Hnv3: *id1512
   cf:
   - lafum
   - lafe
@@ -36637,9 +36644,9 @@
   - v'
 - Ftnk:
   - lf`r
-  Hnv1: &id1511
+  Hnv1: &id1513
   - 鬥具
-  Hnv3: *id1511
+  Hnv3: *id1513
   cf:
   - laf
   - -or-
@@ -36661,9 +36668,9 @@
   - p'
 - Ftnk:
   - lf`m
-  Hnv1: &id1512
+  Hnv1: &id1514
   - 鬥太
-  Hnv3: *id1512
+  Hnv3: *id1514
   cf:
   - laf
   - lafumike
@@ -36686,9 +36693,9 @@
   - v'
 - Ftnk:
   - lf`mi_kh
-  Hnv1: &id1513
+  Hnv1: &id1515
   - 鬥太i車
-  Hnv3: *id1513
+  Hnv3: *id1515
   cf:
   - lafum
   - kiha
@@ -36708,9 +36715,9 @@
   - p'
 - Ftnk:
   - lf`m`k
-  Hnv1: &id1514
+  Hnv1: &id1516
   - 鬥太者
-  Hnv3: *id1514
+  Hnv3: *id1516
   cf:
   - laf
   - lafum
@@ -36739,9 +36746,9 @@
   - (HBS)
 - Ftnk:
   - lf`m`k`v
-  Hnv1: &id1515
+  Hnv1: &id1517
   - 鬥太者衆
-  Hnv3: *id1515
+  Hnv3: *id1517
   cf:
   - lafumike
   - lafum
@@ -36769,10 +36776,10 @@
 - Ftnk:
   - lf`mi_|gr
   - lf`mi_|gra
-  Hnv1: &id1516
+  Hnv1: &id1518
   - 鬥太i所學
   - 鬥太i所學a
-  Hnv3: *id1516
+  Hnv3: *id1518
   cf:
   - lafum
   - gara
@@ -36793,10 +36800,10 @@
 - Ftnk:
   - lf`m
   - lf`me
-  Hnv1: &id1517
+  Hnv1: &id1519
   - 鬥太
   - 鬥太e
-  Hnv3: *id1517
+  Hnv3: *id1519
   cf:
   - laf
   - lafum
@@ -36819,9 +36826,9 @@
   - p'
 - Ftnk:
   - lav
-  Hnv1: &id1518
+  Hnv1: &id1520
   - 獅
-  Hnv3: *id1518
+  Hnv3: *id1520
   dt:
   - 06/5月/2021
   et:
@@ -36838,9 +36845,9 @@
   - cp'
 - Ftnk:
   - lm
-  Hnv1: &id1519
+  Hnv1: &id1521
   - 直
-  Hnv3: *id1519
+  Hnv3: *id1521
   an:
   - tave
   dt:
@@ -36877,9 +36884,9 @@
   - vn'
 - Ftnk:
   - l'nh
-  Hnv1: &id1520
+  Hnv1: &id1522
   - 蘭
-  Hnv3: *id1520
+  Hnv3: *id1522
   dt:
   - 25/7月/2021
   et:
@@ -36896,9 +36903,9 @@
   - p'
 - Ftnk:
   - lop_.
-  Hnv1: &id1521
+  Hnv1: &id1523
   - 理.
-  Hnv3: *id1521
+  Hnv3: *id1523
   cf:
   - lope
   - lopike
@@ -36921,9 +36928,9 @@
   - v'
 - Ftnk:
   - lop`k
-  Hnv1: &id1522
+  Hnv1: &id1524
   - 理者
-  Hnv3: *id1522
+  Hnv3: *id1524
   cf:
   - lop
   cn:
@@ -36944,9 +36951,9 @@
   - p'
 - Ftnk:
   - lop`k`v
-  Hnv1: &id1523
+  Hnv1: &id1525
   - 理者衆
-  Hnv3: *id1523
+  Hnv3: *id1525
   cf:
   - lopike
   cn:
@@ -36967,9 +36974,9 @@
   - p'
 - Ftnk:
   - lopi_cr
-  Hnv1: &id1524
+  Hnv1: &id1526
   - 理i定
-  Hnv3: *id1524
+  Hnv3: *id1526
   cf:
   - lop
   - cur
@@ -36989,9 +36996,9 @@
   - p'
 - Ftnk:
   - lopi_f'nha
-  Hnv1: &id1525
+  Hnv1: &id1527
   - 理i方a
-  Hnv3: *id1525
+  Hnv3: *id1527
   cf:
   - lop
   - faNha
@@ -37014,9 +37021,9 @@
   - p'
 - Ftnk:
   - lop
-  Hnv1: &id1526
+  Hnv1: &id1528
   - 理
-  Hnv3: *id1526
+  Hnv3: *id1528
   cf:
   - lop
   cn:
@@ -37037,9 +37044,9 @@
   - cp'
 - Ftnk:
   - lop`v
-  Hnv1: &id1527
+  Hnv1: &id1529
   - 理衆
-  Hnv3: *id1527
+  Hnv3: *id1529
   cf:
   - lop
   cn:
@@ -37060,9 +37067,9 @@
   - p'
 - Ftnk:
   - lop`n
-  Hnv1: &id1528
+  Hnv1: &id1530
   - 理處
-  Hnv3: *id1528
+  Hnv3: *id1530
   cf:
   - lop
   cn:
@@ -37087,9 +37094,9 @@
   - lopone asaso·nivjon e·nivja but .
 - Ftnk:
   - lg
-  Hnv1: &id1529
+  Hnv1: &id1531
   - 登
-  Hnv3: *id1529
+  Hnv3: *id1531
   cf:
   - logo
   cn:
@@ -37110,9 +37117,9 @@
   - v'
 - Ftnk:
   - lge
-  Hnv1: &id1530
+  Hnv1: &id1532
   - 登e
-  Hnv3: *id1530
+  Hnv3: *id1532
   cf:
   - log
   cn:
@@ -37133,9 +37140,9 @@
   - p'
 - Ftnk:
   - lgo
-  Hnv1: &id1531
+  Hnv1: &id1533
   - 登o
-  Hnv3: *id1531
+  Hnv3: *id1533
   cf:
   - log
   cn:
@@ -37158,9 +37165,9 @@
   - koNto（停用）
 - Ftnk:
   - lz
-  Hnv1: &id1532
+  Hnv1: &id1534
   - 完.
-  Hnv3: *id1532
+  Hnv3: *id1534
   cf:
   - loze
   cn:
@@ -37181,9 +37188,9 @@
   - v'
 - Ftnk:
   - lz`z
-  Hnv1: &id1533
+  Hnv1: &id1535
   - 完化
-  Hnv3: *id1533
+  Hnv3: *id1535
   cf:
   - loze
   - -iz-
@@ -37203,9 +37210,9 @@
   - v'
 - Ftnk:
   - lz
-  Hnv1: &id1534
+  Hnv1: &id1536
   - 完
-  Hnv3: *id1534
+  Hnv3: *id1536
   dt:
   - 26/5月/2023
   et:
@@ -37222,9 +37229,9 @@
   - p'
 - Ftnk:
   - lov
-  Hnv1: &id1535
+  Hnv1: &id1537
   - 絝
-  Hnv3: *id1535
+  Hnv3: *id1537
   dt:
   - 10/7月/2019
   et:
@@ -37241,9 +37248,9 @@
   - p'
 - Ftnk:
   - l'ngi_gr`n
-  Hnv1: &id1536
+  Hnv1: &id1538
   - 本i學處
-  Hnv3: *id1536
+  Hnv3: *id1538
   cf:
   - longe
   - gorone
@@ -37263,9 +37270,9 @@
   - p'
 - Ftnk:
   - l'ngi_zl
-  Hnv1: &id1537
+  Hnv1: &id1539
   - 本i似
-  Hnv3: *id1537
+  Hnv3: *id1539
   cf:
   - longe
   - zile
@@ -37285,9 +37292,9 @@
   - p'
 - Ftnk:
   - l'ng
-  Hnv1: &id1538
+  Hnv1: &id1540
   - 本
-  Hnv3: *id1538
+  Hnv3: *id1540
   cf:
   - loNga
   cn:
@@ -37314,9 +37321,9 @@
   - rese loNge
 - Ftnk:
   - l'nga
-  Hnv1: &id1539
+  Hnv1: &id1541
   - 本a
-  Hnv3: *id1539
+  Hnv3: *id1541
   cf:
   - loNge
   cn:
@@ -37339,9 +37346,9 @@
   - kora（停用）
 - Ftnk:
   - l'ngo
-  Hnv1: &id1540
+  Hnv1: &id1542
   - 本o
-  Hnv3: *id1540
+  Hnv3: *id1542
   cf:
   - loNge
   cn:
@@ -37362,9 +37369,9 @@
   - p'
 - Ftnk:
   - l'ng`n
-  Hnv1: &id1541
+  Hnv1: &id1543
   - 本處
-  Hnv3: *id1541
+  Hnv3: *id1543
   cf:
   - longe
   - -on-
@@ -37402,9 +37409,9 @@
   - vn'
 - Ftnk:
   - lbi_|kj
-  Hnv1: &id1542
+  Hnv1: &id1544
   - 室i所開
-  Hnv3: *id1542
+  Hnv3: *id1544
   cf:
   - lubo
   - keje
@@ -37427,9 +37434,9 @@
   - p'
 - Ftnk:
   - lb`c
-  Hnv1: &id1543
+  Hnv1: &id1545
   - 室子
-  Hnv3: *id1543
+  Hnv3: *id1545
   cf:
   - lubo
   - -ic-
@@ -37451,9 +37458,9 @@
   - p'
 - Ftnk:
   - lb`li_|gr
-  Hnv1: &id1544
+  Hnv1: &id1546
   - 室類i所學
-  Hnv3: *id1544
+  Hnv3: *id1546
   cf:
   - lubile
   - gara
@@ -37476,9 +37483,9 @@
   - p'
 - Ftnk:
   - lb`li_ln
-  Hnv1: &id1545
+  Hnv1: &id1547
   - 室類i人
-  Hnv3: *id1545
+  Hnv3: *id1547
   cf:
   - lubile
   - line
@@ -37501,9 +37508,9 @@
   - p'
 - Ftnk:
   - lb`l
-  Hnv1: &id1546
+  Hnv1: &id1548
   - 室類
-  Hnv3: *id1546
+  Hnv3: *id1548
   cf:
   - lubo
   - -il-
@@ -37526,9 +37533,9 @@
   - p'
 - Ftnk:
   - lb
-  Hnv1: &id1547
+  Hnv1: &id1549
   - 室
-  Hnv3: *id1547
+  Hnv3: *id1549
   dt:
   - 10/7月/2019
   et:
@@ -37545,9 +37552,9 @@
   - p'
 - Ftnk:
   - lb`v`c
-  Hnv1: &id1548
+  Hnv1: &id1550
   - 室衆子
-  Hnv3: *id1548
+  Hnv3: *id1550
   cf:
   - lubove
   - -ic-
@@ -37567,9 +37574,9 @@
   - p'
 - Ftnk:
   - lb`v
-  Hnv1: &id1549
+  Hnv1: &id1551
   - 室衆
-  Hnv3: *id1549
+  Hnv3: *id1551
   cf:
   - lubo
   - -ov-
@@ -37592,9 +37599,9 @@
   - p'
 - Ftnk:
   - lb`v`m
-  Hnv1: &id1550
+  Hnv1: &id1552
   - 室族太
-  Hnv3: *id1550
+  Hnv3: *id1552
   cf:
   - lubove
   - -um-
@@ -37616,9 +37623,9 @@
   - p'
 - Ftnk:
   - lti_tf`j
-  Hnv1: &id1551
+  Hnv1: &id1553
   - 毛i擊欸
-  Hnv3: *id1551
+  Hnv3: *id1553
   cf:
   - lute
   - tifaje
@@ -37641,9 +37648,9 @@
   - p'
 - Ftnk:
   - lt
-  Hnv1: &id1552
+  Hnv1: &id1554
   - 毛
-  Hnv3: *id1552
+  Hnv3: *id1554
   dt:
   - 12/3月/2021
   et:
@@ -37660,9 +37667,9 @@
   - p'
 - Ftnk:
   - lc
-  Hnv1: &id1553
+  Hnv1: &id1555
   - 勝
-  Hnv3: *id1553
+  Hnv3: *id1555
   dt:
   - 27/6月/2019
   et:
@@ -37679,9 +37686,9 @@
   - v'
 - Ftnk:
   - lce
-  Hnv1: &id1554
+  Hnv1: &id1556
   - 勝e
-  Hnv3: *id1554
+  Hnv3: *id1556
   cf:
   - luc
   dt:
@@ -37700,9 +37707,9 @@
   - p'
 - Ftnk:
   - lc`d
-  Hnv1: &id1555
+  Hnv1: &id1557
   - 勝事
-  Hnv3: *id1555
+  Hnv3: *id1557
   cf:
   - luc
   - -od-
@@ -37726,9 +37733,9 @@
   - luca（停用）
 - Ftnk:
   - ls_.
-  Hnv1: &id1556
+  Hnv1: &id1558
   - 淨.
-  Hnv3: *id1556
+  Hnv3: *id1558
   dt:
   - 10/7月/2019
   et:
@@ -37745,9 +37752,9 @@
   - v'
 - Ftnk:
   - lsi_kc
-  Hnv1: &id1557
+  Hnv1: &id1559
   - 淨i布
-  Hnv3: *id1557
+  Hnv3: *id1559
   cf:
   - luse
   - koce
@@ -37771,10 +37778,10 @@
 - Ftnk:
   - lsi_vt
   - lsi_vto
-  Hnv1: &id1558
+  Hnv1: &id1560
   - 淨i片
   - 淨i片o
-  Hnv3: *id1558
+  Hnv3: *id1560
   cf:
   - luse
   - vato
@@ -37798,9 +37805,9 @@
 - Ftnk:
   - ls
   - lse
-  Hnv1: &id1559
+  Hnv1: &id1561
   - 淨
-  Hnv3: *id1559
+  Hnv3: *id1561
   an:
   - naluse
   cf:
@@ -37855,9 +37862,9 @@
   - ljame
   ps:
   - cp'
-- Hnv1: &id1560
+- Hnv1: &id1562
   - 由
-  Hnv3: *id1560
+  Hnv3: *id1562
   dt:
   - 10/7月/2019
   ge:
@@ -37872,9 +37879,9 @@
   - k'
 - Ftnk:
   - rh`c
-  Hnv1: &id1561
+  Hnv1: &id1563
   - 米子
-  Hnv3: *id1561
+  Hnv3: *id1563
   cf:
   - rihe
   - -ic-
@@ -37894,9 +37901,9 @@
   - p'
 - Ftnk:
   - rh`l
-  Hnv1: &id1562
+  Hnv1: &id1564
   - 米類
-  Hnv3: *id1562
+  Hnv3: *id1564
   cf:
   - rihe
   - -il-
@@ -37916,9 +37923,9 @@
   - p'
 - Ftnk:
   - rh
-  Hnv1: &id1563
+  Hnv1: &id1565
   - 米
-  Hnv3: *id1563
+  Hnv3: *id1565
   dt:
   - 20/2月/2026
   et:
@@ -37937,9 +37944,9 @@
   - rize（停用）
 - Ftnk:
   - rbi_g'ndo
-  Hnv1: &id1564
+  Hnv1: &id1566
   - 魚i柱o
-  Hnv3: *id1564
+  Hnv3: *id1566
   cf:
   - ribe
   - gando
@@ -37959,9 +37966,9 @@
   - p'
 - Ftnk:
   - rb
-  Hnv1: &id1565
+  Hnv1: &id1567
   - 魚
-  Hnv3: *id1565
+  Hnv3: *id1567
   dt:
   - 10/7月/2019
   et:
@@ -37978,9 +37985,9 @@
   - p'
 - Ftnk:
   - rmi_pl'fo
-  Hnv1: &id1566
+  Hnv1: &id1568
   - 柔i支o
-  Hnv3: *id1566
+  Hnv3: *id1568
   cf:
   - rime
   - plafo
@@ -38000,9 +38007,9 @@
   - p'
 - Ftnk:
   - rm
-  Hnv1: &id1567
+  Hnv1: &id1569
   - 柔
-  Hnv3: *id1567
+  Hnv3: *id1569
   dt:
   - 22/8月/2019
   et:
@@ -38017,9 +38024,9 @@
   - rime
   ps:
   - p'
-- Hnv1: &id1568
+- Hnv1: &id1570
   - 六
-  Hnv3: *id1568
+  Hnv3: *id1570
   dt:
   - 09/7月/2019
   et:
@@ -38036,9 +38043,9 @@
   - t'
 - Ftnk:
   - r'pt
-  Hnv1: &id1569
+  Hnv1: &id1571
   - 鱷
-  Hnv3: *id1569
+  Hnv3: *id1571
   dt:
   - 09/3月/2026
   et:
@@ -38055,9 +38062,9 @@
   - p'
 - Ftnk:
   - r'pl
-  Hnv1: &id1570
+  Hnv1: &id1572
   - 班
-  Hnv3: *id1570
+  Hnv3: *id1572
   dt:
   - 19/1月/2020
   et:
@@ -38074,9 +38081,9 @@
   - p'
 - Ftnk:
   - '|rd'
-  Hnv1: &id1571
+  Hnv1: &id1573
   - 所工
-  Hnv3: *id1571
+  Hnv3: *id1573
   cf:
   - rad
   cn:
@@ -38101,9 +38108,9 @@
   - erede moge mi mip .
 - Ftnk:
   - rs
-  Hnv1: &id1572
+  Hnv1: &id1574
   - 務
-  Hnv3: *id1572
+  Hnv3: *id1574
   cf:
   - hafirese
   - ranirese
@@ -38126,9 +38133,9 @@
   - p'
 - Ftnk:
   - rz`c
-  Hnv1: &id1573
+  Hnv1: &id1575
   - 草子
-  Hnv3: *id1573
+  Hnv3: *id1575
   cf:
   - reza
   - -ic-
@@ -38148,9 +38155,9 @@
   - p'
 - Ftnk:
   - rz
-  Hnv1: &id1574
+  Hnv1: &id1576
   - 草
-  Hnv3: *id1574
+  Hnv3: *id1576
   dt:
   - 10/7月/2025
   et:
@@ -38167,9 +38174,9 @@
   - p'
 - Ftnk:
   - rz`v
-  Hnv1: &id1575
+  Hnv1: &id1577
   - 草衆
-  Hnv3: *id1575
+  Hnv3: *id1577
   cf:
   - reza
   - -ov-
@@ -38189,9 +38196,9 @@
   - p'
 - Ftnk:
   - '|rvi_fsa'
-  Hnv1: &id1576
+  Hnv1: &id1578
   - 所圓i水a
-  Hnv3: *id1576
+  Hnv3: *id1578
   cf:
   - rav
   - fosa
@@ -38212,9 +38219,9 @@
 - Ftnk:
   - ra`
   - r`
-  Hnv1: &id1577
+  Hnv1: &id1579
   - 反
-  Hnv3: *id1577
+  Hnv3: *id1579
   dt:
   - 10/7月/2019
   ge:
@@ -38229,9 +38236,9 @@
   - s'
 - Ftnk:
   - ra`|hf
-  Hnv1: &id1578
+  Hnv1: &id1580
   - 反所言
-  Hnv3: *id1578
+  Hnv3: *id1580
   cf:
   - rahaf
   dt:
@@ -38250,9 +38257,9 @@
   - p'
 - Ftnk:
   - ra`hf
-  Hnv1: &id1579
+  Hnv1: &id1581
   - 反言
-  Hnv3: *id1579
+  Hnv3: *id1581
   cf:
   - ra-
   - haf
@@ -38272,9 +38279,9 @@
   - v'
 - Ftnk:
   - ra`pt
-  Hnv1: &id1580
+  Hnv1: &id1582
   - 反行
-  Hnv3: *id1580
+  Hnv3: *id1582
   cf:
   - pit
   cn:
@@ -38295,9 +38302,9 @@
   - v'
 - Ftnk:
   - ra`ps`r
-  Hnv1: &id1581
+  Hnv1: &id1583
   - 反光具
-  Hnv3: *id1581
+  Hnv3: *id1583
   cf:
   - poso
   - pos
@@ -38320,9 +38327,9 @@
   - p'
 - Ftnk:
   - rd
-  Hnv1: &id1582
+  Hnv1: &id1584
   - 工
-  Hnv3: *id1582
+  Hnv3: *id1584
   cf:
   - narad
   cn:
@@ -38343,9 +38350,9 @@
   - v'
 - Ftnk:
   - rd`k
-  Hnv1: &id1583
+  Hnv1: &id1585
   - 工者
-  Hnv3: *id1583
+  Hnv3: *id1585
   cf:
   - rad
   - -ik-
@@ -38369,9 +38376,9 @@
   - zugike（停用）
 - Ftnk:
   - ra`|dj
-  Hnv1: &id1584
+  Hnv1: &id1586
   - 反所予
-  Hnv3: *id1584
+  Hnv3: *id1586
   cf:
   - radaj
   dt:
@@ -38390,9 +38397,9 @@
   - p'
 - Ftnk:
   - ra`dj
-  Hnv1: &id1585
+  Hnv1: &id1587
   - 反予
-  Hnv3: *id1585
+  Hnv3: *id1587
   cf:
   - ra-
   - daj
@@ -38412,9 +38419,9 @@
   - v'
 - Ftnk:
   - rd`p
-  Hnv1: &id1586
+  Hnv1: &id1588
   - 工可
-  Hnv3: *id1586
+  Hnv3: *id1588
   cf:
   - rad
   cn:
@@ -38435,9 +38442,9 @@
   - p'
 - Ftnk:
   - rd`n
-  Hnv1: &id1587
+  Hnv1: &id1589
   - 工處
-  Hnv3: *id1587
+  Hnv3: *id1589
   cf:
   - rad
   - -on-
@@ -38459,9 +38466,9 @@
   - p'
 - Ftnk:
   - r'gl
-  Hnv1: &id1588
+  Hnv1: &id1590
   - 葦
-  Hnv3: *id1588
+  Hnv3: *id1590
   dt:
   - 10/6月/2022
   et:
@@ -38478,21 +38485,21 @@
   - p'
 - Ftnk:
   - '|rj'
-  Hnv1: &id1589
+  Hnv1: &id1591
   - 所敬
-  Hnv3: *id1589
+  Hnv3: *id1591
   cf:
   - roj
   cn:
   - 尊敬
   dt:
-  - 15/5月/2025
+  - 01/12月/2026
   et:
   - roj
   ge:
   - sir or madam (honorific)
   gn:
-  - 先生（尊称，不分性别）
+  - 先生，您（尊称，不分性别）
   lx:
   - raje
   ph:
@@ -38511,9 +38518,9 @@
   - di raje ·kinbvise .
 - Ftnk:
   - r'jm
-  Hnv1: &id1590
+  Hnv1: &id1592
   - 砼
-  Hnv3: *id1590
+  Hnv3: *id1592
   dt:
   - 15/5月/2025
   et:
@@ -38530,9 +38537,9 @@
   - p'
 - Ftnk:
   - rf
-  Hnv1: &id1591
+  Hnv1: &id1593
   - 匡
-  Hnv3: *id1591
+  Hnv3: *id1593
   cf:
   - rafo
   cn:
@@ -38553,9 +38560,9 @@
   - v'
 - Ftnk:
   - rfa
-  Hnv1: &id1592
+  Hnv1: &id1594
   - 匡a
-  Hnv3: *id1592
+  Hnv3: *id1594
   cf:
   - rafo
   cn:
@@ -38576,9 +38583,9 @@
   - p'
 - Ftnk:
   - rfo
-  Hnv1: &id1593
+  Hnv1: &id1595
   - 匡o
-  Hnv3: *id1593
+  Hnv3: *id1595
   dt:
   - 15/5月/2025
   et:
@@ -38595,9 +38602,9 @@
   - p'
 - Ftnk:
   - rf`va
-  Hnv1: &id1594
+  Hnv1: &id1596
   - 匡衆a
-  Hnv3: *id1594
+  Hnv3: *id1596
   cf:
   - rafo
   - -ov-
@@ -38620,9 +38627,9 @@
   - p'
 - Ftnk:
   - rf`vo
-  Hnv1: &id1595
+  Hnv1: &id1597
   - 匡衆o
-  Hnv3: *id1595
+  Hnv3: *id1597
   cf:
   - rafo
   - -ov-
@@ -38646,10 +38653,10 @@
 - Ftnk:
   - rv
   - rv_.
-  Hnv1: &id1596
+  Hnv1: &id1598
   - 圓
   - 圓.
-  Hnv3: *id1596
+  Hnv3: *id1598
   cf:
   - rave
   cn:
@@ -38670,9 +38677,9 @@
   - v'
 - Ftnk:
   - rvi_hcu
-  Hnv1: &id1597
+  Hnv1: &id1599
   - 圓i系u
-  Hnv3: *id1597
+  Hnv3: *id1599
   cf:
   - rav
   - hac
@@ -38692,9 +38699,9 @@
   - c'
 - Ftnk:
   - rvi_lc
-  Hnv1: &id1598
+  Hnv1: &id1600
   - 圓i勝
-  Hnv3: *id1598
+  Hnv3: *id1600
   cf:
   - rav
   - luc
@@ -38723,9 +38730,9 @@
   - revoluc（停用）
 - Ftnk:
   - rvi_lce
-  Hnv1: &id1599
+  Hnv1: &id1601
   - 圓i勝e
-  Hnv3: *id1599
+  Hnv3: *id1601
   cf:
   - raviluc
   - ravilucoda
@@ -38752,9 +38759,9 @@
   - revoluce（停用）
 - Ftnk:
   - rvi_lc`d
-  Hnv1: &id1600
+  Hnv1: &id1602
   - 圓i勝事
-  Hnv3: *id1600
+  Hnv3: *id1602
   cf:
   - raviluc
   - -od-
@@ -38779,10 +38786,10 @@
 - Ftnk:
   - rv
   - rve
-  Hnv1: &id1601
+  Hnv1: &id1603
   - 圓
   - 圓e
-  Hnv3: *id1601
+  Hnv3: *id1603
   cf:
   - rav
   cn:
@@ -38803,9 +38810,9 @@
   - p'
 - Ftnk:
   - rva
-  Hnv1: &id1602
+  Hnv1: &id1604
   - 圓a
-  Hnv3: *id1602
+  Hnv3: *id1604
   cf:
   - rave
   cn:
@@ -38826,9 +38833,9 @@
   - p'
 - Ftnk:
   - rv`t
-  Hnv1: &id1603
+  Hnv1: &id1605
   - 圓部
-  Hnv3: *id1603
+  Hnv3: *id1605
   cf:
   - rave
   - -at-
@@ -38848,9 +38855,9 @@
   - p'
 - Ftnk:
   - rv`j
-  Hnv1: &id1604
+  Hnv1: &id1606
   - 圓欸
-  Hnv3: *id1604
+  Hnv3: *id1606
   cf:
   - rave
   cn:
@@ -38871,9 +38878,9 @@
   - p'
 - Ftnk:
   - ra`vg
-  Hnv1: &id1605
+  Hnv1: &id1607
   - 反動
-  Hnv3: *id1605
+  Hnv3: *id1607
   cf:
   - ra-
   - voge
@@ -38893,9 +38900,9 @@
   - p'
 - Ftnk:
   - ra`mg
-  Hnv1: &id1606
+  Hnv1: &id1608
   - 反力
-  Hnv3: *id1606
+  Hnv3: *id1608
   cf:
   - ra-
   - mig
@@ -38915,9 +38922,9 @@
   - v'
 - Ftnk:
   - rn`c
-  Hnv1: &id1607
+  Hnv1: &id1609
   - 先子
-  Hnv3: *id1607
+  Hnv3: *id1609
   cf:
   - rano
   cn:
@@ -38938,9 +38945,9 @@
   - p'
 - Ftnk:
   - rni_fso
-  Hnv1: &id1608
+  Hnv1: &id1610
   - 先i水o
-  Hnv3: *id1608
+  Hnv3: *id1610
   cf:
   - rano
   - foso
@@ -38960,12 +38967,13 @@
   - p'
 - Ftnk:
   - rni_ld
-  Hnv1: &id1609
+  Hnv1: &id1611
   - 先i日
-  Hnv3: *id1609
+  Hnv3: *id1611
   cf:
   - ran
   - lado
+  - beranilado
   cn:
   - 上一个
   - 日，天
@@ -38975,20 +38983,14 @@
   - ran + lado
   ge:
   - yesterday
-  - The day before yesterday
   gn:
   - 昨天
-  - 前天
   lx:
   - ranilado
   ph:
   - ranilado
-  - beranilado
   ps:
   - p'
-  - p'
-  se:
-  - beranilado
   va:
   - ran'lad'
   - hikva
@@ -38999,9 +39001,9 @@
   - (HBS)
 - Ftnk:
   - rni_rs
-  Hnv1: &id1610
+  Hnv1: &id1612
   - 先i務
-  Hnv3: *id1610
+  Hnv3: *id1612
   cf:
   - rane
   - rese
@@ -39024,9 +39026,9 @@
   - p'
 - Ftnk:
   - rn
-  Hnv1: &id1611
+  Hnv1: &id1613
   - 先
-  Hnv3: *id1611
+  Hnv3: *id1613
   cf:
   - rano
   - rana
@@ -39049,9 +39051,9 @@
   - p'
 - Ftnk:
   - rna
-  Hnv1: &id1612
+  Hnv1: &id1614
   - 先a
-  Hnv3: *id1612
+  Hnv3: *id1614
   cf:
   - rane
   cn:
@@ -39072,9 +39074,9 @@
   - p'
 - Ftnk:
   - rno
-  Hnv1: &id1613
+  Hnv1: &id1615
   - 先o
-  Hnv3: *id1613
+  Hnv3: *id1615
   cf:
   - rane
   cn:
@@ -39117,9 +39119,9 @@
   - p'
 - Ftnk:
   - r'nt
-  Hnv1: &id1614
+  Hnv1: &id1616
   - 詞
-  Hnv3: *id1614
+  Hnv3: *id1616
   cf:
   - rantigora
   cn:
@@ -39140,9 +39142,9 @@
   - p'
 - Ftnk:
   - r'nt_pl'm
-  Hnv1: &id1615
+  Hnv1: &id1617
   - 詞名
-  Hnv3: *id1615
+  Hnv3: *id1617
   cf:
   - rante
   - pleme
@@ -39162,9 +39164,9 @@
   - p'
 - Ftnk:
   - r'nt_bte
-  Hnv1: &id1616
+  Hnv1: &id1618
   - 詞爲e
-  Hnv3: *id1616
+  Hnv3: *id1618
   cf:
   - rante
   - bite
@@ -39184,9 +39186,9 @@
   - p'
 - Ftnk:
   - r'nt_zl
-  Hnv1: &id1617
+  Hnv1: &id1619
   - 詞似
-  Hnv3: *id1617
+  Hnv3: *id1619
   cf:
   - rante
   - zile
@@ -39206,9 +39208,9 @@
   - p'
 - Ftnk:
   - r'nt_vge
-  Hnv1: &id1618
+  Hnv1: &id1620
   - 詞動e
-  Hnv3: *id1618
+  Hnv3: *id1620
   cf:
   - rante
   - vog
@@ -39228,9 +39230,9 @@
   - p'
 - Ftnk:
   - r'nt_rfo
-  Hnv1: &id1619
+  Hnv1: &id1621
   - 詞匡o
-  Hnv3: *id1619
+  Hnv3: *id1621
   cf:
   - rante
   - rafo
@@ -39250,9 +39252,9 @@
   - p'
 - Ftnk:
   - ra`lf
-  Hnv1: &id1620
+  Hnv1: &id1622
   - 反鬥
-  Hnv3: *id1620
+  Hnv3: *id1622
   cf:
   - ra-
   - laf
@@ -39272,9 +39274,9 @@
   - v'
 - Ftnk:
   - RO
-  Hnv1: &id1621
+  Hnv1: &id1623
   - 由o
-  Hnv3: *id1621
+  Hnv3: *id1623
   cf:
   - r
   dt:
@@ -39293,9 +39295,9 @@
   - h'
 - Ftnk:
   - '|rt'
-  Hnv1: &id1622
+  Hnv1: &id1624
   - 所用
-  Hnv3: *id1622
+  Hnv3: *id1624
   cf:
   - rut
   cn:
@@ -39316,9 +39318,9 @@
   - p'
 - Ftnk:
   - '|rta'
-  Hnv1: &id1623
+  Hnv1: &id1625
   - 所用a
-  Hnv3: *id1623
+  Hnv3: *id1625
   cf:
   - rut
   cn:
@@ -39339,9 +39341,9 @@
   - p'
 - Ftnk:
   - rj
-  Hnv1: &id1624
+  Hnv1: &id1626
   - 敬
-  Hnv3: *id1624
+  Hnv3: *id1626
   cf:
   - heroje
   cn:
@@ -39362,9 +39364,9 @@
   - v'
 - Ftnk:
   - rja
-  Hnv1: &id1625
+  Hnv1: &id1627
   - 敬a
-  Hnv3: *id1625
+  Hnv3: *id1627
   cf:
   - roj
   cn:
@@ -39385,9 +39387,9 @@
   - p'
 - Ftnk:
   - rr_.
-  Hnv1: &id1626
+  Hnv1: &id1628
   - 東.
-  Hnv3: *id1626
+  Hnv3: *id1628
   dt:
   - 14/10月/2025
   et:
@@ -39404,9 +39406,9 @@
   - v'
 - Ftnk:
   - rri_pp
-  Hnv1: &id1627
+  Hnv1: &id1629
   - 東i南
-  Hnv3: *id1627
+  Hnv3: *id1629
   cf:
   - rore
   - pope
@@ -39431,9 +39433,9 @@
   - popirore
 - Ftnk:
   - rri_ff
-  Hnv1: &id1628
+  Hnv1: &id1630
   - 東i北
-  Hnv3: *id1628
+  Hnv3: *id1630
   cf:
   - rore
   - fofe
@@ -39458,9 +39460,9 @@
   - fofirore
 - Ftnk:
   - rri_fg
-  Hnv1: &id1629
+  Hnv1: &id1631
   - 東i風
-  Hnv3: *id1629
+  Hnv3: *id1631
   cf:
   - rore
   - fuga
@@ -39483,9 +39485,9 @@
   - p'
 - Ftnk:
   - rr
-  Hnv1: &id1630
+  Hnv1: &id1632
   - 東
-  Hnv3: *id1630
+  Hnv3: *id1632
   cf:
   - ror
   dt:
@@ -39502,9 +39504,9 @@
   - rore
   ps:
   - p'
-- Hnv1: &id1631
+- Hnv1: &id1633
   - 由u
-  Hnv3: *id1631
+  Hnv3: *id1633
   dn:
   - 同“r”，用于辅音开头的与格代词之前。
   - 五元文“r u-”的拉丁写法。
@@ -39525,9 +39527,9 @@
   - '2'
 - Ftnk:
   - ru`pt
-  Hnv1: &id1632
+  Hnv1: &id1634
   - 由行
-  Hnv3: *id1632
+  Hnv3: *id1634
   cf:
   - pit
   cn:
@@ -39548,9 +39550,9 @@
   - v'
 - Ftnk:
   - rpi_tr`r
-  Hnv1: &id1633
+  Hnv1: &id1635
   - 熱i轉者
-  Hnv3: *id1633
+  Hnv3: *id1635
   cf:
   - rupe
   - tur
@@ -39571,9 +39573,9 @@
   - p'
 - Ftnk:
   - rpi_|kg`z
-  Hnv1: &id1634
+  Hnv1: &id1636
   - 熱i所食化
-  Hnv3: *id1634
+  Hnv3: *id1636
   cf:
   - rupe
   - kegiz
@@ -39596,9 +39598,9 @@
   - v'
 - Ftnk:
   - rpi_|kg`z`r
-  Hnv1: &id1635
+  Hnv1: &id1637
   - 熱i所食化
-  Hnv3: *id1635
+  Hnv3: *id1637
   cf:
   - rupikegiz
   - -or-
@@ -39618,9 +39620,9 @@
   - p'
 - Ftnk:
   - rpi_cp
-  Hnv1: &id1636
+  Hnv1: &id1638
   - 熱i度
-  Hnv3: *id1636
+  Hnv3: *id1638
   cf:
   - rupe
   - cape
@@ -39645,9 +39647,9 @@
   - dulode（停用）
 - Ftnk:
   - rp`z`r
-  Hnv1: &id1637
+  Hnv1: &id1639
   - 熱化具
-  Hnv3: *id1637
+  Hnv3: *id1639
   cf:
   - rup
   - -iz-
@@ -39668,9 +39670,9 @@
   - p'
 - Ftnk:
   - rpi_fs
-  Hnv1: &id1638
+  Hnv1: &id1640
   - 熱i水
-  Hnv3: *id1638
+  Hnv3: *id1640
   cf:
   - rupe
   - foso
@@ -39693,9 +39695,9 @@
   - p'
 - Ftnk:
   - rp
-  Hnv1: &id1639
+  Hnv1: &id1641
   - 熱
-  Hnv3: *id1639
+  Hnv3: *id1641
   an:
   - kule
   cf:
@@ -39722,9 +39724,9 @@
   - dule（停用）
 - Ftnk:
   - rp`d
-  Hnv1: &id1640
+  Hnv1: &id1642
   - 熱事
-  Hnv3: *id1640
+  Hnv3: *id1642
   cf:
   - rupe
   cn:
@@ -39745,9 +39747,9 @@
   - p'
 - Ftnk:
   - r`ps
-  Hnv1: &id1641
+  Hnv1: &id1643
   - 由光
-  Hnv3: *id1641
+  Hnv3: *id1643
   cf:
   - r
   - pos
@@ -39767,9 +39769,9 @@
   - p'
 - Ftnk:
   - ru`ps`r
-  Hnv1: &id1642
+  Hnv1: &id1644
   - 由光具
-  Hnv3: *id1642
+  Hnv3: *id1644
   cf:
   - poso
   - pos
@@ -39792,9 +39794,9 @@
   - p'
 - Ftnk:
   - rt
-  Hnv1: &id1643
+  Hnv1: &id1645
   - 用
-  Hnv3: *id1643
+  Hnv3: *id1645
   cf:
   - r
   - rote
@@ -39818,9 +39820,9 @@
   - v'
 - Ftnk:
   - ru`dj
-  Hnv1: &id1644
+  Hnv1: &id1646
   - 由予
-  Hnv3: *id1644
+  Hnv3: *id1646
   cf:
   - r
   - daj
@@ -39841,10 +39843,10 @@
 - Ftnk:
   - rk
   - rk_.
-  Hnv1: &id1645
+  Hnv1: &id1647
   - 手
   - 手.
-  Hnv3: *id1645
+  Hnv3: *id1647
   cf:
   - ruke
   - vod
@@ -39864,9 +39866,9 @@
   - v'
 - Ftnk:
   - rki_tv
-  Hnv1: &id1646
+  Hnv1: &id1648
   - 手i曲
-  Hnv3: *id1646
+  Hnv3: *id1648
   cf:
   - ruke
   - tave
@@ -39889,9 +39891,9 @@
   - p'
 - Ftnk:
   - rki_jr
-  Hnv1: &id1647
+  Hnv1: &id1649
   - 手i中
-  Hnv3: *id1647
+  Hnv3: *id1649
   cf:
   - ruke
   - jure
@@ -39914,9 +39916,9 @@
   - p'
 - Ftnk:
   - rki_flo
-  Hnv1: &id1648
+  Hnv1: &id1650
   - 手i通o
-  Hnv3: *id1648
+  Hnv3: *id1650
   cf:
   - ruke
   - filo
@@ -39939,9 +39941,9 @@
   - p'
 - Ftnk:
   - rki_fl'g
-  Hnv1: &id1649
+  Hnv1: &id1651
   - 手i飛e
-  Hnv3: *id1649
+  Hnv3: *id1651
   cf:
   - ruke
   - flig
@@ -39961,9 +39963,9 @@
   - cp'
 - Ftnk:
   - rk
-  Hnv1: &id1650
+  Hnv1: &id1652
   - 手
-  Hnv3: *id1650
+  Hnv3: *id1652
   cf:
   - ruk
   dt:
@@ -39982,9 +39984,9 @@
   - p'
 - Ftnk:
   - r`c'nk
-  Hnv1: &id1651
+  Hnv1: &id1653
   - 由機
-  Hnv3: *id1651
+  Hnv3: *id1653
   cf:
   - r
   - canke
@@ -40004,9 +40006,9 @@
   - p'
 - Ftnk:
   - rsi_rb
-  Hnv1: &id1652
+  Hnv1: &id1654
   - 熊i魚
-  Hnv3: *id1652
+  Hnv3: *id1654
   cf:
   - ruse
   - ribe
@@ -40026,9 +40028,9 @@
   - cp'
 - Ftnk:
   - rus
-  Hnv1: &id1653
+  Hnv1: &id1655
   - 熊
-  Hnv3: *id1653
+  Hnv3: *id1655
   dt:
   - 10/7月/2019
   et:
@@ -40045,9 +40047,9 @@
   - cp'
 - Ftnk:
   - r`fis
-  Hnv1: &id1654
+  Hnv1: &id1656
   - 由喜
-  Hnv3: *id1654
+  Hnv3: *id1656
   cf:
   - r
   - fis
@@ -40067,9 +40069,9 @@
   - v'
 - Ftnk:
   - r`vg
-  Hnv1: &id1655
+  Hnv1: &id1657
   - 由動
-  Hnv3: *id1655
+  Hnv3: *id1657
   cf:
   - vog
   dt:
@@ -42731,6 +42733,22 @@
   - 吉尔吉斯共和国
   xv:
   - ·kwrgwzi:kovumisaso
+- Ftnk:
+  - ·KMAJ
+  Hnv3:
+  - ·至但也而矣
+  dt:
+  - 01/12月/2026
+  ge:
+  - Khmer
+  gn:
+  - 高棉
+  lx:
+  - ·kmaj
+  ph:
+  - Kmaj
+  ps:
+  - jp'
 - Ftnk:
   - ·KA'_NA_DA
   Hnv3:
@@ -45436,6 +45454,24 @@
   ps:
   - k'
 - Ftnk:
+  - ˙HEJ_TI
+  Hnv3:
+  - ˙在兮而尒之
+  dt:
+  - 01/12月/2026
+  et:
+  - ZHO 黑體
+  ge:
+  - sans serif font
+  gn:
+  - 黑体，无衬线字体
+  lx:
+  - ˙hejti
+  ph:
+  - ˙hejti
+  ps:
+  - p'
+- Ftnk:
   - ˙HO_TUN
   dt:
   - 08/10月/2026
@@ -45525,6 +45561,24 @@
   - ˙banJjov
   ph:
   - ˙bandcjov
+  ps:
+  - p'
+- Ftnk:
+  - ˙BO_QA
+  Hnv3:
+  - ˙依乎也
+  dt:
+  - 01/12月/2026
+  et:
+  - LAT boa
+  ge:
+  - boa constrictor
+  gn:
+  - 蟒蛇
+  lx:
+  - ˙boqa
+  ph:
+  - ˙boa
   ps:
   - p'
 - Ftnk:
@@ -45667,6 +45721,24 @@
   - ˙jynxán
   ph:
   - ˙jynxán
+  ps:
+  - p'
+- Ftnk:
+  - ˙SUN_TI
+  Hnv3:
+  - ˙與然無尒之
+  dt:
+  - 01/12月/2026
+  et:
+  - ZHO 宋體
+  ge:
+  - serif font
+  gn:
+  - 宋体，衬线字体
+  lx:
+  - ˙suNti
+  ph:
+  - ˙sunti
   ps:
   - p'
 - Ftnk:
