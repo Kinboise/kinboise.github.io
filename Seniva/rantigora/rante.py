@@ -86,10 +86,10 @@ section = '''    <section id="{entry_id}" data-latin="{lat}">
         <span class="search" data-fitenka="{fitenka_search}">{search}</span>
         <div class="card lab">
             <div class="ort">
-                <button class="audio-button" onclick="haf('{lat}')" aria-label="朗读 {lat}" title="朗读">🔊</button>
-                <span class="hnv1">{hnv1}</span> /
-                <span class="hnv3">{hnv3}</span> /
-                <span class="pnst">{pnst}</span>
+                <button class="audio-button" onclick="haf('{lat}')" aria-label="朗读 {lat}" title="朗读 Read">🔊</button>
+                <span class="hnv1" title="汉帜文 Haniva">{hnv1}</span> /
+                <span class="hnv3" title="全汉帜文 Hanivako">{hnv3}</span> /
+                <span class="pnst" title="五元文 Punsita">{pnst}</span>
             </div>
             <table>
                 <tr>
@@ -346,7 +346,7 @@ else:
     dic.sort(key=lambda x: x['count'], reverse=True)
     for lang in dic:
         data += temp.format_map(lang)
-    with open('template.html', 'r', -1, 'utf-8') as f:
+    with open(path + 'about_template.html', 'r', -1, 'utf-8') as f:
         template = f.read()
-    with open('about.html', 'w', -1, 'utf-8') as f:
+    with open(path + 'about.html', 'w', -1, 'utf-8') as f:
         f.write(re.sub(r'\{data\}', data, template))
