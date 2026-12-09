@@ -21,6 +21,10 @@ body {
 .site-logo {
     width: 4rem;
     height: 4rem;
+    max-width: 4rem;
+    max-height: 4rem;
+    flex: 0 0 4rem;
+    object-fit: contain;
     border-radius: 22%;
     box-shadow: 0 2px 8px #0002;
 }
@@ -419,6 +423,9 @@ button.morph-token {
     .site-logo {
         width: 3.25rem;
         height: 3.25rem;
+        max-width: 3.25rem;
+        max-height: 3.25rem;
+        flex-basis: 3.25rem;
     }
 
     h1 {
