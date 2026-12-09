@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "帜和语词典",
+  "short_name": "帜和语词典",
+  "description": "支持拉丁、特正文和全汉帜文查询的帜和语词典",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#bfd3ca",
+  "theme_color": "#6f837a",
+  "icons": [
+    {
+      "src": "rantigora%20a%20Seniva%201.png",
+      "sizes": "400x400",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

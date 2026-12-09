@@ -32,13 +32,24 @@ def dictionary_items(dictionary_path: Path) -> list[tuple[str, str]]:
     result = []
     seen = set()
     for entry in dictionary:
-        pronunciations = entry.get("ph") or entry.get("lx") or []
+        pronunciations = entry.get("lx") or []
         if not pronunciations:
             continue
         word = str(pronunciations[0]).strip()
         if not word or word in seen:
             continue
-        serialized = json.dumps(entry, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        # Existing audio state was generated before pronunciation became the
+        # primary lx field. Reconstruct that old lx/ph representation for the
+        # fingerprint so the one-time schema migration does not schedule every
+        # unchanged recording for synthesis.
+        fingerprint_entry = dict(entry)
+        pronunciation = list(entry.get("lx") or [])
+        former_headword = list(entry.get("ph") or pronunciation)
+        fingerprint_entry["lx"] = former_headword
+        fingerprint_entry["ph"] = pronunciation
+        serialized = json.dumps(
+            fingerprint_entry, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        )
         fingerprint = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
         result.append((word, fingerprint))
         seen.add(word)

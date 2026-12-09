@@ -1,51 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#6f837a">
+    <meta name="description" content="帜和语（Seniva）在线词典，支持拉丁、特正文和全汉帜文查询。">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="帜和语词典">
     <title>帜和语词典</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="rantigora%20a%20Seniva%201.png" type="image/png">
+    <link rel="apple-touch-icon" href="rantigora%20a%20Seniva%201.png">
     <link rel="stylesheet" href="../stylesheet.css">
     <link rel="stylesheet" href="../../css/seniva.css">
     <link rel="stylesheet" href="../../css/pajne.css">
     <link rel="stylesheet" href="rante.css">
-    <script src="https://cdn.jsdelivr.net/npm/@kurgm/kage-engine@0.5.0/dist/kage.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/ulid@2.3.0/dist/index.umd.min.js"></script>
-    <script src="../Fitenka/sunti-browser.js"></script>
-    <script src="../Fitenka/fitenkage-browser.js"></script>
-    <script src="morphology.js"></script>
-    <script src="lik.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@kurgm/kage-engine@0.5.0/dist/kage.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/ulid@2.3.0/dist/index.umd.min.js"></script>
+    <script defer src="../Fitenka/sunti-browser.js"></script>
+    <script defer src="../Fitenka/fitenkage-browser.js"></script>
+    <script defer src="morphology.js"></script>
+    <script defer src="lik.js"></script>
+    <script defer src="pwa.js"></script>
 </head>
 
 <body>
-    <table>
-        <tr>
-            <td class="title"><img src="rantigora a Seniva 1.png" alt="标志" width="50em"></td>
-            <td class="title"><h1>帜和语词典</h1></td>
-        </tr>
-    </table>
-    
-    <a href="..">◀ 返回上层 (Back)</a>
-    &nbsp;
-    <a href='about.html'>
-        查看词源统计 (Word Origin Stats)
-    </a>
-    <p>
+    <header class="site-header">
+        <img class="site-logo" src="rantigora a Seniva 1.png" alt="帜和语词典标志">
+        <div>
+            <h1>帜和语词典</h1>
+            <p class="site-subtitle">rantigora a Seniva</p>
+        </div>
+    </header>
+
+    <nav class="site-nav" aria-label="页面导航">
+        <a href="..">◀ 返回上层</a>
+        <a href="about.html">词源统计</a>
+    </nav>
+
     <audio id="cute" height="100" width="100"></audio>
-    <div class="card">
-        <form id="likForm">
-            <label>搜索单词 (Search)<input type="text" name="s" id="keyword"></label> <button type="submit">搜索</button>
+    <div class="card search-card">
+        <form id="likForm" role="search">
+            <label for="keyword">搜索单词</label>
+            <div class="search-controls">
+                <input type="search" name="s" id="keyword" placeholder="拉丁、特正文、全汉帜文或释义" autocomplete="off" autocapitalize="none" spellcheck="false">
+                <button type="submit">搜索</button>
+            </div>
+            <div class="special-characters" aria-label="插入特殊字符">
+                <button type="button" data-character="·" aria-label="专名号">·</button>
+                <button type="button" data-character="˙" aria-label="上点">˙</button>
+                <button type="button" data-character="í">í</button>
+                <button type="button" data-character="é">é</button>
+                <button type="button" data-character="á">á</button>
+                <button type="button" data-character="ó">ó</button>
+                <button type="button" data-character="ú">ú</button>
+                <button type="button" data-character="ý">ý</button>
+                <button type="button" data-character="ẃ">ẃ</button>
+            </div>
         </form>
     </div>
-    
-    </p>
-    <main>
+
+    <main id="dictionary-results">
     {0}
     </main>
     <script>
         document.getElementById("likForm").addEventListener("submit", function (e) {
             e.preventDefault();
             lik();
+        });
+        document.querySelector(".special-characters").addEventListener("click", function (e) {
+            const button = e.target.closest("button[data-character]");
+            if (!button) return;
+            const input = document.getElementById("keyword");
+            const start = input.selectionStart ?? input.value.length;
+            const end = input.selectionEnd ?? start;
+            const character = button.dataset.character;
+            input.setRangeText(character, start, end, "end");
+            input.focus();
+            input.dispatchEvent(new Event("input", { bubbles: true }));
         });
     </script>
 </body>

@@ -1,5 +1,6 @@
-import re
 import os
+import re
+from collections import defaultdict
 
 try:
     import yaml
@@ -69,6 +70,10 @@ for line in db:
     else:
         dic[i][match.group(1)] = [match.group(2)]
 
+missing_ps = [word['lx'][0] for word in dic if not word.get('ps')]
+if missing_ps:
+    raise ValueError('以下词条缺少 \\ps：' + '、'.join(missing_ps))
+
 #print(dic)
 if yaml is not None:
     with open(path + 'dic.yaml', 'w', encoding='utf-8') as g:
@@ -76,19 +81,19 @@ if yaml is not None:
 
 # 生成 html
 
-section = '''    <section id="{lat}">
+section = '''    <section id="{entry_id}" data-latin="{lat}">
         <div class="label">{lat}</div>
         <span class="search" data-fitenka="{fitenka_search}">{search}</span>
         <div class="card lab">
             <div class="ort">
-                <span class="pnst">{pnst}</span> /
+                <button class="audio-button" onclick="haf('{lat}')" aria-label="朗读 {lat}" title="朗读">🔊</button>
                 <span class="hnv1">{hnv1}</span> /
-                <span class="hnv3">{hnv3}</span>
-                <button onclick="haf('{lat}')">🔊</button>
+                <span class="hnv3">{hnv3}</span> /
+                <span class="pnst">{pnst}</span>
             </div>
             <table>
                 <tr>
-                    <td><span class="ftnk">{ftnk}</span></td>
+                    <td title="{fitenka_search}"><span class="ftnk">{ftnk}</span></td>
                     <td>
 {senses}
                     </td>
@@ -105,10 +110,11 @@ sense = '''                        <div class="sense">
                             <abbr title="{0}">{1}</abbr>{2} <em>{3}</em>
                         </div>
 '''
-ety = '            <div class="ety"><abbr title="词源">源</abbr>{0}</div>'
-ex = '            <div class="ex"><abbr title="用例">例</abbr>{0} {1}</div>'
-cfs = '            <div class="cf"><abbr title="参考">参</abbr>{0}</div>'
-cf0 = '<a href="#{0}" onclick="crom(\'{0}\')">{0}</a> '
+dn = '            <div class="dn"><abbr title="释义 Definition">释</abbr>{0}</div>'
+ety = '            <div class="ety"><abbr title="词源 Etymology">源</abbr>{0}</div>'
+ex = '            <div class="ex"><abbr title="用例 Example">例</abbr>{0} {1}</div>'
+cfs = '            <div class="cf"><abbr title="参考 Reference">参</abbr>{0}</div>'
+cf0 = '<a href="#{entry_id}" onclick="crom(\'{lat}\')">{lat}</a> '
 ps = {
     'hf': ['叹', '感叹词 Interjection'],
     'v': ['动', '动词 Verb'],
@@ -184,12 +190,22 @@ def genHnv3(lat):
         'u': '然',
         '\\.': '矣'
     }
-    for letter in sub:
-        lat = re.sub(letter, sub[letter], lat)
+    for letter, value in sub.items():
+        lat = re.sub(letter, value, lat)
     return lat
 
 sections = ''
+lx_seen = defaultdict(int)
+first_entry_ids = {}
+entry_ids = []
 for word in dic:
+    lat = word['lx'][0]
+    lx_seen[lat] += 1
+    entry_id = lat if lx_seen[lat] == 1 else f'{lat}--{lx_seen[lat]}'
+    entry_ids.append(entry_id)
+    first_entry_ids.setdefault(lat, entry_id)
+
+for word, entry_id in zip(dic, entry_ids):
     form = {
         'search': '',
         'fitenka_search': '',
@@ -197,16 +213,20 @@ for word in dic:
         'hnv1': '',
         'hnv3': '',
         'senses': '',
+        'dn': '',
         'eng': '',
         'ety': '',
         'ex': '',
         'cfs': '',
+        'entry_id': entry_id,
     }
     # 解析拉丁
-    form['search'] += (word['ph'][0] + ';')
-    form['lat'] = word['ph'][0]
+    form['search'] += (word['lx'][0] + ';')
+    form['lat'] = word['lx'][0]
     # 解析五元
     form['pnst'] = word['lx'][0]
+    if 'ph' in word:
+        form['pnst'] = word['ph'][0]
     # 解析特正
     if 'Ftnk' in word:
         form['search'] += ''.join(ftnk + ';' for ftnk in word['Ftnk'])
@@ -225,6 +245,8 @@ for word in dic:
         form['search'] += (word['gn'][i] + ';')
         ps1 = word['ps'][i][:-1]
         form['senses'] += sense.format(ps[ps1][1], ps[ps1][0], word['gn'][i], word['ge'][i])
+    if 'dn' in word:
+        form['senses'] += dn.format(word['dn'][0])
     # 解析词源
     if 'et' in word:
         form['ety'] = ety.format(word['et'][0])
@@ -239,7 +261,7 @@ for word in dic:
     if 'cf' in word:
         cf1 = ''
         for cf in word['cf']:
-            cf1 += cf0.format(cf)
+            cf1 += cf0.format(entry_id=first_entry_ids.get(cf, cf), lat=cf)
         form['cfs'] = cfs.format(cf1)
     sections += section.format(**form)
 
@@ -249,3 +271,53 @@ with open(path + 'template.html', 'r', -1, 'utf-8') as html:
 
 with open(path + 'index.html', 'w', -1, 'utf-8') as index:
     index.write(template.replace('{0}', sections))
+
+temp = '''
+                <tr>
+                    <td><code>{code}</code></td>
+                    <td>{snv}</td>
+                    <td>{han}</td>
+                    <td>{count}</td>
+                </tr>
+'''
+with open(dbpath, 'r', -1, 'utf-8') as f:
+    text = f.read()
+
+pat = r'\\nt 词源: ([A-Z]{3}([A-Z:]{4})?)|(新造)'
+alllangs = [x[0] if x[0] != '' else x[2] for x in re.findall(pat, text)]
+langs = list(set(alllangs))
+langs.sort()
+
+with open(path + 'zune.csv', 'r', -1, 'utf-8') as f:
+    zunes = [x.strip().split(',') for x in f]
+
+diff = list(set(langs) - {x[0] for x in zunes})
+
+if diff != []:
+    with open(path + 'zune.csv', 'a', -1, 'utf-8') as f:
+        f.write('\n,,'.join(diff))
+else:
+    dic = []
+    for zune in zunes:
+        if zune[0] == '新造':
+            dic.append({
+            'code': '-',
+            'snv': '-',
+            'han': '新造',
+            'count': alllangs.count(zune[0])
+            })
+        else:
+            dic.append({
+                'code': zune[0].lower(),
+                'snv': zune[1],
+                'han': f'<u>{zune[2]}</u>语',
+                'count': alllangs.count(zune[0])
+            })
+    data = ''
+    dic.sort(key=lambda x: x['count'], reverse=True)
+    for lang in dic:
+        data += temp.format_map(lang)
+    with open('template.html', 'r', -1, 'utf-8') as f:
+        template = f.read()
+    with open('about.html', 'w', -1, 'utf-8') as f:
+        f.write(re.sub(r'\{data\}', data, template))

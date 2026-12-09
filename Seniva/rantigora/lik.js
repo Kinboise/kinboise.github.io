@@ -11,7 +11,7 @@ async function lik() {
         conversion?.notation,
         conversion?.latin,
     ].filter(Boolean)))
-    const normalizedKeywords = searchKeywords.map(normalizeFuzzyLatin)
+    const normalizedKeywords = searchKeywords.map(normalizeFuzzyLatin).filter(Boolean)
     const list = document.querySelectorAll('main > section')
     let exactFound = false
 
@@ -21,7 +21,6 @@ async function lik() {
         if (!search) continue
         const word = search.textContent
         const words = word.split(';')
-        const normalizedWords = words.map(value => SenivaMorphology.normalizeWord(value))
         const fuzzyWords = words.map(normalizeFuzzyLatin)
         const sectionFitenka = extractFitenkaNotations(section)
         const exactFitenka = Boolean(conversion?.notation && sectionFitenka.some(value => (
@@ -31,7 +30,7 @@ async function lik() {
             fuzzyWords.some(value => value.includes(keyword))
         ))
         if (matches) {
-            if (exactFitenka || normalizedKeywords.some(keyword => normalizedWords.includes(keyword))) {
+            if (exactFitenka || normalizedKeywords.some(keyword => fuzzyWords.includes(keyword))) {
                 section.setAttribute('class', 'exact')
                 exactFound = true
             }
@@ -47,6 +46,7 @@ function normalizeFuzzyLatin(value) {
     return String(value || '')
         .normalize('NFD')
         .replace(/\p{M}/gu, '')
+        .replace(/˙/g, '')
         .toLocaleLowerCase('en-US')
 }
 
@@ -137,7 +137,7 @@ function getMorphologyEntries() {
             || section.id
         const senses = Array.from(section.querySelectorAll('.sense'))
         return {
-            key: section.id,
+            key: section.dataset.latin || section.id,
             label,
             // Hnv1/Hnv3 (including source "nt Han:" data) are Seniva
             // orthographies, not Chinese definitions. Only use actual senses.

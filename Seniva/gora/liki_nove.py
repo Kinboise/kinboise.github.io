@@ -12,7 +12,7 @@ path2 = str(Path(__file__).parent.parent)
 with open(f'{path2}\\rantigora\\dic.yaml', 'r', -1, 'utf-8') as f:
     dic = yaml.safe_load(f)
 
-words = [x['ph'][0] for x in dic]
+words = [x['lx'][0] for x in dic]
 print(len(words))
 newwords = []
 

@@ -309,6 +309,9 @@ for (const form of ['jevin', 'jegon', 'kotohon', 'jejezon', 'jenko']) {
 const lookupPage = { SenivaMorphology, window: { addEventListener() {} } }
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'lik.js'), 'utf8'), lookupPage)
 lookupPage.getMorphologyEntries = () => entries
+assert.equal(lookupPage.normalizeFuzzyLatin('˙akakija'), 'akakija')
+assert.equal(lookupPage.normalizeFuzzyLatin('˙ÁKAKIJA'), 'akakija')
+assert.equal(lookupPage.normalizeFuzzyLatin('˙'), '')
 for (const numeral of ['jeno', 'seben', 'revirekotohikofano', '-vi-']) {
     assert.equal(lookupPage.convertFitenkaSearch(numeral, realFitenkaMap), null, numeral)
 }
