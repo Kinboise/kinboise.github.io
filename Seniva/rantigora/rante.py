@@ -158,27 +158,56 @@ def genFtnk(lat):
     return res
 
 def genHnv1(lat):
-    # rub = {
-    #     'i': '<ruby style="ruby-position:over">$1<rt>⟋</rt></ruby>',
-    #     'e': '<ruby style="ruby-position:under">$1<rt>⟍</rt></ruby>',
-    #     'a': '<ruby style="ruby-position:under">$1<rt>—</rt></ruby>',
-    #     'o': '<ruby style="ruby-position:under">$1<rt>⟋</rt></ruby>',
-    #     'u': '<ruby style="ruby-position:over">$1<rt>⟍</rt></ruby>',
-    #     '\\.': '<ruby style="ruby-position:under">$1<rt>・</rt></ruby>',
-    # }
-    # fene = {
-    #     'I': '<sup>⟋</sup>',
-    #     'E': '<sub>⟍</sub>',
-    #     'A': '<sub>—</sub>',
-    #     'O': '<sub>⟋</sub>',
-    #     'U': '<sup>⟍</sup>',
-    #     '，': ' | ',
-    #     '。': ' ‖ '
-    # }
-    # for letter in rub:
-    #     lat = re.sub(letter, rub[letter], lat)
-    # for letter in fene:
-    #     lat = re.sub(letter, fene[letter], lat)
+    rub = {
+        'i': ('over', '⟋'),
+        'e': ('under', '⟍'),
+        'a': ('under', '—'),
+        'o': ('under', '⟋'),
+        'u': ('over', '⟍'),
+        '.': ('under', '・'),
+    }
+    fene = {
+        'I': '<sup>⟋</sup>',
+        'E': '<sub>⟍</sub>',
+        'A': '<sub>—</sub>',
+        'O': '<sub>⟋</sub>',
+        'U': '<sup>⟍</sup>',
+        '，': ' | ',
+        '。': ' ‖ ',
+    }
+
+    # Mark suffix letters before inserting markup, matching the former
+    # browser-side lat_rub() order without reparsing generated HTML.
+    marker = '\u200c'
+    for letter in rub:
+        lat = lat.replace(letter, letter + marker)
+    for letter, value in fene.items():
+        lat = lat.replace(letter, value)
+    for letter, (position, sign) in rub.items():
+        pattern = re.compile(r'(.)' + re.escape(letter + marker), re.DOTALL)
+        lat = pattern.sub(
+            lambda match: (
+                f'<ruby style="ruby-position:{position}">'
+                f'{match.group(1)}<rt>{sign}</rt></ruby>'
+            ),
+            lat,
+        )
+
+    lat = re.sub(
+        r'所([^<])',
+        r'<ruby style="ruby-position:over">\1<rt>|</rt></ruby>',
+        lat,
+    )
+    lat = re.sub(
+        r'所<ruby style="ruby-position:over">(.)<rt>(.)</rt></ruby>',
+        r'<ruby style="ruby-position:over">\1<rt>|\2</rt></ruby>',
+        lat,
+    )
+    lat = re.sub(
+        r'所(<ruby style="ruby-position:under">.<rt>.</rt></ruby>)',
+        r'<ruby style="ruby-position:over">\1<rt>|</rt></ruby>',
+        lat,
+    )
     return lat
 
 def genHnv3(lat):
