@@ -13,7 +13,10 @@
         o: 'u',
         u: 'i',
     }
-    const WHOLE_COMPOUND_SEGMENT_BONUS = 180
+    // An attested whole component must outrank a decomposition of the same
+    // span. The detailed decomposition is still retained as a secondary
+    // analysis by rankFinalCandidates().
+    const WHOLE_COMPOUND_SEGMENT_BONUS = 400
     const MAX_STEM_DEPTH = 5
     const STEM_CANDIDATE_LIMIT = 12
     const HANIVAKO_GRAMMAR = {
@@ -61,6 +64,7 @@
         ni: ['distributive', '分配副词', 'distributive adverb'],
     }
     const BINARY_NUMERAL_OPERATORS = new Set(['ja', 'hi', 'go', 'se', 'la'])
+    const GENERAL_N_NON_NOUN_BASES = new Set(['gi', 'ge', 'ga', 'gu'])
 
     function normalizeWord(value) {
         return String(value || '')
@@ -103,7 +107,10 @@
         for (const rawEntry of entries || []) {
             const entry = normalizeEntry(rawEntry)
             if (entry.key && !index.has(entry.key)) {
+                entry.homographs = []
                 index.set(entry.key, entry)
+            } else if (entry.key) {
+                index.get(entry.key).homographs.push(entry)
             }
         }
         const singleConsonants = new Set([...index.keys()].filter(key => /^[a-z]$/i.test(key)))
@@ -118,7 +125,9 @@
 
     function hasPartOfSpeech(entry, englishName) {
         const needle = englishName.toLocaleLowerCase('en-US')
-        return entry && entry.pos.some(value => value.toLocaleLowerCase('en-US').includes(needle))
+        return Boolean(entry && entry.pos.some(value => (
+            value.toLocaleLowerCase('en-US').split(/[^a-z]+/).includes(needle)
+        )))
     }
 
     function nounStemHanivako(entry) {
@@ -132,6 +141,9 @@
         let result = String(value || '')
             .trim()
             .replace(/’/g, "'")
+            // Dictionary affix spellings may use a dotted circle only as a
+            // visual attachment placeholder. It is not a Fitenka unit.
+            .replace(/◌/g, '')
             .replace(/\s+/g, '')
         if (!result) return ''
         // · and ˙ are always standalone Fitenka characters.  Canonicalize
@@ -308,6 +320,7 @@
     }
 
     function entryComponent(entry, role, display) {
+        const fitenka = componentFitenka(entry, role)
         return {
             type: 'entry',
             role,
@@ -315,10 +328,22 @@
             display: display || entry.label,
             glossZh: entry.glossZh,
             glossEn: entry.glossEn,
+            pos: entry.pos,
             hanivako: role === 'noun-stem' ? nounStemHanivako(entry) : entry.hanivako,
-            fitenka: componentFitenka(entry, role),
+            fitenka,
+            fitenkaVariants: role === 'noun-stem'
+                ? [fitenka]
+                : (entry.fitenka?.length ? entry.fitenka : [fitenka]).filter(Boolean),
             restrictedEndingBase: Boolean(entry.restrictedEndingBase),
         }
+    }
+
+    function candidateEndsWithPartOfSpeech(candidate, englishName) {
+        const last = candidate.components?.at(-1)
+        const needle = englishName.toLocaleLowerCase('en-US')
+        return Boolean(last?.pos?.some(value => (
+            value.toLocaleLowerCase('en-US').split(/[^a-z]+/).includes(needle)
+        )))
     }
 
     function grammarComponent(display, role, lookup, glossZh, glossEn) {
@@ -339,7 +364,15 @@
         const components = candidate.components || []
         for (let index = 0; index < components.length; index += 1) {
             const component = components[index]
-            if (component.role === 'hyphen') continue
+            if (component.role === 'hyphen') {
+                result += '-'
+                continue
+            }
+            if (component.role === 'simulfix') {
+                if (!result) return ''
+                result = `所${result}`
+                continue
+            }
             let value = component.hanivako || HANIVAKO_GRAMMAR[component.lookup]
             if (!value) return ''
             const nextComponent = components[index + 1]
@@ -356,13 +389,17 @@
         return `${cleaned}${addition}`
     }
 
-    function candidateFitenka(candidate, lexicon, word) {
+    function candidateFitenka(candidate, lexicon, word, variantIndex = 0) {
         let result = ''
         let pendingPrefixes = ''
         const components = candidate.components || []
 
         for (const component of components) {
-            const value = component.fitenka || FITENKA_GRAMMAR[component.lookup] || ''
+            const value = component.fitenkaVariants?.[variantIndex]
+                || component.fitenkaVariants?.[0]
+                || component.fitenka
+                || FITENKA_GRAMMAR[component.lookup]
+                || ''
             if (component.role === 'hyphen') {
                 result += '-'
                 continue
@@ -381,15 +418,46 @@
                 result = appendToLastFitenkaUnit(result, value)
                 continue
             }
+            if (component.role === 'numeral-ending' && value.startsWith('`')) {
+                // Consonantal numeral suffixes such as -n are attached to the
+                // preceding unit.  Their Fitenka form is `n, not an
+                // independent _`n unit.
+                if (!result) return ''
+                result = appendToLastFitenkaUnit(result, value)
+                continue
+            }
+            if (component.role === 'numeral-compound-root') {
+                if (!value) return ''
+                const cleaned = stripFitenkaNoVowel(result)
+                result = cleaned ? `${cleaned}_${value}_` : `${value}_`
+                continue
+            }
+            if (component.role === 'numeral-root'
+                || component.role === 'numeral-operator'
+                || component.role === 'numeral-ending') {
+                if (!value) return ''
+                const cleaned = stripFitenkaNoVowel(result)
+                result = cleaned ? `${cleaned}_${value}` : value
+                continue
+            }
             if (component.role === 'noun-ending'
                 || component.role === 'adverb-ending'
                 || component.role === 'gerund-ending') {
                 if (!value) return ''
-                if (component.lookup === '-e') continue
+                if (component.lookup === '-e') {
+                    // -e is normally unwritten, but it still supplies a
+                    // vowel: remove a root's explicit no-vowel marker.
+                    result = stripFitenkaNoVowel(result)
+                    continue
+                }
                 if ((component.lookup === '-a' || component.lookup === '-o')
                     && word
                     && lexicon
+                    && lexicon.has(word)
                     && !lexicon.has(`${word.slice(0, -1)}e`)) {
+                    // An attested -a/-o-only dictionary form may omit its
+                    // vowel. Never infer this omission for an unattested word.
+                    result = stripFitenkaNoVowel(result)
                     continue
                 }
                 result = appendToLastFitenkaUnit(result, value)
@@ -440,7 +508,10 @@
     function bestCandidates(candidates, limit) {
         const seen = new Set()
         return candidates
-            .sort((left, right) => right.score - left.score)
+            .sort((left, right) => (
+                left.components.length - right.components.length
+                || right.score - left.score
+            ))
             .filter(candidate => {
                 if (hasRestrictedSingleLetterCombination(candidate)) return false
                 const signature = candidateSignature(candidate)
@@ -455,6 +526,12 @@
         return candidate.kind === 'root'
             && candidate.surface === form
             && candidate.components.length === 1
+    }
+
+    function wholeCompoundSegmentBonus(candidate, form) {
+        return isWholeStemCandidate(candidate, form)
+            ? WHOLE_COMPOUND_SEGMENT_BONUS
+            : 0
     }
 
     function consumesWholeStem(candidate, form) {
@@ -553,6 +630,37 @@
             })
         }
 
+        const imperfective = replaceLastVowel(form)
+        const perfectiveBase = imperfective && lexicon.get(imperfective.base)
+        if (!exact
+            && !(nounStems.get(form) || []).length
+            && perfectiveBase
+            && hasPartOfSpeech(perfectiveBase, 'Verb')) {
+            candidates.push({
+                kind: 'imperfective-stem',
+                surface: form,
+                score: 48,
+                components: [
+                    entryComponent(perfectiveBase, 'base'),
+                    grammarComponent(
+                        `${imperfective.from}→${imperfective.to}`,
+                        'simulfix',
+                        null,
+                        '元音循环变换（未完成体）',
+                        'cyclic vowel shift (imperfective)',
+                    ),
+                ],
+                notesZh: [
+                    `把 ${perfectiveBase.label} 最后一个元音 ${imperfective.from} `
+                        + `循环变为 ${imperfective.to}，构成未完成体。`,
+                ],
+                summaryZh: `${perfectiveBase.glossZh.join('、')}（未完成体）`,
+                summaryEn: perfectiveBase.glossEn.length
+                    ? `${perfectiveBase.glossEn.join('; ')} (imperfective)`
+                    : '',
+            })
+        }
+
         for (const noun of nounStems.get(form) || []) {
             const nounEnding = noun.key.slice(-1)
             const cognateVerb = cognateVerbForStem(form, lexicon)
@@ -583,6 +691,7 @@
                 4,
             )
             for (const base of stemVariants) {
+                if (candidateEndsWithPartOfSpeech(base, 'Pronoun')) continue
                 candidates.push({
                     kind: 'noun-ending',
                     score: base.score + 25,
@@ -632,10 +741,97 @@
             }
         }
 
+        // A numeral root may directly modify another root without the normal
+        // compound linker -i-. Fitenka keeps it as an independent full-
+        // syllable unit (CA_bj), rather than turning it into an affix.
+        for (const numeralKey of Object.keys(NUMERAL_DIGITS)) {
+            if (!form.startsWith(numeralKey) || form.length <= numeralKey.length + 1) continue
+            const firstNumeralEntry = lexicon.get(numeralKey)
+            const numeralEntry = [firstNumeralEntry, ...(firstNumeralEntry?.homographs || [])]
+                .find(entry => hasPartOfSpeech(entry, 'Numeral'))
+            if (!numeralEntry) continue
+            const rest = form.slice(numeralKey.length)
+            for (const base of candidateVariants(
+                analyzeStem(rest, context, depth + 1, nextTrail),
+                rest,
+                4,
+            )) {
+                const numeralComponent = {
+                    ...entryComponent(numeralEntry, 'numeral-compound-root'),
+                    fitenka: numeralEntry.fitenka.at(-1),
+                    fitenkaVariants: [numeralEntry.fitenka.at(-1)].filter(Boolean),
+                }
+                candidates.push({
+                    kind: 'numeral-compound',
+                    score: base.score + 65
+                        + wholeCompoundSegmentBonus(base, rest),
+                    components: [numeralComponent, ...base.components],
+                    notesZh: unique([
+                        ...base.notesZh,
+                        '数词作复合词前项。',
+                    ]),
+                    summaryZh: `${numeralEntry.glossZh.join('、')} + ${base.summaryZh}`,
+                    summaryEn: [numeralEntry.glossEn.join('; '), base.summaryEn]
+                        .filter(Boolean).join(' + '),
+                })
+            }
+        }
+
+        // Pronouns may directly modify another root. Their case vowel remains
+        // visible in both Latin and Fitenka; Hanivako omits the case marker:
+        // se + kefe -> se`kf / 己信.
+        for (const [pronounKey, firstEntry] of lexicon) {
+            if (pronounKey.includes('-')
+                || !/^[a-z]+[ieau]$/.test(pronounKey)
+                || !form.startsWith(pronounKey)
+                || form.length <= pronounKey.length + 1) continue
+            const pronoun = [firstEntry, ...(firstEntry.homographs || [])]
+                .find(entry => hasPartOfSpeech(entry, 'Pronoun'))
+            if (!pronoun) continue
+            const rest = form.slice(pronounKey.length)
+            for (const base of candidateVariants(
+                analyzeStem(rest, context, depth + 1, nextTrail),
+                rest,
+                4,
+            )) {
+                const pronounComponent = {
+                    ...entryComponent(pronoun, 'pronoun-compound-prefix'),
+                    fitenka: `${pronounKey}\``,
+                    fitenkaVariants: [`${pronounKey}\``],
+                    hanivako: pronoun.hanivako
+                        .replace(/^[以致属于]/, '')
+                        .replace(/[之兮也然]$/, ''),
+                }
+                candidates.push({
+                    kind: 'pronoun-compound',
+                    score: base.score + 65
+                        + wholeCompoundSegmentBonus(base, rest),
+                    components: [pronounComponent, ...base.components],
+                    notesZh: unique([
+                        ...base.notesZh,
+                        '代词作复合词前项。',
+                    ]),
+                    summaryZh: `${pronoun.glossZh.join('、')} + ${base.summaryZh}`,
+                    summaryEn: [pronoun.glossEn.join('; '), base.summaryEn]
+                        .filter(Boolean).join(' + '),
+                })
+            }
+        }
+
         for (let index = 1; index < form.length - 1; index += 1) {
             if (form[index] !== 'i') continue
             const leftForm = form.slice(0, index)
             const rightForm = form.slice(index + 1)
+            // Numeral roots can only be the first member of a compound. They
+            // never occur as its final root.
+            if (Object.hasOwn(NUMERAL_DIGITS, rightForm)) continue
+            const leftEntry = lexicon.get(leftForm)
+            const rightEntry = lexicon.get(rightForm)
+            const leftIsPronoun = [leftEntry, ...(leftEntry?.homographs || [])]
+                .some(entry => hasPartOfSpeech(entry, 'Pronoun'))
+            const rightIsPronoun = [rightEntry, ...(rightEntry?.homographs || [])]
+                .some(entry => hasPartOfSpeech(entry, 'Pronoun'))
+            if (leftIsPronoun || rightIsPronoun) continue
             const leftCandidates = candidateVariants(
                 analyzeStem(leftForm, context, depth + 1, nextTrail),
                 leftForm,
@@ -680,8 +876,8 @@
                     candidates.push({
                         kind: 'compound',
                         score: left.score + right.score + 55
-                            + (wholeLeft ? WHOLE_COMPOUND_SEGMENT_BONUS : 0)
-                            + (wholeRight ? WHOLE_COMPOUND_SEGMENT_BONUS : 0),
+                            + wholeCompoundSegmentBonus(left, leftForm)
+                            + wholeCompoundSegmentBonus(right, rightForm),
                         components: [...leftComponents, linkerComponent, ...right.components],
                         notesZh,
                         summaryZh: `与“${left.summaryZh}”有关的“${right.summaryZh}”`,
@@ -815,14 +1011,46 @@
     }
 
     function analyzeNumeral(rawForm, lexicon) {
+        function numeralEntry(key, role, fallbackZh, fallbackEn) {
+            const firstEntry = lexicon?.get(key)
+            if (!firstEntry) return grammarComponent(key, role, key, fallbackZh, fallbackEn)
+            const alternatives = [firstEntry, ...(firstEntry.homographs || [])]
+            if (role === 'numeral-root') {
+                const entry = alternatives.find(candidate => hasPartOfSpeech(candidate, 'Numeral'))
+                    || firstEntry
+                return entryComponent(entry, role, entry.label)
+            }
+            if (role !== 'numeral-ending') return entryComponent(firstEntry, role, firstEntry.label)
+
+            const numeralEntries = alternatives.filter(candidate => candidate.glossZh.some((gloss, index) => (
+                /数词/.test(gloss) || /numeral/i.test(candidate.glossEn[index] || '')
+            )))
+            const entry = numeralEntries[0] || firstEntry
+
+            const indexes = entry.glossZh.flatMap((gloss, index) => (
+                /数词/.test(gloss) || /numeral/i.test(entry.glossEn[index] || '') ? [index] : []
+            ))
+            const selected = indexes.length ? {
+                ...entry,
+                glossZh: indexes.map(index => entry.glossZh[index]).filter(Boolean),
+                glossEn: indexes.map(index => entry.glossEn[index]).filter(Boolean),
+            } : entry
+            // Homographic suffix entries may provide coordinated Fitenka
+            // spellings. For -n, N belongs to the one-letter numeral system
+            // and `n to the full-syllable system.
+            selected.fitenka = unique((numeralEntries.length ? numeralEntries : [entry])
+                .flatMap(candidate => candidate.fitenka || []))
+            return entryComponent(selected, role, selected.label)
+        }
+
         const form = normalizeWord(rawForm)
         const operatorRoot = form.startsWith('-') && form.endsWith('-') ? form.slice(1, -1) : ''
         if (Object.hasOwn(NUMERAL_OPERATORS, operatorRoot)) {
             const [expression, zh, en] = NUMERAL_OPERATORS[operatorRoot]
-            const lookup = lexicon?.has(operatorRoot) ? operatorRoot : null
+            const component = numeralEntry(operatorRoot, 'numeral-operator', zh, en)
             return {
                 kind: 'numeral', score: 1000,
-                components: [grammarComponent(form, 'numeral-operator', lookup, zh, en)],
+                components: [component],
                 numeral: { usage: 'operator', expression, value: null },
                 summaryZh: `${zh} ${expression}`,
                 summaryEn: `${en} ${expression}`,
@@ -838,14 +1066,23 @@
         const [usage, meaningZh, meaningEn] = markedStem
             ? ['stem', '数词词干', 'numeral stem'] : NUMERAL_ENDINGS[ending]
         const components = roots.map(root => {
-            const lookup = lexicon?.has(root) ? root : null
             const operator = NUMERAL_OPERATORS[root]
-            if (operator) return grammarComponent(root, 'numeral-operator', lookup, operator[1], operator[2])
+            if (operator) return numeralEntry(root, 'numeral-operator', operator[1], operator[2])
             const digit = NUMERAL_DIGITS[root]
-            return grammarComponent(root, 'root', lookup, digit === '?' ? '某数' : digit, digit === '?' ? 'some' : digit)
+            return numeralEntry(
+                root,
+                'numeral-root',
+                digit === '?' ? '某数' : digit,
+                digit === '?' ? 'some' : digit,
+            )
         })
+        let numeralMeaningZh = meaningZh
+        let numeralMeaningEn = meaningEn
         if (ending) {
-            components.push(grammarComponent(`-${ending}`, 'numeral-ending', null, meaningZh, meaningEn))
+            const endingComponent = numeralEntry(`-${ending}`, 'numeral-ending', meaningZh, meaningEn)
+            components.push(endingComponent)
+            numeralMeaningZh = endingComponent.glossZh.join('、') || meaningZh
+            numeralMeaningEn = endingComponent.glossEn.join('; ') || meaningEn
         }
         const displayZh = value ?? (/^\d+\?$/.test(expression) ? `${expression.slice(0, -1)}0多` : expression)
         const notesZh = []
@@ -857,8 +1094,8 @@
             components,
             numeral: { usage, expression, value },
             notesZh,
-            summaryZh: usage === 'number-name' ? `${displayZh}号（编号或数字名称）` : `${meaningZh} ${displayZh}`,
-            summaryEn: `${meaningEn}: ${value ?? expression}`,
+            summaryZh: usage === 'number-name' ? `${displayZh}号（${numeralMeaningZh}）` : `${numeralMeaningZh} ${displayZh}`,
+            summaryEn: `${numeralMeaningEn}: ${value ?? expression}`,
         }
     }
 
@@ -1375,6 +1612,60 @@
         }
     }
 
+    function decodeFitenkaNumeral(notation, lexicon, properNoun) {
+        const allEntries = [...lexicon.values()].flatMap(entry => [entry, ...(entry.homographs || [])])
+        const numeralKeys = [...Object.keys(NUMERAL_DIGITS), ...Object.keys(NUMERAL_OPERATORS)]
+        const unitToKey = new Map()
+        for (const key of numeralKeys) {
+            for (const entry of allEntries.filter(candidate => candidate.key === key)) {
+                for (const value of entry.fitenka || []) {
+                    const unit = normalizeFitenka(value)
+                    if (unit && !unit.includes('_') && !unit.includes('-')) unitToKey.set(unit, key)
+                }
+            }
+        }
+
+        let stemNotation = notation
+        let ending = ''
+        if (stemNotation.endsWith('_N')) {
+            stemNotation = stemNotation.slice(0, -2)
+            ending = 'n'
+        } else if (stemNotation.endsWith('`n')) {
+            stemNotation = stemNotation.slice(0, -2)
+            ending = 'n'
+        } else {
+            const units = stemNotation.split('_').filter(Boolean)
+            const last = units.at(-1) || ''
+            for (const candidateEnding of ['ne', 'no', 'na', 'ni']) {
+                const suffixEntries = allEntries.filter(entry => entry.key === `-${candidateEnding}`)
+                if (!suffixEntries.some(entry => entry.fitenka.includes(last))) continue
+                units.pop()
+                stemNotation = units.join('_')
+                ending = candidateEnding
+                break
+            }
+        }
+        if (!ending || !stemNotation) return null
+
+        const roots = stemNotation.split('_').filter(Boolean).map(unit => unitToKey.get(unit))
+        if (!roots.length || roots.some(root => !root)) return null
+        const latin = `${roots.join('')}${ending}`
+        const numeral = analyzeNumeral(latin, lexicon)
+        if (!numeral) return null
+        const markedNotation = properNoun ? `·_${notation}` : notation
+        return {
+            input: markedNotation,
+            notation: markedNotation,
+            latin: markProperLatin(latin, properNoun),
+            exact: Boolean(lexicon.get(latin)),
+            candidate: {
+                ...numeral,
+                fitenka: markedNotation,
+                fitenkaVariants: [markedNotation],
+            },
+        }
+    }
+
     function fromFitenka(rawValue, entries) {
         const markedInput = normalizeFitenka(rawValue)
         if (!markedInput) return null
@@ -1393,6 +1684,9 @@
                 exact: true,
             }
         }
+
+        const numeralResult = decodeFitenkaNumeral(input, lexicon, properNoun)
+        if (numeralResult) return numeralResult
 
         const adjacentUnits = input.split('_').filter(Boolean)
         const unclearBoundary = adjacentUnits.length > 1
@@ -1576,7 +1870,7 @@
             const possibleBases = [stem, `${stem}e`, `${stem}a`, `${stem}o`]
             for (const baseForm of unique(possibleBases)) {
                 const base = lexicon.get(baseForm)
-                if (!base) continue
+                if (!base || hasPartOfSpeech(base, 'Pronoun')) continue
                 candidates.push({
                     kind: 'prepositional',
                     score: 108,
@@ -1600,7 +1894,7 @@
             }
             for (const baseForm of unique(possibleBases)) {
                 const base = lexicon.get(baseForm)
-                if (!base) continue
+                if (!base || hasPartOfSpeech(base, 'Pronoun')) continue
                 const changedEnding = baseForm.length === normalized.length
                 candidates.push({
                     kind: 'adverb',
@@ -1622,18 +1916,24 @@
 
         if (last === 'n' && normalized.length > 2) {
             const base = lexicon.get(normalized.slice(0, -1))
-            if (base && hasPartOfSpeech(base, 'Noun')) {
+            const generalizable = base && (
+                hasPartOfSpeech(base, 'Noun') || GENERAL_N_NON_NOUN_BASES.has(base.key)
+            )
+            if (generalizable) {
+                const exceptionalPronoun = GENERAL_N_NON_NOUN_BASES.has(base.key)
+                const baseTypeZh = exceptionalPronoun ? '代词' : '名词'
+                const baseTypeEn = exceptionalPronoun ? 'pronoun' : 'noun'
                 candidates.push({
-                    kind: 'general-noun',
+                    kind: 'general-reference',
                     score: 105,
                     components: [
                         entryComponent(base, 'base'),
                         endingComponent(lexicon, 'n', 'general-ending', '一般名词标志', 'general noun ending'),
                     ],
-                    notesZh: [`在 ${base.label} 后加 -n，由特指名词变为一般名词。`],
+                    notesZh: [`在${baseTypeZh} ${base.label} 后加 -n，表示泛指。`],
                     summaryZh: `${base.glossZh.join('、')}（一般）`,
                     summaryEn: base.glossEn.length
-                        ? `${base.glossEn.join('; ')} (general noun)`
+                        ? `${base.glossEn.join('; ')} (general ${baseTypeEn})`
                         : '',
                 })
             }
@@ -1653,6 +1953,41 @@
                     summaryZh: `${base.glossZh.join('、')}（动名词）`,
                     summaryEn: base.glossEn.length
                         ? `${base.glossEn.join('; ')} (gerund)`
+                        : '',
+                })
+            }
+
+            const imperfectiveStem = normalized.slice(0, -1)
+            const gerundAspect = replaceLastVowel(imperfectiveStem)
+            const imperfectiveBase = gerundAspect && lexicon.get(gerundAspect.base)
+            if (imperfectiveBase && hasPartOfSpeech(imperfectiveBase, 'Verb')) {
+                candidates.push({
+                    kind: 'imperfective-gerund',
+                    score: 118,
+                    components: [
+                        entryComponent(imperfectiveBase, 'base'),
+                        grammarComponent(
+                            `${gerundAspect.from}→${gerundAspect.to}`,
+                            'simulfix',
+                            null,
+                            '元音循环变换（未完成体）',
+                            'cyclic vowel shift (imperfective)',
+                        ),
+                        endingComponent(
+                            lexicon,
+                            'i',
+                            'gerund-ending',
+                            '动名词词尾',
+                            'gerund ending',
+                        ),
+                    ],
+                    notesZh: [
+                        `先把 ${imperfectiveBase.label} 最后一个元音 ${gerundAspect.from} `
+                            + `循环变为 ${gerundAspect.to}，再加 -i，构成未完成体动名词。`,
+                    ],
+                    summaryZh: `${imperfectiveBase.glossZh.join('、')}（未完成体动名词）`,
+                    summaryEn: imperfectiveBase.glossEn.length
+                        ? `${imperfectiveBase.glossEn.join('; ')} (imperfective gerund)`
                         : '',
                 })
             }
@@ -1687,6 +2022,9 @@
         result.candidates = rankFinalCandidates(candidates, 3).map(candidate => {
             const hanivako = candidateHanivako(candidate)
             const fitenka = candidateFitenka(candidate, lexicon, normalized)
+            const fitenkaVariants = candidate.kind === 'numeral'
+                ? unique([0, 1].map(index => candidateFitenka(candidate, lexicon, normalized, index)))
+                : (fitenka ? [fitenka] : [])
             return {
                 ...candidate,
                 hanivako: properNoun && hanivako && !hanivako.startsWith('・')
@@ -1695,6 +2033,9 @@
                 fitenka: properNoun && fitenka && !fitenka.startsWith('·')
                     ? `·_${fitenka}`
                     : fitenka,
+                fitenkaVariants: fitenkaVariants.map(value => (
+                    properNoun && value && !value.startsWith('·') ? `·_${value}` : value
+                )),
             }
         })
         return result

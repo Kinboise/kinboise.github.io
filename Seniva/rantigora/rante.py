@@ -1,5 +1,6 @@
 import os
 import re
+import html
 from collections import defaultdict
 
 try:
@@ -83,7 +84,7 @@ if yaml is not None:
 
 section = '''    <section id="{entry_id}" data-latin="{lat}">
         <div class="label">{lat}</div>
-        <span class="search" data-fitenka="{fitenka_search}">{search}</span>
+        <span class="search" data-fitenka="{fitenka_search}" data-variants="{variant_search}">{search}</span>
         <div class="card lab">
             <div class="ort">
                 <button class="audio-button" onclick="haf('{lat}')" aria-label="朗读 {lat}" title="朗读 Read">🔊</button>
@@ -100,6 +101,7 @@ section = '''    <section id="{entry_id}" data-latin="{lat}">
                 </tr>
             </table>
 {ety}
+{variants}
 {ex}
 {cfs}
         </div>
@@ -112,6 +114,7 @@ sense = '''                        <div class="sense">
 '''
 dn = '            <div class="dn"><abbr title="释义 Definition">释</abbr>{0}</div>'
 ety = '            <div class="ety"><abbr title="词源 Etymology">源</abbr>{0}</div>'
+variants = '            <div class="va"><abbr title="旧词形/变体 Obsolete/Variant">旧</abbr>{0}</div>'
 ex = '            <div class="ex"><abbr title="用例 Example">例</abbr>{0} {1}</div>'
 cfs = '            <div class="cf"><abbr title="参考 Reference">参</abbr>{0}</div>'
 cf0 = '<a href="#{entry_id}" onclick="crom(\'{lat}\')">{lat}</a> '
@@ -251,6 +254,8 @@ for word, entry_id in zip(dic, entry_ids):
         'dn': '',
         'eng': '',
         'ety': '',
+        'variants': '',
+        'variant_search': '',
         'ex': '',
         'cfs': '',
         'entry_id': entry_id,
@@ -258,6 +263,17 @@ for word, entry_id in zip(dic, entry_ids):
     # 解析拉丁
     form['search'] += (word['lx'][0] + ';')
     form['lat'] = word['lx'][0]
+    # 旧词形或不推荐词形只作为显示内容和搜索别名。括号中的
+    # “停用”等说明保留显示，但不属于实际检索词形。
+    if 'va' in word:
+        variant_aliases = []
+        for value in word['va']:
+            alias = re.sub(r'\s*[（(][^）)]*[）)]\s*$', '', value).strip()
+            if alias:
+                variant_aliases.append(alias)
+        form['variants'] = variants.format('、'.join(html.escape(value) for value in word['va']))
+        form['variant_search'] = html.escape(';'.join(variant_aliases), quote=True)
+        form['search'] += ''.join(alias + ';' for alias in variant_aliases)
     # 解析五元
     form['pnst'] = word['lx'][0]
     if 'ph' in word:
@@ -277,10 +293,16 @@ for word, entry_id in zip(dic, entry_ids):
         form['search'] += (word['Hnv3'][0] + ';')
         form['hnv3'] = genHnv3(word['Hnv3'][0])
     # 解析释义
-    for i in range(len(word['ps'])):
-        form['search'] += (word['gn'][i] + ';')
-        ps1 = word['ps'][i][:-1]
-        form['senses'] += sense.format(ps[ps1][1], ps[ps1][0], word['gn'][i], word['ge'][i])
+    sense_count = max(len(word.get('gn', [])), len(word.get('ge', [])))
+    for i in range(sense_count):
+        # Lexique Pro may give one part-of-speech field followed by several
+        # numbered senses. Reuse the last declared POS for later senses.
+        raw_pos = word['ps'][min(i, len(word['ps']) - 1)]
+        ps1 = raw_pos[:-1]
+        chinese = word.get('gn', [''])[i] if i < len(word.get('gn', [])) else ''
+        english = word.get('ge', [''])[i] if i < len(word.get('ge', [])) else ''
+        form['search'] += chinese + ';'
+        form['senses'] += sense.format(ps[ps1][1], ps[ps1][0], chinese, english)
     if 'dn' in word:
         form['senses'] += dn.format(word['dn'][0])
     # 解析词源

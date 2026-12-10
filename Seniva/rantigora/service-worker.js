@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'rantigora-v7'
+const CACHE_VERSION = 'rantigora-v32'
 const APP_SHELL = [
     './',
     './index.html',

@@ -371,6 +371,7 @@ button.morph-token {
     width: auto;
     font-size: 1.7em;
     line-height: 1;
+    letter-spacing: normal;
 }
 
 .morph-fitenka-missing {

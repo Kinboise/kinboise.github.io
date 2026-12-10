@@ -14,6 +14,8 @@ async function lik() {
     const normalizedKeywords = searchKeywords.map(normalizeFuzzyLatin).filter(Boolean)
     const list = document.querySelectorAll('main > section')
     let exactFound = false
+    let variantFound = false
+    const normalizedRequested = normalizeFuzzyLatin(requestedKeyword)
 
     for (const section of list) {
         section.removeAttribute('class')
@@ -22,6 +24,9 @@ async function lik() {
         const word = search.textContent
         const words = word.split(';')
         const fuzzyWords = words.map(normalizeFuzzyLatin)
+        const variants = (search.dataset.variants || '')
+            .split(';').map(normalizeFuzzyLatin).filter(Boolean)
+        const exactVariant = Boolean(normalizedRequested && variants.includes(normalizedRequested))
         const sectionFitenka = extractFitenkaNotations(section)
         const exactFitenka = Boolean(conversion?.notation && sectionFitenka.some(value => (
             SenivaMorphology.normalizeFitenka(value) === conversion.notation
@@ -30,16 +35,18 @@ async function lik() {
             fuzzyWords.some(value => value.includes(keyword))
         ))
         if (matches) {
-            if (exactFitenka || normalizedKeywords.some(keyword => fuzzyWords.includes(keyword))) {
+            if (exactFitenka || exactVariant
+                || normalizedKeywords.some(keyword => fuzzyWords.includes(keyword))) {
                 section.setAttribute('class', 'exact')
                 exactFound = true
+                if (exactVariant) variantFound = true
             }
         } else {
             section.setAttribute('class', 'hidden')
         }
     }
 
-    renderMorphologyAnalysis(requestedKeyword, exactFound, conversion, fitenkaMaps)
+    renderMorphologyAnalysis(requestedKeyword, exactFound, conversion, fitenkaMaps, variantFound)
 }
 
 function normalizeFuzzyLatin(value) {
@@ -95,10 +102,11 @@ function convertFitenkaSearch(keyword, maps) {
     let notation = SenivaMorphology.fitenkaGlyphsToNotation(keyword, maps.glyphToToken)
     let source = 'glyph'
     if (!notation) {
-        const latinExact = entries.some(entry => (
-            SenivaMorphology.normalizeWord(entry.key) === SenivaMorphology.normalizeWord(keyword)
-        ))
-        if (latinExact || SenivaMorphology.analyzeNumeral(keyword)
+        const latinAnalysis = SenivaMorphology.analyze(keyword, entries)
+        const capitalizedLatin = /^[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿĀ-ž'’.-]*$/u.test(keyword)
+        if ((latinAnalysis.valid && (
+            latinAnalysis.exact || latinAnalysis.candidates.length || capitalizedLatin
+        )) || SenivaMorphology.analyzeNumeral(keyword)
             || !/^[A-Za-z0-9_`'|.·˙,?!:\/-]+$/u.test(keyword)) return null
         notation = SenivaMorphology.normalizeFitenka(keyword)
         source = 'notation'
@@ -107,6 +115,15 @@ function convertFitenkaSearch(keyword, maps) {
     if (result) return { ...result, notation, source }
     const latin = SenivaMorphology.phoneticFitenkaToLatin(notation)
     return latin ? { input: notation, latin, exact: false, notation, source: `${source}-phonetic` } : null
+}
+
+function shouldShowPossibleLatin(keyword, conversion) {
+    if (!conversion) return false
+    if (conversion.source === 'glyph' || conversion.source === 'glyph-phonetic') return true
+    if (conversion.source?.startsWith('hanivako')) return true
+    // A bare ASCII unit is ambiguous with an ordinary Latin search. Only
+    // label the result as a transliteration when Fitenka structure is explicit.
+    return /[_`|]/.test(keyword)
 }
 
 function textWithoutChildren(element, selectors) {
@@ -132,13 +149,14 @@ function extractFitenkaNotations(section) {
 function getMorphologyEntries() {
     if (morphologyEntries) return morphologyEntries
     morphologyEntries = Array.from(document.querySelectorAll('main > section')).map(section => {
-        const label = section.querySelector('.pnst')?.textContent.trim()
-            || section.querySelector('.label')?.textContent.trim()
-            || section.id
+        // The current Lexique format uses lx for Latin and ph for Punsita.
+        // Punsita remains visible in the dictionary card, but must never
+        // become a morphology key or component spelling.
+        const latin = section.dataset.latin || section.id
         const senses = Array.from(section.querySelectorAll('.sense'))
         return {
-            key: section.dataset.latin || section.id,
-            label,
+            key: latin,
+            label: latin,
             // Hnv1/Hnv3 (including source "nt Han:" data) are Seniva
             // orthographies, not Chinese definitions. Only use actual senses.
             glossZh: senses.map(sense => textWithoutChildren(
@@ -185,16 +203,36 @@ function appendText(parent, tag, className, text) {
 
 const generatedFitenkaSvg = new Map()
 
+function hasDrawableFitenkaSvg(svg) {
+    const attributes = [
+        ['path', 'd'],
+        ['polygon', 'points'],
+        ['polyline', 'points'],
+        ['line', 'x1'],
+        ['circle', 'r'],
+        ['ellipse', 'rx'],
+        ['rect', 'width'],
+    ]
+    return attributes.some(([selector, attribute]) => (
+        Array.from(svg.querySelectorAll(selector)).some(element => (
+            String(element.getAttribute(attribute) || '').trim().length > 0
+        ))
+    ))
+}
+
 function makeFitenkaSvg(notation) {
     if (generatedFitenkaSvg.has(notation)) {
-        return generatedFitenkaSvg.get(notation).cloneNode(true)
+        const cached = generatedFitenkaSvg.get(notation)
+        return hasDrawableFitenkaSvg(cached) ? cached.cloneNode(true) : null
     }
     if (typeof prepare !== 'function' || typeof latToFit !== 'function') return null
     try {
         const source = latToFit(prepare(), notation)
         const documentNode = new DOMParser().parseFromString(source, 'image/svg+xml')
         const svg = documentNode.documentElement
-        if (svg.localName !== 'svg' || svg.querySelector('parsererror')) return null
+        if (svg.localName !== 'svg'
+            || svg.querySelector('parsererror')
+            || !hasDrawableFitenkaSvg(svg)) return null
         svg.removeAttribute('width')
         svg.removeAttribute('height')
         svg.setAttribute('aria-hidden', 'true')
@@ -209,13 +247,23 @@ function makeFitenkaSvg(notation) {
 function appendFitenka(parent, notation, tokenToGlyph) {
     const units = SenivaMorphology.fitenkaNotationUnits(notation, tokenToGlyph)
     const missing = []
+    let precedingEncodedGlyph = null
     for (const unit of units) {
         if (unit.encoded) {
+            if ((unit.notation === "'" || unit.notation === '.') && precedingEncodedGlyph) {
+                // Keep combining marks in the same shaping run as their base.
+                // FontForge mark anchors cannot work across separate spans.
+                precedingEncodedGlyph.textContent += unit.glyph
+                precedingEncodedGlyph.title += unit.notation
+                continue
+            }
             const glyph = appendText(parent, 'span', 'morph-fitenka ftnk', unit.glyph)
             glyph.title = unit.notation
+            precedingEncodedGlyph = glyph
             continue
         }
 
+        precedingEncodedGlyph = null
         missing.push(unit.notation)
         const wrapper = document.createElement('span')
         wrapper.className = 'morph-fitenka-missing'
@@ -236,6 +284,24 @@ function appendFitenka(parent, notation, tokenToGlyph) {
             `未编码：${Array.from(new Set(missing)).join('、')}`,
         )
     }
+}
+
+function canGenerateFitenkaNotation(notation, tokenToGlyph) {
+    if (!notation) return true
+    const units = SenivaMorphology.fitenkaNotationUnits(notation, tokenToGlyph)
+    if (!units.length) return false
+    // If the generator itself was not loaded, do not reject analyses merely
+    // because validation is unavailable. In the normal dictionary page both
+    // functions are provided by fitenkage-browser.js.
+    if (typeof prepare !== 'function' || typeof latToFit !== 'function') return true
+    return units.every(unit => unit.encoded || Boolean(makeFitenkaSvg(unit.notation)))
+}
+
+function candidateHasGeneratableFitenka(candidate, tokenToGlyph) {
+    const variants = candidate.fitenkaVariants?.length
+        ? candidate.fitenkaVariants
+        : (candidate.fitenka ? [candidate.fitenka] : [])
+    return variants.every(notation => canGenerateFitenkaNotation(notation, tokenToGlyph))
 }
 
 function componentGlosses(component) {
@@ -276,10 +342,14 @@ function appendComponent(parent, component) {
     parent.appendChild(wrapper)
 }
 
-function renderMorphologyAnalysis(keyword, exactFound, conversion, fitenkaMaps) {
+function renderMorphologyAnalysis(keyword, exactFound, conversion, fitenkaMaps, variantFound = false) {
     const panel = ensureMorphologyPanel()
     placeMorphologyPanel(panel, exactFound)
     panel.replaceChildren()
+    if (variantFound) {
+        panel.classList.add('hidden')
+        return
+    }
     if (conversion?.segmented) {
         if (!keyword) {
             panel.classList.add('hidden')
@@ -287,10 +357,13 @@ function renderMorphologyAnalysis(keyword, exactFound, conversion, fitenkaMaps) 
         }
         panel.classList.remove('hidden')
         appendText(panel, 'h2', 'morph-title', `构词分析：${keyword}`)
+        appendText(panel, 'p', 'morph-disclaimer', '词典未收录，自动分析仅供参考。')
         if (conversion.source === 'glyph') {
             appendText(panel, 'p', 'morph-transliteration', `特正文转写：${conversion.notation}`)
         }
-        appendText(panel, 'p', 'morph-transliteration', `可能的拉丁转写：${conversion.latin}`)
+        if (shouldShowPossibleLatin(keyword, conversion)) {
+            appendText(panel, 'p', 'morph-transliteration', `可能的拉丁转写：${conversion.latin}`)
+        }
         appendText(
             panel,
             'p',
@@ -319,13 +392,23 @@ function renderMorphologyAnalysis(keyword, exactFound, conversion, fitenkaMaps) 
         return
     }
 
+    const originalCandidateCount = result.candidates.length
+    result.candidates = result.candidates.filter(candidate => (
+        candidateHasGeneratableFitenka(candidate, fitenkaMaps.tokenToGlyph)
+    ))
+    if (originalCandidateCount && !result.candidates.length) {
+        panel.classList.add('hidden')
+        return
+    }
+
     panel.classList.remove('hidden')
     appendText(panel, 'h2', 'morph-title', `构词分析：${keyword}`)
+    appendText(panel, 'p', 'morph-disclaimer', '词典未收录，自动分析仅供参考。')
 
     if (conversion?.source === 'glyph') {
         appendText(panel, 'p', 'morph-transliteration', `特正文转写：${conversion.notation}`)
     }
-    if (conversion) {
+    if (shouldShowPossibleLatin(keyword, conversion)) {
         appendText(panel, 'p', 'morph-transliteration', `可能的拉丁转写：${conversion.latin}`)
     }
 
@@ -379,21 +462,23 @@ function renderMorphologyAnalysis(keyword, exactFound, conversion, fitenkaMaps) 
             })
             candidateElement.appendChild(expression)
 
-            if (candidate.fitenka) {
+            const fitenkaVariants = candidate.fitenkaVariants?.length
+                ? candidate.fitenkaVariants
+                : (candidate.fitenka ? [candidate.fitenka] : [])
+            if (fitenkaVariants.length) {
                 const fitenkaLine = document.createElement('div')
                 fitenkaLine.className = 'morph-fitenka-line'
                 appendText(fitenkaLine, 'span', 'morph-script-label', '特正文：')
-                appendFitenka(
-                    fitenkaLine,
-                    candidate.fitenka,
-                    fitenkaMaps.tokenToGlyph,
-                )
-                appendText(
-                    fitenkaLine,
-                    'span',
-                    'morph-fitenka-notation',
-                    `（${candidate.fitenka}）`,
-                )
+                fitenkaVariants.forEach((notation, index) => {
+                    if (index) appendText(fitenkaLine, 'span', 'morph-plus', '／')
+                    appendFitenka(fitenkaLine, notation, fitenkaMaps.tokenToGlyph)
+                    appendText(
+                        fitenkaLine,
+                        'span',
+                        'morph-fitenka-notation',
+                        `（${notation}）`,
+                    )
+                })
                 candidateElement.appendChild(fitenkaLine)
             }
 
@@ -425,7 +510,6 @@ function renderMorphologyAnalysis(keyword, exactFound, conversion, fitenkaMaps) 
         })
     }
 
-    appendText(panel, 'p', 'morph-disclaimer', '仅供参考。')
 }
 
 function crom(word) {
