@@ -1,9 +1,10 @@
-const CACHE_VERSION = 'rantigora-v32'
+const CACHE_VERSION = 'rantigora-v34'
 const APP_SHELL = [
     './',
     './index.html',
     './about.html',
     './rante.css',
+    './theme.js',
     './lik.js',
     './morphology.js',
     './Fitenka.nam',

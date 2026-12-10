@@ -2,6 +2,152 @@
     box-sizing: border-box;
 }
 
+:root,
+:root[data-theme="green"] {
+    color-scheme: light;
+    --bg-color: #bfd3ca;
+    --text-color: #333f50;
+    --clabel: #6f837a;
+    --ccard: #dff3ea;
+    --cwhite: #fff;
+    --cshadow: #00000026;
+    --cshadow-strong: #0000004c;
+    --cwarning: #c62828;
+}
+
+:root[data-theme="blue"] {
+    --bg-color: #bfcad3;
+    --text-color: #33503f;
+    --clabel: #6f7a83;
+    --ccard: #dfeaf3;
+    --cwhite: #fff;
+}
+
+:root[data-theme="brown"] {
+    --bg-color: #d3cabf;
+    --text-color: #33503f;
+    --clabel: #837a6f;
+    --ccard: #f3eadf;
+    --cwhite: #fff;
+}
+
+:root[data-theme="grey"] {
+    --bg-color: #cacaca;
+    --text-color: #3f3f3f;
+    --clabel: #7a7a7a;
+    --ccard: #eaeaea;
+    --cwhite: #fff;
+}
+
+:root[data-theme="violet"] {
+    --bg-color: #cabfd3;
+    --text-color: #33503f;
+    --clabel: #7a6f83;
+    --ccard: #eadff3;
+    --cwhite: #fff;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-color: #2c4035;
+    --text-color: #c0ccaf;
+    --clabel: #7c9085;
+    --ccard: #0c2015;
+    --cwhite: #000;
+    --cshadow: #ffffff26;
+    --cshadow-strong: #ffffff4c;
+    --cwarning: #ff8a80;
+}
+
+:root[data-theme="invert"] {
+    color-scheme: dark;
+    --bg-color: #402c35;
+    --text-color: #ccc0af;
+    --clabel: #907c85;
+    --ccard: #200c15;
+    --cwhite: #000;
+    --cshadow: #ffffff26;
+    --cshadow-strong: #ffffff4c;
+    --cwarning: #ff8a80;
+}
+
+:root {
+    --chover: color-mix(in srgb, var(--clabel) 78%, var(--text-color));
+    --cmuted: color-mix(in srgb, var(--text-color) 65%, transparent);
+}
+
+html,
+body {
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+a {
+    color: inherit;
+    border-color: var(--clabel);
+}
+
+a:hover {
+    color: var(--cwhite);
+    background-color: var(--chover);
+}
+
+.label {
+    color: var(--cwhite);
+    background-color: var(--clabel);
+    box-shadow: 0 2px 4px 1px var(--cshadow);
+}
+
+.card,
+code {
+    color: var(--text-color);
+    background-color: var(--ccard);
+    box-shadow: 0 2px 4px 1px var(--cshadow);
+}
+
+button {
+    color: var(--cwhite);
+    background-color: var(--clabel);
+    box-shadow: 0 2px 2px 0 var(--cshadow-strong);
+}
+
+button:hover {
+    background-color: var(--chover);
+}
+
+button:active {
+    box-shadow: 0 1px 3px 2px var(--cshadow-strong);
+}
+
+strong {
+    color: var(--cwarning);
+}
+
+th {
+    color: var(--cwhite);
+    border-color: var(--clabel);
+    background-color: var(--clabel);
+}
+
+td {
+    color: var(--text-color);
+    border-color: var(--clabel);
+    background-color: var(--ccard);
+}
+
+input,
+select,
+textarea {
+    color: var(--text-color);
+    border-color: var(--clabel);
+    background-color: var(--cwhite);
+}
+
+::selection {
+    color: var(--cwhite);
+    background-color: var(--clabel);
+}
+
 html {
     scroll-padding-top: 8rem;
 }
@@ -26,7 +172,7 @@ body {
     flex: 0 0 4rem;
     object-fit: contain;
     border-radius: 22%;
-    box-shadow: 0 2px 8px #0002;
+    box-shadow: 0 2px 8px var(--cshadow);
 }
 
 .site-header h1 {
@@ -56,6 +202,29 @@ h1 {
     min-height: 2.25rem;
     display: inline-flex;
     align-items: center;
+}
+
+.theme-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    font-family: var(--fsans);
+}
+
+.theme-picker label {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.theme-picker select {
+    min-height: 2.1rem;
+    padding: 0.25rem 1.8rem 0.25rem 0.5rem;
+    border: 1px solid var(--clabel);
+    border-radius: 0.35rem;
+    color: var(--text-color);
+    background-color: var(--ccard);
+    font: inherit;
 }
 
 .search-card {
@@ -121,7 +290,7 @@ h1 {
     min-height: 0;
     margin: 0;
     padding: 2pt 5pt;
-    border: 1px solid #ffffff80;
+    border: 1px solid color-mix(in srgb, var(--cwhite) 50%, transparent);
     border-radius: 4pt;
     font-family: var(--fsans);
     font-size: 0.85rem;
@@ -362,7 +531,7 @@ button.morph-token {
 .morph-fitenka-notation {
     font-family: var(--monospace);
     font-size: 0.8em;
-    color: gray;
+    color: var(--cmuted);
 }
 
 .morph-fitenka-line .morph-fitenka {
@@ -378,7 +547,7 @@ button.morph-token {
     display: inline-flex;
     align-items: center;
     height: 1.7em;
-    color: #c62828;
+    color: var(--cwarning);
 }
 
 .morph-fitenka-missing svg {
@@ -395,7 +564,7 @@ button.morph-token {
 
 .morph-fitenka-missing-text,
 .morph-fitenka-warning {
-    color: #c62828;
+    color: var(--cwarning);
     font-family: var(--monospace);
 }
 

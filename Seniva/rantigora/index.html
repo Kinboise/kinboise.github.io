@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#6f837a">
+    <meta name="color-scheme" content="light dark">
     <meta name="description" content="帜和语（Seniva）在线词典，支持拉丁、特正文和全汉帜文查询。">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,6 +14,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="rantigora%20a%20Seniva%201.png" type="image/png">
     <link rel="apple-touch-icon" href="rantigora%20a%20Seniva%201.png">
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="../stylesheet.css">
     <link rel="stylesheet" href="../../css/seniva.css">
     <link rel="stylesheet" href="../../css/pajne.css">
@@ -38,6 +40,19 @@
     <nav class="site-nav" aria-label="页面导航">
         <a href="..">◀ 返回上层</a>
         <a href="about.html">词源统计</a>
+        <div class="theme-picker">
+            <label for="theme-select">配色</label>
+            <select id="theme-select" aria-label="选择页面配色">
+                <option value="auto">跟随系统</option>
+                <option value="green">绿</option>
+                <option value="blue">蓝</option>
+                <option value="brown">棕</option>
+                <option value="grey">灰</option>
+                <option value="violet">紫</option>
+                <option value="dark">深绿</option>
+                <option value="invert">深紫</option>
+            </select>
+        </div>
     </nav>
 
     <audio id="cute" height="100" width="100"></audio>
