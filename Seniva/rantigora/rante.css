@@ -168,6 +168,10 @@ section.exact {
     letter-spacing: .1em;
 }
 
+.cv03 {
+    font-feature-settings: "cv03";
+}
+
 .pnst {
     font-family: homnela, var(--fserif);
 }

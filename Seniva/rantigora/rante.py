@@ -141,8 +141,12 @@ for name in names:
     ftnkmap[tmp[1].strip('\n')] = (r'\U000' + tmp[0][2:]).encode('utf-8').decode('unicode_escape')
 
 def genFtnk(lat):
+    cv03 = False
+    if '◌' in lat:
+        lat = re.sub('◌', 'qq', lat)
+        cv03 = True
     # These marks are always independent characters, with or without `_`.
-    lat = re.split(r'(_|[·˙-])', lat)
+    lat = re.split(r'(_|[·˙\-:])', lat)
     res = ''
     for word in lat:
         if word == '_':
@@ -155,6 +159,8 @@ def genFtnk(lat):
         # as `pl'd` intact by checking the complete token first.
         elif word.endswith("'") and word[:-1] in ftnkmap and "'" in ftnkmap:
             res += ftnkmap[word[:-1]] + ftnkmap["'"]
+    if cv03:
+        return f'<span class="cv03">{res}</span>'
     return res
 
 def genHnv1(lat):
@@ -260,6 +266,7 @@ for word, entry_id in zip(dic, entry_ids):
     if 'Ftnk' in word:
         form['search'] += ''.join(ftnk + ';' for ftnk in word['Ftnk'])
         form['fitenka_search'] = ';'.join(word['Ftnk'])
+        cv03 = False
         form['ftnk'] = genFtnk(word['Ftnk'][0])
     # 解析汉帜
     if 'Hnv1' in word:
