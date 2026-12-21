@@ -334,6 +334,158 @@ button.key:enabled:hover{background:#fff4bf}
  .boardhead h2 svg{display:none}
  #settingsBtn{width:30px}
 }
+#practiceTabs{display:flex;align-items:center;border:2px solid var(--ink);padding:3px;border-radius:13px;background:var(--paper);gap:3px}
+#practiceTabs button{height:31px;padding:0 12px;font-size:15px;border-radius:9px;font-weight:750;white-space:nowrap}
+#practiceTabs [aria-pressed=true]{background:var(--yellow);box-shadow:inset 0 0 0 1.5px var(--ink)}
+#practiceTabs [aria-pressed=false]:hover{background:#eeeaff}
+.score{font-size:32px;font-weight:900}
+.codeField #count{font-weight:700;color:#5945bc}
+#play[data-mode=make] #feedback.good{font-size:14px}
+#foldKeyboard{display:none}
+@media(max-width:930px){
+ .shell{max-width:680px;padding:0 13px 16px 10px}
+ header{padding:11px 2px 13px;row-gap:10px}
+ .logo svg{width:38px;height:38px}h1{font-size:23px}
+ .modes{padding:3px}.modes button{height:32px;font-size:14px}
+ .round,.btn{height:34px}.round{width:34px}
+ main{gap:12px}
+ .board{padding:10px 11px 0;border-radius:16px}
+ .boardhead h2{font-size:18px}.boardhead h2 svg{width:22px}
+ .grid{gap:8px;margin:10px 0}
+ .key{min-height:51px;gap:1px;padding:3px 2px 7px;border-radius:10px}
+ .key strong{font-size:21px}
+ .key .caps{font-size:clamp(13px,3.8vw,18px)}
+ .key .dense{font-size:clamp(12px,3vw,16px)}
+ .key .caps button{line-height:1.18}
+ .foot{min-height:34px;padding:5px 0 7px}
+ .foot .hint svg{height:20px}
+ .play{border-radius:16px}
+ .banner{min-height:48px;gap:10px;padding:0 13px}
+ .banner h2{font-size:20px}
+ .banner .rabbit{right:3%;width:90px}
+ .tag{font-size:12px;padding:3px 8px;gap:4px}
+ .tag b{font-size:14px}
+ #play .content,#play[data-mode] .content{padding:11px 13px 15px;gap:10px}
+ .field{gap:6px}
+ .entry{height:42px}
+ .entry input:placeholder-shown{font-size:16px}
+ .entry input::placeholder{font-size:14px}
+ .entry button{height:38px;width:36px}
+ .label,label{font-size:15px}
+ #play .primary{min-height:42px;font-size:16px}
+ .compose{min-height:42px;padding:5px 10px}
+ .candidates{min-height:39px;padding:5px 8px;max-height:91px}
+ .candidate{font-size:19px}
+ #play[data-mode=make] .candidates{display:none}
+ #play[data-mode=make] .compose{border-bottom:0}
+ #play .actions{flex-direction:row-reverse;gap:12px}
+ #play .actions .link{flex:none;font-size:13px}
+ #play .actions .primary{flex:1}
+ #play[data-mode=make] #feedback.good,.check{font-size:13px}
+ .guessEntry>label{display:none}
+ #practiceTabs button{height:27px;padding:0 9px;font-size:14px}
+ #practiceTabs{border-radius:10px;padding:2px;gap:1px}
+ .score{font-size:25px}
+}
+@media(max-width:600px){
+ .modes button{font-size:13px}
+ .board{padding-inline:9px}
+ #practiceTabs button{font-size:13px;padding-inline:7px}
+ .banner h2{font-size:18px}
+ .key .dense{grid-template-columns:repeat(4,1fr)}
+ .key .dense button{font-size:inherit}
+ .entry input::placeholder{font-size:14px}
+ #play .actions .primary{gap:4px}
+ #play[data-mode=guess] .ime{display:flex;align-items:stretch}
+ #play[data-mode=guess] .compose{border-bottom:0;border-right:1px solid #d5d2e4;gap:6px;flex:none;max-width:45%}
+ #play[data-mode=guess] .candidates{flex:1;flex-wrap:nowrap;overflow:auto}
+ #play[data-mode=guess] .candidate{flex-shrink:0}
+ #play[data-mode=guess] .lang{display:none}
+ #play[data-mode=guess] #digits{font-size:21px;letter-spacing:1px}
+ .candidates small{font-size:12px}
+}
+@media(max-width:360px){
+ h1{font-size:18px}.logo svg{width:30px}
+ .modes button{font-size:12px}
+ #practiceTabs button{padding-inline:4px;font-size:12px}
+ #play .actions .link{font-size:12px}
+ .key .caps{font-size:12px}
+ .banner .rabbit{width:65px}
+}
+@media(max-width:930px) and (max-height:710px){
+ header{padding-block:7px 10px;row-gap:6px}
+ .key{min-height:45px}
+ .key strong{font-size:18px}
+ .grid{margin-block:8px;row-gap:6px}
+ .board .foot:not(:has(.scratch)){display:none}
+ .board{padding-bottom:4px}
+ .banner{min-height:39px}
+ #play[data-mode] .content{gap:7px;padding:8px 10px 12px}
+}
+/* 软键盘占据屏幕下方时，按实际可视高度排列码表和输入区。 */
+@media(max-width:930px){
+ body.focusView main{position:fixed;top:var(--vp-top);left:0;width:100%;height:var(--vp-height);background:#f9f7ef;padding:5px 9px 9px 6px;gap:8px;grid-template-rows:minmax(158px,1fr) auto;z-index:2;overflow:auto}
+ .focusView .board{padding:4px 6px 7px;min-height:0}
+ .focusView .boardhead,.focusView .board .foot,.focusView .banner,.focusView #typingHelp,.focusView #copyText,.focusView #play .field>.line,.focusView #giveUp{display:none}
+ .focusView .grid{margin:0;min-height:0;gap:6px}
+ .focusView .key{min-height:0;gap:0;padding:0 1px 4px;box-shadow:inset 0 -2px #dfddeb,0 2px var(--ink)}
+ .focusView .key strong{font-size:clamp(14px,calc(var(--vp-height)*.047),21px)}
+ .focusView .key .caps{font-size:clamp(12px,3.65vw,17px);line-height:1.1}
+ .focusView .key .dense{font-size:clamp(12px,3.1vw,15px)}
+ .focusView #play[data-mode] .content{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:6px 8px 9px;gap:5px 8px}
+ .focusView #play .field{min-width:0;gap:3px}
+ .focusView #play .field:has(.ime){grid-row:1;grid-column:1/-1}
+ .focusView #play .actions,.focusView #passBtn{grid-column:2;grid-row:2}
+ .focusView #play .primary{padding-inline:10px;font-size:14px;min-height:36px}
+ .focusView #play .primary svg{display:none}
+ .focusView .entry{height:36px;padding-left:8px}
+ .focusView .entry input::placeholder{font-size:13px}
+ .focusView #play .ime{display:flex;min-width:0;align-items:stretch}
+ .focusView #play .compose{min-height:32px;padding:2px 8px;border-bottom:0;max-width:42%}
+ .focusView #play[data-mode=make] .compose{max-width:none;flex:1}
+ .focusView #play .candidates{min-height:32px;max-height:40px;flex-wrap:nowrap;overflow:auto;flex:1;padding:2px 7px}
+ .focusView #play .candidate{flex:none;padding:2px 6px}
+ .focusView #play #digits{font-size:20px}
+ .focusView #play .lang{display:none}
+ .focusView #play #feedback{font-size:12px;line-height:1.3;max-height:32px;overflow:auto}
+ .focusView #play .guessEntry{display:contents}
+ .focusView #feedback:not(:empty){grid-row:3;grid-column:1/-1}
+ .focusView #play[data-mode=make] .field:has(.ime){display:contents}
+ .focusView #play[data-mode=make] .ime{grid-row:1;grid-column:1/-1}
+ .focusView #textOutput{height:38px;min-height:38px;font-size:17px}
+ .focusView #foldKeyboard{display:flex;position:absolute;right:7px;top:5px;height:38px;width:42px;z-index:1;color:#4e418c}
+ .focusView #play[data-mode=type] #foldKeyboard{top:auto;bottom:8px}
+ .focusView #play[data-mode=guess] .codeField,.focusView #play[data-mode=make] .ime{margin-right:44px}
+ .focusView #play[data-mode=make] .compose{padding:3px 6px}
+ .focusView #play #digits:empty+.placeholder{font-size:12px}
+ .focusView #play[data-mode=guess] .compose{max-width:55%}
+ .focusView #play[data-mode=guess] .candidates small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .focusView #toast{top:calc(var(--vp-top) + 5px);bottom:auto;font-size:13px;padding:8px 14px}
+ .focusView #digits[data-progress]:after{content:attr(data-progress);font:700 13px Arial,sans-serif;color:#60547c;letter-spacing:0;margin-left:7px}
+ .focusView .play{position:relative}
+ .focusView #play[data-mode=type] .content{grid-template-columns:minmax(0,1fr) 50px}
+ .focusView .key .dense{display:grid;grid-template-columns:repeat(4,1fr);line-height:1}
+ .focusView .key .caps button{line-height:1.05}
+ body.focusView.tight main{grid-template-rows:minmax(146px,1fr) auto;gap:6px;padding-block:3px 7px}
+ .focusView.tight .grid{row-gap:4px}
+ .focusView.tight .key:not(.fn){flex-direction:row;gap:2px}
+ .focusView.tight .key strong{color:#5e47b4;border-right:1px solid #bbb2d7;padding-right:2px}
+ .focusView.tight .key strong{font-size:14px}
+ .focusView.tight .key .caps{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px;line-height:1.05}
+ .focusView.tight .key .dense{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:610px) and (max-width:930px) and (max-height:570px){
+ body:not(.focusView) .shell{max-width:930px}
+ body:not(.focusView) main{grid-template-columns:1.12fr 1fr}
+ .key .caps{font-size:13px}
+ .key .dense{display:grid;grid-template-columns:repeat(4,1fr)}
+ .minor{font-size:12px;padding-inline:6px}
+ .boardhead h2 svg{display:none}
+ .boardhead h2{font-size:15px;white-space:nowrap}
+ #practiceTabs button{padding:0 4px;font-size:12px}
+ #settingsBtn span{display:none}
+ .banner h2{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -412,6 +564,10 @@ button.key:enabled:hover{background:#fff4bf}
 <main>
  <section class="card board">
  <div class="boardhead">
+ <div id="practiceTabs" role="group" aria-label="单人练习玩法" hidden>
+  <button id="targetMode" aria-pressed="true">猜目标字</button>
+  <button id="allMode" aria-pressed="false">找全候选字</button>
+ </div>
  <h2><svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262534" stroke-width="2.3" stroke-linecap="round"><rect x="1.5" y="5" width="29" height="22" rx="5" fill="#c6b7fa"/><path d="M7 11h1m5 0h1m5 0h1m5 0h.3M7 16h1m5 0h1m5 0h1m5 0h.3M10 21h12"/></svg>数字键盘</h2>
  <div class="tools" id="boardTools">
  <button class="minor" id="randomize"><svg class="icon"><use href="#shuffle"/></svg>换一张</button>
@@ -430,6 +586,7 @@ button.key:enabled:hover{background:#fff4bf}
  <svg class="rabbit" aria-hidden="true" viewBox="0 0 206 165" preserveAspectRatio="xMidYMax meet"><use href="#bunny"/></svg>
  </div>
  <div class="content" id="content"></div>
+ <button class="link" id="foldKeyboard" aria-label="收起系统键盘">收起</button>
  </section>
 </main>
 </div>
@@ -447,14 +604,14 @@ button.key:enabled:hover{background:#fff4bf}
  <div class="dialoghead"><h2 id="rulesTitle">玩法说明</h2><button data-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
  <p><b>真输入法</b>　按数字键，电脑会列出完整匹配的候选字。点字上屏，或用左右键选字、空格或回车确认。退格先删编码，再删正文。切换模式会保留正文，刷新页面前请先复制。</p>
  <ol>
- <li><b>甲当用户</b>　请乙先别看屏幕。输入想打的字，按拆字顺序点数字键，也能用电脑键盘输入。退格删一位，Esc 清空编码。</li>
+ <li><b>甲当用户</b>　请乙先别看屏幕。输入想打的字，系统自动拆字取码。也可以按数字键改用自己的拆法。退格删一位，Esc 清空编码。</li>
  <li><b>乙当输入法</b>　交接后，根据编码拼字。可点击键上的部件打草稿，每次提交一个汉字，不限次数。</li>
  <li><b>候选与上屏</b>　按顺序完整匹配编码的字进入候选栏。点击候选字可查看拆法。命中目标字就自动上屏，换人继续。不同字可以同码，同一个键可以重复按。</li>
  </ol>
  <p id="ruleEx"></p>
  <p style="margin-top:10px">点数字键盘旁的「设置」，可以统一或分别设定每个键的偏旁数量，每键 4～8 个，默认 6 个。三个模式共用此设置。</p>
  <p style="margin-top:10px">用「查看拆法」检查码表是否够用。甲也可以编辑码表、轮流填写或提前补充双方认可的拆法。补充内容在本次页面打开期间有效。</p>
- <p style="margin-top:10px"><b>单人练习</b>　电脑扮演用户，优先选有 3～5 个合法候选字的题。答对或放弃后会列出本题全部合法候选字，点字查看拆法。可在设置里关闭每题自动换表，用同一张码表反复练习。</p>
+ <p style="margin-top:10px"><b>单人练习</b>　「猜目标字」要找出电脑想打的字。「找全候选字」没有目标字，找齐所有符合编码的字或放弃后结束。点结算页的候选字可查看拆法。练习以三码、四码为主，优先选有 3～5 个合法候选字的题。可在设置里关闭自动换表。</p>
  <details id="helpData"><summary>拆字库与授权</summary>本地拆字库使用 <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noreferrer">Make Me a Hanzi</a> 的 dictionary.txt，提取有完整部件的拆分并保留顺序。数据依 LGPL-3.0 或更高版本发布。<button class="mini" onclick="$('credits').showModal()">查看许可</button></details>
  <button class="primary" data-close>知道了</button>
 </dialog>
@@ -1651,6 +1808,10 @@ const puzzles = ('滩氵又隹 湖氵古月 湘氵木目 淋氵木木 淡氵火�
  '针钅十 钟钅中 钉钅丁 铁钅失 铃钅令 铜钅同 红纟工 织纟口八 级纟及 给纟合 纪纟己 线纟戋 纸纟氏 组纟且 结纟士口 '+
  '看手目 盯目丁 睛目青 泉白水 的白勺 皓白告 碰石并 岩山石 码石马 砍石欠 破石皮 峰山夂丰 岁山夕 屿山与 出凵凵 多夕夕 败贝攵 财贝才 贴贝占 购贝勾 现王见 理王里 玩王元 珠王朱 旺日王 班王丶丿王 '+
  '蜂虫夂丰 蛙虫土土 蚂虫马 蚁虫义 虹虫工 鸡又鸟 鸭甲鸟 鹅我鸟 猫犭艹田 狗犭句 狂犭王 雪雨彐 雷雨田 霜雨木目 远辶元 过辶寸 这辶文 返辶反 运辶云 迷辶米 道辶首 途辶余 回囗口 困囗木 因囗大 园囗元 国囗玉').split(/\s+/).map(word=>Array.from(word));
+// 长码题保留可读的整块偏旁，也允许把同一个字进一步拆开。
+const longForms=('河氵丁口 泡氵勹巳 姑女十口 咕口十口 胡十口月 完宀二儿 客宀夂口 话讠千口 皓白牛口 理王田土 玩王二儿 狗犭勹口 远辶二儿 运辶二厶 道辶丷自 园囗二儿 读讠十买 识讠口八 宿宀亻百 鞋革土土 翅十又羽 磨广林石 裙衤尹口 歌可可欠 露雨足各 路足夂口 谢讠身寸 解角刀牛 数米女攵 照日召灬 测氵贝刂 试讠弋工 简⺮门日 葡艹勹甫 萄艹勹缶 楼木米女 棚木月月 箱⺮木目 谈讠火火 陪阝立口 最日耳又 锅钅口内 鹏月月鸟 影日京彡 彩爫木彡 婚女氏日 法氵土厶 骑马大可 蝴虫古月 蝶虫世木 搓扌羊工 岸山厂干 菜艹爫木 磊石石石 落艹氵各 渐氵车斤 婶女宀申 盐土卜皿 鲤鱼田土 倒亻至刂 获艹犭犬 愿厂泉心 操扌品木 温氵日皿 润氵门王 镜钅音儿 故十口攵 懂忄艹重 颗田木页 强弓口虫 梦木木夕 童立田土 密宀必山 积禾口八 持扌土寸 踏足水日 批扌匕匕 摄扌耳双 活氵千口 始女厶口 湿氵日业 阁门夂口 闹门亠巾 轻车又工 挂扌土土 宽宀艹见 麻广木木 空宀八工 望亡月王 华亻匕十 怪忄又土 '+
+ '湖氵十口月 荷艹亻丁口 亮亠口冖几 街彳土土亍 磨广木木石 露雨足夂口 聪耳丷口心 慢忄日罒又 照日刀口灬 幕艹日大巾 骑马大丁口 蝴虫十口月 落艹氵夂口 够勹口夕夕 愿厂白水心 激氵白方攵 镜钅立日儿 趣土止耳又 懂忄艹千里 惊忄亠口小 摄扌耳又又 踪足宀二小 哗口亻匕十 统纟亠厶儿 座广人人土 碧王白厂口 啊口阝丁口 源氵厂白水 慧丰丰彐心 储亻讠耂日 蹲足丷酉寸 喷口十艹贝 凉冫亠口小 调讠冂土口 缝纟辶夂丰 壁尸口辛土 酸酉厶八夂 燕廿口北灬 弱弓冫弓冫 南十冂丷干 桑又又又木 额宀夂口页 割宀丰口刂 超土止刀口 嘴口止匕角 嘛口广木木 做亻十口攵 营艹冖口口 院阝宀二儿 混氵日匕匕 景日亠口小 搬扌舟几又 谐讠匕匕白 就亠口小尤 高亠口冂口 说讠丷口儿').split(' ').map(s=>Array.from(s));
+puzzles.push(...longForms);
 function shuffled(items){
  const a=[...items];
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -1692,7 +1853,9 @@ const isPart = c=>isHan(c)||/^[\u2e80-\u2fd5\u31c0-\u31e5\u3005\u3006]$/u.test(c
 let table=makeTable([],true), phase='make', solo=false, round=1, author='甲';
 let answer='', picks=[], scratch=[], concealed=false;
 let duoTable=table,previous='',practicePool=null;
-const remaining=new Set(puzzles);
+let findAll=false,lengthBag=[];
+const collecting=()=>solo&&findAll;
+const unseen=new Set(puzzles.map(p=>p[0]));
 const other = ()=> author==='甲'?'乙':'甲';
 const chip = n=>'<span class="chip" style="--tint:'+colors[n]+'">'+n+'</span>';
 const chips = items=>items.map(item=>chip(item.n)).join('');
@@ -1794,12 +1957,17 @@ function explain(word){
  const split=brief(word);
  return split?'「'+word+'」可拆成 '+split+'，当前码表缺少部件。':'当前拆字库和码表无法核验「'+word+'」。';
 }
-let digits='', candidates=[], attempt=0;
+let digits='', candidates=[], attempt=0,autoCode=false;
 const canType=()=>phase==='make'||phase==='type';
 const keyOrder=[7,8,9,4,5,6,1,2,3,'clear',0,'erase'];
 function board(){
  const make=canType(),guess=phase==='guess';
  $('play').dataset.mode=phase;
+ document.body.classList.remove('focusView','tight');
+ $('practiceTabs').hidden=!solo;
+ $('practiceTabs').nextElementSibling.hidden=solo;
+ $('targetMode').setAttribute('aria-pressed',!findAll);
+ $('allMode').setAttribute('aria-pressed',findAll);
  $('boardTools').hidden=!make&&!solo;
  $('randomize').hidden=!make&&!solo;
  $('editTable').hidden=!make;
@@ -1831,13 +1999,17 @@ function press(k){
  if(phase==='type'&&k==='erase'&&!digits){deleteText();return}
  if(k==='erase')digits=digits.slice(0,-1);
  else if(k==='clear')digits='';
- else if(/^\d$/.test(k))digits+=k;
+ else if(/^\d$/.test(k))digits=(autoCode?'':digits)+k;
  else return;
+ autoCode=false;showDigits();
+ if(phase==='make'&&isHan($('han').value.trim()))$('hintBtn').textContent='自动取码';
+ tone([isNaN(+k)?300:390*2**(+k/12)]);
+}
+function showDigits(){
  $('digits').textContent=digits;
  if(phase==='type')suggest();
  else $('feedback').replaceChildren();
  document.querySelectorAll('.key[data-num]').forEach(key=>key.classList.toggle('match',digits.includes(key.dataset.num)));
- tone([isNaN(+k)?300:390*2**(+k/12)]);
 }
 $('grid').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -1846,7 +2018,9 @@ $('grid').onclick=e=>{
   if(b.id==='clear')scratch=[];
   else if(b.id==='erase')scratch.pop();
   else scratch.push(b.dataset.part);
-  foot();tone([470]);
+  foot();
+  if(document.body.classList.contains('focusView'))feedback(scratch.length?'草稿 · '+scratch.join(' '):'');
+  tone([470]);
  }
 };
 document.addEventListener('keydown',e=>{
@@ -1863,7 +2037,7 @@ document.addEventListener('keydown',e=>{
  }else if(k==='Enter'&&e.target===document.body&&digits&&!e.repeat){e.preventDefault();pass();return}
  let id;
  if(/^\d$/.test(k))id=k;
- else if(k==='Backspace'&&(e.target!==$('han')||digits))id='erase';
+ else if(k==='Backspace'&&e.target!==$('han'))id='erase';
  else if(k==='Escape'||k==='Delete'&&e.target!==$('han'))id='clear';
  else return;
  e.preventDefault();
@@ -1882,6 +2056,7 @@ function renderCandidates(){
  '<button class="candidate '+(word===answer?'selected':'')+'" data-index="'+i+'" title="'+displayPath(path)+'"><i>'+(i+1)+'</i>'+word+'</button>').join(''):
  '<small>'+(phase==='make'?'候选栏 · 等待玩家'+other()+'组字':phase==='end'?'本轮暂无候选字':'候选栏 · 暂无候选字')+'</small>';
  box.scrollTop=box.scrollHeight;
+ box.scrollLeft=box.scrollWidth;
  box.onclick=e=>{
   const b=e.target.closest('.candidate');if(!b)return;
   const {word,path}=candidates[b.dataset.index];
@@ -1892,10 +2067,21 @@ function feedback(text,kind=''){
  const el=$('feedback');
  el.className='check '+kind;el.textContent=text;
 }
-function hintForWord(){
- const word=readHan();if(!word)return;
- feedback(explain(word));
- if(!match(word)&&readings(word).length){
+function autoEncode(){
+ if(phase!=='make')return;
+ const word=$('han').value.trim();
+ const path=isHan(word)?match(word):null;
+ autoCode=!!path;
+ digits=path?codeOf(path):'';
+ showDigits();
+ $('hintBtn').textContent=path?'重新取码':'查看拆法';
+ if(!isHan(word))return;
+ if(path){
+  feedback(concealed?'已自动取码，按数字键可重输。':'自动取码 · '+displayPath(path)+'，按数字键可重输。','good');
+  return;
+ }
+ feedback(concealed?'当前码表无法取码。':explain(word));
+ if(readings(word).length){
   const b=document.createElement('button');b.textContent='适配码表';
   b.onclick=()=>{
    const parts=readings(word)[0];
@@ -1907,8 +2093,8 @@ function hintForWord(){
     if(!r)return toast('请手动编辑码表');
     r[r.findLastIndex(c=>!parts.includes(c))]=part;
    }
-   const apply=()=>{replaceTable(rows);hintForWord()};
-   confirmAction('适配这个字？','将用 '+missing.join('、')+' 替换部分偏旁，保持每键数量不变。本次编码将清空。','更新码表',apply);
+   const apply=()=>replaceTable(rows);
+   confirmAction('适配这个字？','将用 '+missing.join('、')+' 替换部分偏旁，保持每键数量不变，并自动取码。','更新并取码',apply);
   };
   $('feedback').append(b);
  }
@@ -1931,11 +2117,11 @@ function title(text){
  $('stage').textContent=text;
 }
 function clearTurn(){
- digits='';picks=[];scratch=[];answer='';candidates=[];attempt=0;concealed=false;$('toast').hidden=true;
+ digits='';autoCode=false;picks=[];scratch=[];answer='';candidates=[];attempt=0;concealed=false;$('toast').hidden=true;
 }
 function make(){
  clearTurn();phase='make';board();title('玩家'+author+' · 用户');
- $('content').innerHTML='<div class="field"><div class="line"><label for="han">想打的字</label><button id="hintBtn" class="mini">查看拆法</button></div>'+entry('输入一个汉字，仅自己可见',true)+'</div>'+
+ $('content').innerHTML='<div class="field"><div class="line"><label for="han">想打的字</label><button id="hintBtn" class="mini">查看拆法</button></div>'+entry('输入一个汉字，自动取码',true)+'</div>'+
  '<div class="field"><div class="line"><span class="label">形码输入</span><button id="customBtn" class="link">'+icon('edit')+'补充拆法</button></div>'+ime()+'<div id="feedback" role="status"></div></div>'+
  '<button class="primary" id="passBtn">交给玩家'+other()+icon('arrow')+'</button>';
  renderCandidates();
@@ -1944,14 +2130,16 @@ function make(){
   $('han').style.webkitTextSecurity=concealed?'disc':'none';
   $('eyeBtn').innerHTML=icon(concealed?'closed':'eye');
   $('eyeBtn').setAttribute('aria-label',concealed?'显示目标字':'隐藏目标字');
+  if(autoCode||!digits)autoEncode();else feedback('');
  };
- $('han').oninput=()=>feedback('');
- $('hintBtn').onclick=hintForWord;$('customBtn').onclick=openCustom;
+ $('han').oninput=e=>{if(!e.isComposing)autoEncode()};
+ $('han').oncompositionend=autoEncode;
+ $('hintBtn').onclick=()=>{if(readHan())autoEncode()};$('customBtn').onclick=openCustom;
  $('passBtn').onclick=pass;onEnter(pass);
 }
 function pass(){
  const word=readHan();if(!word)return;
- if(!digits)return feedback('请按数字键输入编码。','bad');
+ if(!digits){autoEncode();if(!digits)return}
  const valid=match(word,digits);
  if(!valid){tone([310,230]);return feedback('编码 '+digits+' 不匹配。'+explain(word)+' 可查看或补充拆法。','bad')}
  picks=valid;answer=word;phase='pass';$('toast').hidden=true;
@@ -1961,14 +2149,19 @@ function pass(){
 }
 $('handoff').oncancel=e=>e.preventDefault();
 $('ready').onclick=()=>{$('handoff').close();guess()};
+function updateCount(){
+ $('count').textContent=collecting()?'已找到 '+candidates.length+' / '+practicePool.matches.get(digits).length+' 字':'已提交 '+attempt+' 次';
+ if(collecting())$('digits').dataset.progress=candidates.length+'/'+practicePool.matches.get(digits).length;
+}
 function guess(){
- phase='guess';board();title(solo?'人工输入法':'玩家'+other()+' · 输入法');
- $('content').innerHTML='<div class="field"><div class="line"><span class="label">'+(solo?'用户编码':'玩家'+author+'的编码')+'</span><small id="count">已提交 0 次</small></div>'+ime()+'</div>'+
- '<div class="field"><label for="han">提供候选字</label>'+entry('输入一个符合编码的汉字')+'<div id="feedback" role="status"></div></div>'+
- '<div class="actions"><button id="submitGuess" class="primary">提交候选字'+icon('arrow')+'</button><button class="link" id="giveUp">放弃，查看目标字</button></div>';
+ phase='guess';board();title(collecting()?'找全候选字':solo?'猜目标字':'玩家'+other()+' · 输入法');
+ $('content').innerHTML='<div class="field codeField"><div class="line"><span class="label">'+(collecting()?'本题编码':solo?'用户编码':'玩家'+author+'的编码')+'</span><small id="count"></small></div>'+ime()+'</div>'+
+ '<div class="field guessEntry"><label for="han">提供候选字</label>'+entry('输入一个符合编码的汉字')+'<div id="feedback" role="status"></div></div>'+
+ '<div class="actions"><button id="submitGuess" class="primary">提交候选字'+icon('arrow')+'</button><button class="link" id="giveUp">'+(collecting()?'放弃，查看全部候选字':'放弃，查看目标字')+'</button></div>';
+ updateCount();
  renderCandidates();
  $('submitGuess').onclick=submit;onEnter(submit);
- $('giveUp').onclick=()=>confirmAction('确定放弃吗？','将公布用户想打的字和拆法，并保留本轮候选字供查看。','放弃并揭晓',()=>finish(false));
+ $('giveUp').onclick=()=>confirmAction('确定放弃吗？',collecting()?'将结束本题，列出全部候选字并标记你找到的字。':'将公布用户想打的字和拆法，并保留本轮候选字供查看。','放弃并揭晓',()=>finish(false));
  if(matchMedia('(min-width:931px)').matches)$('han').focus({preventScroll:true});
 }
 function submit(){
@@ -1977,30 +2170,31 @@ function submit(){
  if(candidates.some(item=>item.word===word)){
   feedback('「'+word+'」已在候选栏中，换一个字试试。');return;
  }
- $('count').textContent='已提交 '+(++attempt)+' 次';
- const path=match(word,digits);
+ attempt++;updateCount();
+ const path=collecting()?practicePool.matches.get(digits).find(item=>item.word===word)?.path:match(word,digits);
  if(!path){
   const reason=match(word)||brief(word)?'编码不符，未入选。':'拆字库无法验证，未入选。';
   feedback(reason+explain(word),'bad');tone([320,240]);return;
  }
  candidates.push({word,path});
- if(word===answer)return finish(true);
+ updateCount();
+ if(collecting()?candidates.length===practicePool.matches.get(digits).length:word===answer)return finish(true);
  renderCandidates();
- feedback('「'+word+'」已入选！'+displayPath(path)+' → '+digits+'。用户还在等另一个字。','good');
+ feedback('「'+word+'」已入选！'+displayPath(path)+' → '+digits+(collecting()?'，还差 '+(practicePool.matches.get(digits).length-candidates.length)+' 字。':'。用户还在等另一个字。'),'good');
  tone([523,740]);scratch=[];foot();
 }
 function renderReview(){
  const all=practicePool.matches.get(digits);
  const found=new Set(candidates.map(item=>item.word));
  // 目标字排在最前，保留玩家其余入选字的顺序，最后列出漏掉的字。
- const list=[{word:answer,path:picks},...candidates.filter(item=>item.word!==answer),
+ const list=[...(collecting()?[]:[{word:answer,path:picks}]),...candidates.filter(item=>item.word!==answer),
   ...all.filter(item=>item.word!==answer&&!found.has(item.word))];
  const box=$('candidates'),panel=box.closest('.ime');
  panel.classList.add('review');
  panel.querySelector('.compose').insertAdjacentHTML('beforeend','<b>合法候选字（'+list.length+'）</b>');
  box.innerHTML=list.map(({word},i)=>{
   const status=found.has(word)?'已入选':'未入选';
-  return '<button class="candidate'+(i===0?' target':'')+(found.has(word)?' found':'')+'" data-index="'+i+'" aria-pressed="false" aria-controls="reviewDetail" aria-label="'+word+'，'+(i===0?'目标字，':'')+status+'，查看拆法">'+word+'</button>';
+  return '<button class="candidate'+(word===answer?' target':'')+(found.has(word)?' found':'')+'" data-index="'+i+'" aria-pressed="false" aria-controls="reviewDetail" aria-label="'+word+'，'+(word===answer?'目标字，':'')+status+'，查看拆法">'+word+'</button>';
  }).join('');
  panel.insertAdjacentHTML('beforeend','<div class="reviewNote"><span>'+(found.size?'✓ 已入选':'本题未入选任何字')+'</span>点击候选字查看拆法</div><div id="reviewDetail" aria-live="polite"></div>');
  function show(i){
@@ -2023,76 +2217,141 @@ function renderReview(){
  show(0);
 }
 function finish(correct){
- phase='end';scratch=[];board();title(correct?'成功上屏！':'目标字揭晓');
+ phase='end';scratch=[];board();title(collecting()?(correct?'全部找齐！':'本题结束'):(correct?'成功上屏！':'目标字揭晓'));
  const stats='共提交 '+attempt+' 次，入选 '+candidates.length+' 字';
  const message=correct?'用户选中了第 '+candidates.length+' 个候选字':'用户想打的是「'+answer+'」';
- $('content').innerHTML='<div class="result"><div class="answer">'+answer+'</div><p class="center">'+(solo?stats:message)+'</p></div>'+
+ const score=collecting()?'<strong class="score">找到 '+candidates.length+' / '+practicePool.matches.get(digits).length+' 字</strong>':'<div class="answer">'+answer+'</div>';
+ $('content').innerHTML='<div class="result">'+score+'<p class="center">'+(solo?stats:message)+'</p></div>'+
  '<div class="field">'+ime()+(solo?'':'<small class="center">'+stats+'</small>')+'</div>'+
  '<button class="primary" id="next">'+(solo?'下一题':'换玩家'+other()+'当用户')+icon('arrow')+'</button>';
  if(solo)renderReview();else renderCandidates();
  $('next').onclick=()=>{round++;if(solo)practice();else{author=other();make()}};
  tone(correct?[523,659,784,1046]:[490,440],.2);
 }
+function changePractice(all){
+ if(!solo||findAll===all)return;
+ const restart=()=>{findAll=all;round=1;practice()};
+ if(phase==='guess'&&(attempt||scratch.length||$('han').value))confirmAction('切换练习玩法？','本题进度将清空，新玩法从第一轮开始。','切换玩法',restart);
+ else restart();
+}
+$('targetMode').onclick=()=>changePractice(false);
+$('allMode').onclick=()=>changePractice(true);
 // 同一编码只参与一次抽签。合法候选按字去重，计数与真输入法共用判定。
 function practiceWeight(count){
  if(count<1)return 0;
  const gap=Math.max(3-count,0,count-5);
  return 1/(1+gap*gap);
 }
+// 每十题安排两道两码、四道三码、四道四码。固定码表缺某种码长时再退到可用长度。
+function nextLength(){
+ if(!lengthBag.length){
+  lengthBag=shuffled([2,2,3,3,3,3,4,4,4,4]);
+  if(lengthBag.at(-1)===2)lengthBag.unshift(lengthBag.pop());
+ }
+ return lengthBag.pop();
+}
+// 先放入几组同码拆法，再随机补足键位。长码也有机会出现多个合法候选字。
+function makePracticeTable(length){
+ const forms=puzzles.filter(p=>p.length===length+1);
+ if(!forms.some(p=>unseen.has(p[0])))forms.forEach(p=>unseen.add(p[0]));
+ const fresh=shuffled(forms.filter(p=>unseen.has(p[0])&&p[0]!==previous));
+ const seed=fresh[0]||shuffled(forms)[0];
+ const keys=shuffled(counts.keys()),assigned=new Map();
+ const rows=counts.map(()=>[]);
+ const code=seed.slice(1).map(part=>{
+  if(!assigned.has(part))assigned.set(part,keys.pop());
+  return assigned.get(part);
+ });
+ const goal=3+Math.floor(Math.random()*2);
+ const added=new Set();
+ for(const p of [seed,...shuffled(forms)]){
+  if(added.has(p[0]))continue;
+  const trial=new Map(assigned);
+  let ok=true;
+  for(const [i,part] of p.slice(1).entries()){
+   if(trial.has(part)&&trial.get(part)!==code[i]){ok=false;break}
+   trial.set(part,code[i]);
+  }
+  if(!ok)continue;
+  const used=counts.map(()=>0);
+  for(const n of trial.values())used[n]++;
+  if(used.some((v,n)=>v>counts[n]))continue;
+  for(const [part,n] of trial)assigned.set(part,n);
+  added.add(p[0]);
+  if(added.size>=goal)break;
+ }
+ for(const [part,n] of assigned)rows[n].push(part);
+ const extra=shuffled(partPool.filter(c=>!assigned.has(c)));
+ return rows.map((row,n)=>shuffled(row.concat(extra.splice(0,counts[n]-row.length))));
+}
 function buildPracticePool(){
  indexWords();
  const groups=new Map();
- function add(puzzle,path){
+ function add(word,path){
   const code=codeOf(path);
   if(!groups.has(code))groups.set(code,[]);
-  groups.get(code).push({puzzle,path});
+  const entries=groups.get(code);
+  if(!entries.some(i=>i.word===word))entries.push({word,path});
  }
  for(const p of puzzles){
   const path=codeFor(p);
-  if(path.every(i=>i.n>=0))add(p,path);
+  if(path.every(i=>i.n>=0))add(p[0],path);
  }
- // 自填码表可能没有练习题库中的拆法，再从完整拆字库找可用的字。
- if(groups.size<2){
-  for(const word of availableWords){
-   const path=match(word);
-   if(path?.length>1&&!groups.get(codeOf(path))?.some(item=>item.puzzle[0]===word))add([word],path);
-  }
- }
- return {rows:table,words:availableWords,groups,matches:new Map(),recent:[]};
+ const pool={rows:table,words:availableWords,groups,matches:new Map(),recent:[],expanded:false};
+ if(!autoRefresh)expandPracticePool(pool);
+ return pool;
 }
-function chooseExercise(pool){
- const groups=[];
- for(const [code,items] of pool.groups){
-  const options=autoRefresh?items.filter(item=>remaining.has(item.puzzle)):items;
-  if(options.length)groups.push({code,options});
+function expandPracticePool(pool){
+ if(pool.expanded)return;
+ pool.expanded=true;
+ // 固定表不能为某个字另换键位。用字库补齐这张表上稀缺的三、四码题。
+ const lengths=[2,3,4].filter(n=>[...pool.groups.keys()].filter(code=>code.length===n).length<8);
+ if(!lengths.length)return;
+ for(const word of pool.words){
+  const path=match(word);
+  if(!path||!lengths.includes(path.length))continue;
+  const code=codeOf(path);
+  if(!pool.groups.has(code))pool.groups.set(code,[{word,path}]);
  }
- // 固定码表时避开最近几题，但小题库仍可循环使用。
- const recent=groups.length>1?pool.recent.slice(-Math.min(4,groups.length-1)):[];
- const eligible=groups.filter(g=>!recent.includes(g.code)&&g.options.some(item=>item.puzzle[0]!==previous));
- // 只对抽取的一批编码计数，控制大码表上的出题耗时。
- const batch=shuffled(eligible.length?eligible:groups).slice(0,12);
+}
+function chooseExercise(pool,length){
+ const eligible=[...pool.groups].map(([code,options])=>({code,options}));
+ const byLength=eligible.filter(g=>g.code.length===length);
+ let groups=byLength.length?byLength:eligible;
+ const recent=pool.recent.slice(-Math.min(4,Math.floor(groups.length/2) || 1));
+ const distinct=groups.filter(g=>!recent.includes(g.code)&&g.options.some(i=>i.word!==previous));
+ if(distinct.length)groups=distinct;
+ if(!collecting()&&autoRefresh){
+  const fresh=groups.filter(g=>g.options.some(i=>unseen.has(i.word)));
+  if(fresh.length)groups=fresh;
+ }
+ // 同一编码只参加一次抽签。抽样限制每次需要遍历字库的次数。
+ const batch=shuffled(groups).slice(0,12);
  let total=0;
  for(const entry of batch){
   const code=entry.code;
   if(!pool.matches.has(code))pool.matches.set(code,legalCandidates(code,pool.words));
-  total+=practiceWeight(pool.matches.get(code).length);
+  const count=pool.matches.get(code).length;
+  total+=practiceWeight(count)*(count===1?(collecting()?0.03:0.45):1);
   entry.limit=total;
  }
  const ticket=Math.random()*total;
  const chosen=batch.find(item=>ticket<item.limit);
  pool.recent.push(chosen.code);
  if(pool.recent.length>4)pool.recent.shift();
- const others=chosen.options.filter(item=>item.puzzle[0]!==previous);
- const options=others.length?others:chosen.options;
- return options[Math.floor(Math.random()*options.length)];
+ digits=chosen.code;
+ if(collecting())return;
+ const others=chosen.options.filter(item=>item.word!==previous);
+ const options=shuffled(others.length?others:chosen.options);
+ const item=options.find(item=>unseen.has(item.word))||options[0];
+ picks=item.path;answer=previous=item.word;
+ unseen.delete(answer);
 }
 function practice(forceRefresh=false){
  clearTurn();
+ const length=nextLength();
  if(autoRefresh||forceRefresh){
-  if(!remaining.size)for(const p of puzzles)remaining.add(p);
-  const seeds=shuffled(autoRefresh?remaining:puzzles);
-  const seed=seeds.find(p=>p[0]!==previous)||seeds[0];
-  table=makeTable(seed.slice(1));
+  table=makePracticeTable(length);
   practicePool=buildPracticePool();
  }else{
   if(!practicePool){
@@ -2100,15 +2359,14 @@ function practice(forceRefresh=false){
    practicePool=buildPracticePool();
   }
   table=practicePool.rows;
+  expandPracticePool(practicePool);
   if(!practicePool.groups.size){
    phase='empty';board();title('单人练习');
    $('content').innerHTML='<p class="center">当前码表拼不出可练习的组合。换一张码表，或回到双人模式编辑键位。</p><button class="primary" id="newPractice">换一张开始练习</button>';
    $('newPractice').onclick=()=>practice(true);return;
   }
  }
- const {puzzle,path}=chooseExercise(practicePool);
- if(autoRefresh)remaining.delete(puzzle);
- answer=previous=puzzle[0];picks=path;digits=codeOf(path);guess();
+ chooseExercise(practicePool,length);guess();
 }
 // 真输入法只对当前码表能组成的字逐个核验，保留一字多拆和重复键位。
 let textDraft='',selected=0,availableWords=[];
@@ -2244,7 +2502,9 @@ function resizeRows(current){
 function replaceTable(rows){
  practicePool=null;
  keyReserves=rows.map(()=>[]);
- table=rows;digits='';board();if(phase==='type')indexWords();press('clear');tone([490,610]);
+ table=rows;digits='';board();
+ if(phase==='type'){indexWords();showDigits()}else autoEncode();
+ tone([490,610]);
 }
 $('uniform').innerHTML=sizeOptions.map(n=>'<button class="minor" data-size="'+n+'">'+n+' 个</button>').join('');
 $('perKey').innerHTML=colors.map((color,n)=>
@@ -2305,7 +2565,7 @@ $('applySize').onclick=()=>{
   practicePool=null;
   table=resizeRows(table);board();
   if(phase==='type'){indexWords();suggest()}
-  else feedback('');
+  else autoEncode();
  }
  const message=refreshChanged?(autoRefresh?'单人练习将每题自动换表':'单人练习将沿用同一张码表'):'设置已保存';
  toast(saved?message:'设置仅在本次打开期间生效');
@@ -2339,7 +2599,7 @@ $('addCustom').onclick=()=>{
  }
  custom.set(c,parts);practicePool=null;
  $('custom').close();toast('已补充「'+c+'」的拆法');
- if(phase==='type'){indexWords();suggest()}else feedback('');
+ if(phase==='type'){indexWords();suggest()}else autoEncode();
 };
 $('custom').onclose=()=>{$('customWord').value='';$('customParts').value='';$('customMessage').textContent=''};
 // 编辑时只修改草稿，确认后才更新游戏中的码表。
@@ -2402,10 +2662,36 @@ function saveTable(){
  if(rows.some((r,n)=>r.join('')!==table[n].join(''))){
   const entered=digits;
   replaceTable(rows);
-  if(entered)toast('已更新键位，请重新输入编码');
+  if(entered)toast(autoCode?'已按新键位自动取码':'键位已更新');
  }
 }
 $('save').onclick=saveTable;
+// 浏览器弹出系统输入法时，布局视口可能不变，实际能看见的高度由 visualViewport 决定。
+function fitInputView(){
+ const viewport=window.visualViewport;
+ const h=viewport?.height??innerHeight;
+ const active=document.activeElement;
+ const focused=active?.id==='han'||active?.id==='textOutput';
+ const compact=focused&&innerWidth<=930&&h<580&&(!viewport||viewport.scale<=1.05);
+ document.body.classList.toggle('focusView',compact);
+ document.body.classList.toggle('tight',compact&&h<345);
+ if(!compact)return;
+ document.body.style.setProperty('--vp-height',Math.floor(h)+'px');
+ document.body.style.setProperty('--vp-top',(viewport?.offsetTop??0)+'px');
+}
+window.visualViewport?.addEventListener('resize',fitInputView);
+window.visualViewport?.addEventListener('scroll',fitInputView);
+window.addEventListener('resize',fitInputView);
+document.addEventListener('focusin',fitInputView);
+document.addEventListener('focusout',()=>requestAnimationFrame(fitInputView));
+// 点击屏幕键盘或提交时保留焦点，避免软键盘反复开合导致点击错位。
+document.querySelector('main').addEventListener('pointerdown',e=>{
+ if(document.body.classList.contains('focusView')&&e.target.closest('button'))e.preventDefault();
+});
+$('foldKeyboard').onclick=()=>{
+ document.activeElement?.blur();
+ fitInputView();
+};
 soundButton();make();
 </script>
 </body>
