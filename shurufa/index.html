@@ -1,0 +1,2412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f7ef">
+<title>拆字输入法 · 双人汉字游戏</title>
+<style>
+:root{
+ --ink:#262534;--yellow:#ffda54;--paper:#fffef9;--muted:#696877;
+ --purple:#d6ccff;--border:2.5px solid var(--ink);
+ --shadow:4px 5px 0 var(--ink);--small:2px 2px 0 var(--ink);
+ font-family:"MiSans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ color:var(--ink);font-weight:500;
+}
+*{box-sizing:border-box}
+body{margin:0;background-color:#f9f7ef;background-image:linear-gradient(#dad5c655 1px,transparent 1px),linear-gradient(90deg,#dad5c655 1px,transparent 1px);background-size:28px 28px;background-position:center top;min-height:100vh}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit;background:none;border:none;min-width:0;padding:0}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;transition:background-color .14s,transform .14s,box-shadow .14s}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #7160d1;outline-offset:3px}
+svg{display:block;flex-shrink:0}
+.icon{width:21px;height:21px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.1}
+[hidden]{display:none!important}
+.shell{max-width:1176px;padding:0 32px 40px;margin:auto;position:relative}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:clamp(28px,5.6vh,68px) 0 clamp(26px,4.8vh,54px)}
+.logo{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.logo svg{width:62px;height:60px;overflow:visible}
+h1{font-size:35px;letter-spacing:1px;line-height:1.2;font-weight:950;-webkit-text-stroke:1px}
+.tools{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.round,.btn,.modes,.primary,.minor{border:2px solid var(--ink);background:var(--paper);font-size:16px;font-weight:750;white-space:nowrap;box-shadow:var(--small)}
+.round{border-radius:50%;width:44px;height:44px}
+.btn{border-radius:24px;padding:0 18px;height:44px}
+.modes{padding:4px;border-radius:30px;gap:3px;display:flex;align-items:center}
+.modes button{font-weight:750;height:40px;padding:0 22px;border:2px solid transparent;border-radius:24px}
+.modes [aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}
+.modes [aria-pressed=false]:hover,.btn:hover,.minor:hover,.round:hover{background:#fff2b8}
+button:is(.round,.btn,.minor,.primary):active{box-shadow:none;transform:translate(2px,2px)}
+main{display:grid;grid-template-columns:1.58fr 1fr;gap:28px}
+.card,dialog{background:var(--paper);border:var(--border);border-radius:24px;box-shadow:var(--shadow);min-width:0}
+.card{overflow:hidden}
+.board{display:flex;flex-direction:column;padding:26px 26px 0}
+.boardhead,.line,.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:25px;font-weight:900;line-height:1.3}
+.boardhead h2,.dialoghead h2{display:flex;align-items:center;gap:10px}
+.boardhead h2 svg{width:29px;height:29px}
+.boardhead .tools{gap:12px}
+.minor{height:37px;gap:6px;font-size:15px;border-radius:11px;padding:0 14px;box-shadow:1px 2px var(--ink)}
+.minor .icon,.link .icon{width:18px;height:18px}
+.foot{border-top:2px dashed #d8d5cc;min-height:76px;display:flex;justify-content:center;align-items:center;gap:12px;font-size:16px;line-height:1.4;flex-wrap:wrap;padding:14px 0}
+.foot .hint{color:#64616d;display:inline-flex;gap:7px;align-items:center;font-weight:650}
+.foot .hint svg{width:25px;height:29px}
+.formula,.chips{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.formula{font-size:21px;gap:8px;font-weight:750}
+.formula i{font-size:.82em;font-style:normal;color:#777582;font-weight:600}
+.chip{display:inline-grid;place-items:center;background:var(--tint);font-size:19px;border:1.8px solid var(--ink);border-radius:7px;width:30px;height:32px}
+.play{display:flex;flex-direction:column}
+.banner{position:relative;background-color:var(--purple);background-image:radial-gradient(#fff7 1.2px,transparent 1.5px);background-size:14px 14px;border-bottom:var(--border);min-height:clamp(144px,18vh,172px);overflow:hidden;display:flex;flex-direction:column;align-items:start;justify-content:center;gap:13px;padding:0 7%}
+.banner h2{position:relative;font-size:clamp(26px,2.67vw,33px);letter-spacing:1px;font-weight:950;-webkit-text-stroke:.45px;z-index:1}
+.banner h2:after{content:"";z-index:-1;position:absolute;left:-3px;right:-3px;bottom:1px;background:var(--yellow);height:10px;border-radius:55% 35% 50% 25%;transform:rotate(-2deg)}
+.tag{border:2px solid var(--ink);background:var(--paper);border-radius:18px;padding:4px 14px;display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:800}
+.tag b{font-family:Arial,sans-serif;font-size:17px}
+.rabbit{position:absolute;right:1.2%;bottom:-2px;width:48%;height:97%}
+.content{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:25px;padding:27px 7% 30px}
+.field{display:flex;flex-direction:column;gap:12px}
+label,.label{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}
+.link{font-size:14px;gap:5px;color:#575567;font-weight:650}
+.link:hover{color:#6652cd}
+.link:disabled{color:#8a8991}
+.entry{height:61px;border:2px solid var(--ink);background:white;border-radius:13px;display:flex;align-items:center;padding:0 5px 0 17px}
+.entry:focus-within{box-shadow:0 0 0 3px var(--purple)}
+.entry input{flex:1;height:100%;outline:none;font-size:25px;font-weight:700;width:0}
+.entry input::placeholder{font-weight:500;font-size:17px;color:#898792;vertical-align:middle}
+.entry input:placeholder-shown{font-size:17px}
+.entry button{height:45px;width:45px;color:#666578;border-radius:9px}
+.entry button:hover{background:#f2f1f9}
+.entry .icon{width:23px;height:23px}
+.primary{background:var(--yellow);border:var(--border);box-shadow:3px 4px var(--ink);font-size:19px;border-radius:14px;font-weight:850;min-height:56px;width:100%;gap:12px}
+.primary:hover{background:#ffcf33;transform:translateY(-2px);box-shadow:3px 6px var(--ink)}
+.primary .icon{width:24px;height:24px;stroke-width:2.4}
+.actions{display:flex;flex-direction:column;gap:16px;align-items:center}
+.center{text-align:center;line-height:1.7;color:var(--muted)}
+.result{display:flex;flex-direction:column;align-items:center;gap:16px}
+.answer{font-size:58px;font-weight:800;line-height:1.35}
+.result .formula{font-size:23px}
+.scratch{overflow-wrap:anywhere;font-size:23px;letter-spacing:4px}
+dialog{color:inherit;width:min(440px,93vw);max-height:90dvh;padding:27px;margin:auto}
+dialog::backdrop{background:#24233866;backdrop-filter:blur(5px)}
+.dialoghead{margin-bottom:20px}
+.dialoghead button{width:34px;height:34px;border-radius:50%;background:#f2f0e7}
+dialog p,li{font-size:16px;line-height:1.75}
+dialog p+button,dialog .actions{margin-top:24px}
+dialog .primary{min-height:50px;font-size:17px}
+ol{padding-left:23px}
+li{margin:10px 0}
+li::marker{font-weight:900}
+#handoff{text-align:center;padding:40px 26px}
+#handoff svg{width:82px;height:82px;margin:0 auto 20px}
+#handoff h2{margin-bottom:12px}
+#editor{width:min(670px,94vw)}
+.editgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);grid-auto-flow:column;gap:10px 16px;margin:16px 0}
+.editrow{display:flex;align-items:stretch;gap:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.editrow .num{font-size:21px;width:39px}
+.editrow input{font-size:20px;flex:1;letter-spacing:4px;padding:9px;outline:none;background:#fff}
+.editrow:focus-within{box-shadow:0 0 0 3px #b7a6fb}
+.editrow.bad{border-color:#c94735}
+.bank{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.bank button{background:#f2effa;border-radius:7px;width:32px;height:32px;font-size:19px}
+.bank button:hover{background:var(--purple)}
+#editHelp,small{font-size:14px;color:var(--muted);line-height:1.6}
+#editMsg{font-size:14px;color:#a3432d}
+#editor .actions{margin-top:17px}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;font-weight:650;border-radius:30px;padding:12px 22px;box-shadow:0 3px 12px #29253326;z-index:4;text-align:center;width:max-content;max-width:94vw;pointer-events:none}
+@media(min-width:981px) and (max-height:760px){
+ header{padding-block:20px 23px}.grid{margin-block:18px;row-gap:12px}.foot{min-height:64px}.board{padding-top:22px}.content{padding-block:22px 25px;gap:19px}.banner{min-height:135px}
+}
+@media(max-width:1080px){
+ .shell{padding-inline:22px} main{gap:20px}.board{padding-inline:18px}.grid{column-gap:12px}.num{font-size:25px}.content{padding-inline:6%}
+ .modes button{padding-inline:15px}.logo{gap:8px}h1{font-size:31px}
+}
+@media(max-width:930px){
+ .shell{max-width:740px}header{padding:24px 0;grid-template-columns:auto auto;row-gap:22px}
+ .logo svg{width:52px;height:50px}.modes{grid-row:2;grid-column:1/-1;justify-self:center}
+ .modes button{padding-inline:25px}
+ main{grid-template-columns:1fr}.grid{margin:16px 0;gap:10px 14px}.board{padding-top:18px}
+ 
+ .foot{min-height:55px;padding-block:10px}.banner{min-height:103px;flex-direction:row;align-items:center;justify-content:flex-start;gap:15px;padding:0 5%}
+ .rabbit{width:160px;right:4%}.content{padding:20px 5% 24px;gap:20px}.field{gap:9px}.entry{height:54px}
+}
+@media(max-width:600px){
+ .shell{padding:0 13px 26px 11px}header{padding:15px 3px 17px;gap:13px 4px}
+ .logo{gap:6px}.logo svg{width:41px;height:41px}h1{font-size:24px;letter-spacing:0;-webkit-text-stroke:.6px}
+ .tools,.boardhead .tools{gap:8px}.round,.btn{height:35px;font-size:13px;gap:4px;box-shadow:1px 1px var(--ink)}
+ .round{width:35px}.btn{padding-inline:10px}.icon{width:18px;height:18px}
+ .modes{padding:3px;box-shadow:1px 2px var(--ink)}.modes button{height:33px;padding-inline:16px;font-size:14px;gap:6px}
+ main{gap:16px}.card{border-width:2px;border-radius:17px;box-shadow:3px 3px var(--ink)}
+ .board{padding:12px 10px 0}.boardhead h2{font-size:18px;gap:5px}.boardhead h2 svg{width:21px;height:21px}
+ .minor{font-size:13px;padding-inline:8px;height:31px;gap:4px;border-radius:9px;box-shadow:1px 1px var(--ink)}
+ .minor .icon{width:15px;height:15px}.grid{margin:12px 0;gap:7px}
+ 
+ .foot{min-height:44px;padding-block:8px;font-size:13px;gap:7px}.foot .hint{gap:4px}.foot .hint svg{width:19px;height:22px}
+ .formula{font-size:16px;gap:4px}.chips{gap:4px}.chip{font-size:15px;width:23px;height:25px;border-radius:6px}
+ .banner{min-height:76px;padding:0 14px;gap:9px}.banner h2{font-size:22px;letter-spacing:0}.tag{font-size:12px;gap:3px;padding:3px 7px}.tag b{font-size:14px}
+ .rabbit{width:30%;right:1%}.content{padding:16px 16px 20px;gap:15px}
+ .label,label{font-size:16px}.entry{height:46px;padding-left:12px}.field{gap:7px}
+ .empty,.entry input::placeholder{font-size:15px}.entry input:placeholder-shown{font-size:16px}
+ .primary{min-height:49px;font-size:17px;box-shadow:2px 3px var(--ink)}
+ dialog{padding:20px 16px}.editgrid{grid-template-columns:1fr;grid-template-rows:auto;grid-auto-flow:row;gap:7px}.editrow input{font-size:18px;padding:5px 10px}.editrow .num{font-size:17px}.dialoghead h2{font-size:21px}
+}
+@media(max-width:360px){.logo svg{width:34px}.logo h1{font-size:21px}.foot .hint svg{display:none}.grid{gap:5px}.board{padding-inline:7px}.banner h2{font-size:19px}.foot{gap:4px}.formula{font-size:15px;gap:2px}.foot>.icon{width:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.board{background:#eceaf6;padding:24px 25px 0;box-shadow:inset 0 -5px #ccc8e0,var(--shadow)}
+.boardhead h2 svg{width:32px;height:32px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:15px 14px;margin:23px 0 20px;flex:1}
+.key{position:relative;display:flex;flex-direction:column;gap:5px;min-height:clamp(88px,11.5vh,109px);background:#fffefa;border:2px solid var(--ink);border-radius:15px;box-shadow:inset 0 -5px #dfddeb,0 3px var(--ink);padding:6px 5px 11px;transition:background .12s,transform .1s,box-shadow .1s;user-select:none;-webkit-tap-highlight-color:transparent}
+.key{justify-content:center;align-items:center}
+.key strong{font:900 32px/1.1 "Trebuchet MS",Arial,sans-serif;-webkit-text-stroke:.6px}
+.key .caps{font-size:clamp(17px,1.64vw,21px);font-weight:650;color:#454359;display:flex;align-items:center;justify-content:space-evenly;width:96%;line-height:1.3}
+.key .dense{font-size:clamp(15px,1.45vw,19px)}
+.key.fn{flex-direction:row;gap:9px;font-size:18px;font-weight:750;background:#dad4f8;box-shadow:inset 0 -5px #bab3df,0 3px var(--ink)}
+
+.key#erase,.key#clear{background:#d9d3f6}
+.key.fn svg{width:24px;height:24px}
+.key.match{background:#fff1af;box-shadow:inset 0 -5px #f4d967,0 3px var(--ink)}
+button.key:enabled:hover{background:#fff4bf}
+.key:enabled:active,.key.down{transform:translateY(3px);box-shadow:inset 0 -1px #f7c843,0 0 var(--ink);background:#ffda54!important}
+.key:disabled{color:inherit;opacity:1}
+.key .caps button{flex:1;font:inherit;display:block;line-height:1.5;border-radius:5px}
+.key .caps button:hover{background:#b9acfa;color:var(--ink)}
+.key.fn.scratchKey{font-size:16px}
+.foot{min-height:70px;border-color:#cbc7db}
+.num{display:grid;place-items:center;background:var(--tint);border-right:2px solid var(--ink);flex-shrink:0}
+.banner{min-height:clamp(120px,16vh,150px)}
+.banner h2{font-size:clamp(24px,2.25vw,29px);letter-spacing:0}
+.rabbit{right:0;width:43%}
+.content{padding:24px 6% 27px;gap:19px}
+.field{gap:9px}
+.entry{height:55px}
+.entry input::placeholder{font-size:16px}
+.ime{border:2px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 3px #e0dcee;overflow:hidden}
+.compose{min-height:59px;display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1.5px solid #d5d2e4;background:#f7f6fe}
+.lang{display:grid;place-items:center;flex:none;background:#6b57ca;color:white;border-radius:7px;width:31px;height:31px;font-size:18px;font-weight:750}
+#digits{color:#5945bc;font:bold 29px/1.3 Consolas,monospace;letter-spacing:3px;overflow-wrap:anywhere}
+.typing #digits:after{content:"";height:26px;border-right:2px solid #7060cf;display:inline-block;vertical-align:-3px;animation:blink 1.3s step-end infinite}
+@keyframes blink{60%{opacity:.16}}
+#digits:empty+.placeholder{display:block;color:#75718b;font-size:15px}
+.placeholder{display:none}
+.candidates{display:flex;align-items:center;min-height:61px;padding:9px 12px;gap:6px;flex-wrap:wrap;max-height:150px;overflow:auto}
+.candidates small{font-size:15px;color:#797587;padding-left:2px}
+.candidate{display:inline-flex;align-items:baseline;gap:4px;padding:4px 9px;border-radius:7px;font-weight:700;font-size:23px;line-height:1.32;background:#efedff;color:#433882}
+.candidate i{font:600 14px Arial,sans-serif}
+.candidate.selected{color:white;background:#6550c4}
+.check{font-size:15px;font-weight:600;line-height:1.55;overflow-wrap:anywhere;color:#5e586f}
+#feedback:empty{display:none}
+.check.good{color:#136649}
+.check.bad{color:#ae3c28}
+.check button{text-decoration:underline;color:#5242af;margin-left:5px}
+.mini{font-size:14px;color:#6250ad;font-weight:700}
+.candidate:hover{box-shadow:0 0 0 2px #9285cf}
+.review .compose{min-height:49px}
+.review .compose b{margin-left:auto;font-size:15px;white-space:nowrap}
+.review .candidates{gap:8px;max-height:166px;padding:12px;align-content:flex-start}
+.review .candidate{position:relative;align-items:center;justify-content:center;width:44px;height:42px;padding:0;color:#373155}
+.review .candidate.target{background:var(--yellow);color:var(--ink)}
+.review .candidate[aria-pressed=true]{outline:2px solid #6952c9;outline-offset:1px}
+.review .candidate.found:after{content:"✓";position:absolute;right:-3px;top:-4px;color:white;background:#15785c;font:bold 11px/16px Arial,sans-serif;border-radius:50%;width:16px}
+.review .candidate:focus-visible{outline-offset:1px;outline:2px solid var(--ink)}
+.reviewNote{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 13px 9px;font-size:13px;color:#686276}
+.reviewNote span{color:#136649;font-weight:700}
+#reviewDetail{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;background:#f7f6fe;border-top:1px solid #d5d2e4;padding:12px 6px}
+#reviewDetail .formula{gap:5px}
+#reviewDetail .chips{gap:4px}
+.key .caps .reviewPart{background:#6a52c3;color:white;border-radius:5px;box-shadow:0 0 0 2px #6a52c3}
+@media(max-width:600px){
+ .review .candidate{width:39px;height:37px}
+ .review .candidates{max-height:151px;padding:10px}
+ .review .compose{min-height:41px}
+ .review .compose b{font-size:13px}
+ #reviewDetail{gap:6px;padding-block:10px}
+}
+#play .actions{gap:13px}
+#play[data-mode="guess"] .content{gap:15px;padding-block:22px}
+#play[data-mode="end"] .content{gap:14px}
+.result{gap:8px}
+.result .answer{line-height:1.1}
+#custom{width:min(500px,93vw)}
+#custom .entry{margin:9px 0 15px}
+#custom .entry input{letter-spacing:3px}
+#custom .primary{margin-top:12px}
+#custom .check{margin:12px 0}
+#helpData{font-size:13px;color:var(--muted);margin-top:14px}
+#helpData a{color:#5945bc}
+@media(max-height:760px) and (min-width:931px){
+ .banner{min-height:107px}.grid{gap:13px 12px;margin:19px 0}.key{min-height:80px}.foot{min-height:60px}.content,#play[data-mode="guess"] .content{padding:17px 6% 22px;gap:14px}.compose,.candidates{min-height:52px}.board{padding-top:20px}
+}
+@media(max-width:1070px){
+ .board{padding-inline:16px}.grid{column-gap:10px}.key .caps{font-size:17px;width:100%}.key .dense{font-size:15px}
+}
+@media(max-width:930px){
+ .key{min-height:72px;gap:3px}.key strong{font-size:27px}.key .caps{font-size:19px}.key .dense{font-size:17px}
+ .grid{margin:15px 0;gap:12px}.board{padding-top:16px}.foot{min-height:54px}
+ .banner{min-height:90px}.rabbit{width:145px;right:4%}
+ .content,#play[data-mode="guess"] .content{padding:17px 5% 23px;gap:16px}
+}
+@media(max-width:600px){
+ .shell{padding-bottom:17px}
+ .board{padding:11px 10px 0;box-shadow:inset 0 -3px #ccc8e0,3px 3px var(--ink)}
+ .boardhead h2 svg{width:24px;height:24px}.grid{gap:9px 7px;margin:12px 0 11px}
+ .key{min-height:57px;border-radius:10px;gap:2px;padding:4px 2px 7px;border-width:1.6px;box-shadow:inset 0 -3px #dfddeb,0 2px var(--ink)}
+ .key strong{font-size:22px}.key .caps{font-size:clamp(13px,3.75vw,17px);font-weight:650;line-height:1.2}
+ .key .dense{font-size:clamp(12px,3.18vw,16px);display:grid;grid-template-columns:repeat(4,1fr)}
+ .key .dense span{justify-self:center}
+ .key .caps .reviewPart{box-shadow:none;border-radius:3px}
+ .key.fn,.key.fn.scratchKey{font-size:14px;gap:5px;box-shadow:inset 0 -3px #bab3df,0 2px var(--ink)}
+ .key.fn svg{width:18px;height:18px}.foot{min-height:40px;padding:7px 0 9px}
+ .banner{min-height:69px}.banner h2{font-size:21px}.rabbit{width:28%;right:2%}
+ .content,#play[data-mode="guess"] .content{padding:13px 14px 17px;gap:12px}.entry{height:44px}
+ .field{gap:6px}.compose,.candidates{min-height:43px;padding:5px 10px}.compose{gap:8px}
+ .lang{width:26px;height:26px;font-size:16px}#digits{font-size:23px}.typing #digits:after{height:21px}
+ .candidates small,#digits:empty+.placeholder,.check,.mini{font-size:13px}.candidate{font-size:20px}
+ #play .actions{gap:10px}.label,label{font-size:15px}.primary{min-height:46px}
+}
+@media(max-width:360px){
+ .banner h2{font-size:17px}.key .caps{font-size:12px}.key.fn,.key.fn.scratchKey{font-size:13px}.key{min-height:53px}
+ h1{font-size:19px}.btn{padding-inline:6px}.tools{gap:5px}
+}
+.modes button{padding-inline:16px}
+#play[data-mode="type"] .content{gap:17px;padding-block:21px 25px}
+#textOutput{display:block;resize:vertical;min-height:80px;height:91px;width:100%;font:600 22px/1.45 "MiSans","Microsoft YaHei",sans-serif;color:inherit;border:2px solid var(--ink);border-radius:13px;background:white;padding:10px 14px}
+#textOutput:focus-visible{outline:3px solid var(--purple)}
+#textOutput::placeholder{font-size:16px;font-weight:500;color:#858397}
+#play[data-mode="type"] .candidates{gap:6px;max-height:148px}
+#play[data-mode="type"] .candidate{padding-inline:8px}
+#play[data-mode="type"] .candidate i{min-width:9px}
+#play[data-mode="type"] .candidate:hover{box-shadow:0 0 0 2px #8775dd}
+#play[data-mode="type"] .primary:disabled{background:#f1ebd1;box-shadow:2px 2px var(--ink);color:#73717b;transform:none}
+#play[data-mode="type"] .line .link{font-size:14px}
+#typingHelp{font-size:14px;color:#686276;text-align:center}
+@media(max-width:1080px){.modes button{padding-inline:11px;gap:6px}}
+@media(max-width:930px){.modes button{padding-inline:20px}}
+@media(max-width:600px){
+ .modes{width:min(100%,420px);gap:0}.modes button{flex:1;padding:0 2px;gap:4px;font-size:13px}
+ #play[data-mode="type"] .content{padding:12px 14px 17px;gap:12px}
+ #textOutput{min-height:56px;height:62px;font-size:19px;padding:6px 10px}
+ #typingHelp{font-size:12px}
+ #play[data-mode="type"] .candidates{max-height:122px}
+}
+@media(max-width:359px){.modes button{font-size:12px}.modes button .icon{width:15px}}
+#settings{width:min(492px,94vw)}
+#settings .dialoghead{margin-bottom:18px}
+#settings .dialoghead .icon{width:24px;height:24px}
+#settings .label{font-size:16px}
+#uniform{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:10px 0 21px}
+#uniform button{padding:0;height:39px}
+#uniform [aria-pressed=true]{background:var(--yellow)}
+#perKey{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:9px 14px;margin:10px 0 14px}
+.counter{display:flex;align-items:stretch;border:2px solid var(--ink);background:white;border-radius:11px;overflow:hidden}
+.counter .num{width:24%;font-size:20px}
+.counter output,.counter button{display:grid;place-items:center;flex:1;min-height:36px;font:700 18px Arial,sans-serif}
+.counter button{font-size:21px;color:#534c79}
+.counter button:disabled{color:#c1bfcb}
+.counter button:enabled:hover{background:#eeeaff}
+.counter button:focus-visible{outline-offset:-3px}
+#sizeNotice{font-size:14px;color:var(--muted);line-height:1.65}
+#settings .practiceOption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 14px;border-radius:13px;background:#eeebff;cursor:pointer;font-size:16px}
+.practiceOption small{display:block;font-weight:500;font-size:13px;margin-top:3px}
+#autoRefresh{appearance:none;cursor:pointer;flex:none;margin:0;width:46px;height:26px;border:2px solid var(--ink);border-radius:16px;background:#d6d4de;display:flex;align-items:center;padding:2px;transition:background .15s}
+#autoRefresh:checked{background:var(--yellow)}
+#autoRefresh:before{content:"";width:15px;height:15px;background:white;border-radius:50%;border:2px solid var(--ink);transition:transform .14s}
+#autoRefresh:checked:before{transform:translateX(19px)}
+#settings .actions{margin-top:17px}
+@media(max-height:785px){
+ #settings{padding-block:16px}
+ #settings .dialoghead,#settings .practiceOption{margin-bottom:12px}
+ #settings .practiceOption{padding:9px 12px}
+ #perKey{row-gap:6px;margin-block:8px}
+ #uniform{margin-block:8px 13px}
+ .counter output,.counter button{min-height:32px}
+}
+@media(max-width:600px){
+ #settingsBtn{padding:0;width:33px}
+ #settingsBtn span{display:none}
+ #settingsBtn .icon{width:18px;height:18px}
+ #settings #uniform{gap:6px;margin-bottom:15px}
+ #perKey{gap:7px 9px}
+ #settings #uniform button,.counter output,.counter button{min-height:33px;height:33px}
+ #settings .actions{margin-top:12px}
+}
+@media(max-width:360px){
+ .boardhead .tools{gap:5px}
+ .boardhead .minor{padding-inline:6px}
+ .boardhead h2{font-size:16px;white-space:nowrap}
+ .boardhead h2 svg{display:none}
+ #settingsBtn{width:30px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="settingsIcon" viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h3m5 0h10"/><circle cx="8.5" cy="6" r="2.4"/><circle cx="15.5" cy="12" r="2.4"/><circle cx="8.5" cy="18" r="2.4"/></symbol>
+ <symbol id="computer" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2.5"/><path d="M12 18v3m-5 0h10M5 14h14"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+ <symbol id="eraseIcon" viewBox="0 0 24 24"><path d="M9 5H21a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-7-7Z M12 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="deleteAll" viewBox="0 0 24 24"><path d="M8 20h13M4 14l10-11a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L12 20H8L4 17a2 2 0 0 1 0-3ZM8 10l8 6"/></symbol>
+ <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18.5 14.5Q22 16 22 20"/></symbol>
+ <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9 9a3.1 3 0 1 1 5 2.3q-2 1.2-2 2.7M12 17v.1"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l5-5v16l-5-5H2zM15 8.5a5 5 0 0 1 0 7M18 5a9 9 0 0 1 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h4l5-5v16l-5-5H2zM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2q3 0 5 3M14 15q2 3 5 3h2m-3-3 3 3-3 3M3 18h2C12 18 12 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 12-12q1.5-1.5 3 0l2 2q1.5 1.5 0 3L9 20l-6 1zM14 5l5 5M5 15l4 4"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12q10.5-16 21 0-10.5 16-21 0z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+ <symbol id="closed" viewBox="0 0 24 24"><path d="m3 3 18 18M5.5 7Q3 9 1.5 12q5 8 14 7m4-3 3-4Q17 3 10 5M9 10q-1 6 5 5"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 6v3"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="tap" viewBox="0 0 24 24"><path d="M7.5 13V5.8a2 2 0 0 1 4 0V11 9a2 2 0 0 1 4 1v1a2 2 0 0 1 3.6 1v1a1.8 1.8 0 0 1 3.4 1v2q-.2 4-3 6H10Q7 20 4 15q-1-3 2-2l1.5 1M3.5 6H1M5 2 3 .5M14 2l2-1"/></symbol>
+ <symbol id="bulb" viewBox="0 0 32 36">
+ <g stroke="#262534" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+ <path fill="#ffda54" d="M12 26C12 22 6 21 6 14.5a10 10 0 0 1 20 0C26 21 20 22 20 26Z"/>
+ <path d="M12 29h8m-6 3.5h4M16 25v-7l-3-3m3 3 3-3M4 5 2 3m26 2 2-2M3 15H1m28 0h2" fill="none"/>
+ <path d="M11 12q1-3 4-3" stroke="white"/></g></symbol>
+ <symbol id="bunny" viewBox="0 0 206 165">
+ <g stroke="#262534" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#ffdc52" d="M28 45q2 13 13 14-11 3-13 15-2-12-13-15 11-2 13-14Z"/>
+ <path fill="white" d="M174 22q2 9 10 11-8 2-10 10-2-8-10-10 8-2 10-11Z"/>
+ <path fill="none" d="M43 26 35 16m19 7-2-13M184 63l10-7m-8 18 14 1"/>
+ <path fill="#fffdf7" d="M71 170Q72 139 99 131L147 133Q171 143 171 170"/>
+ <path fill="#fffdf7" d="M85 67C66 41 65 13 78 10 92 7 105 36 108 59Q118 58 126 60C127 33 140 6 153 10 168 15 158 50 145 69 164 78 178 100 174 119 169 145 141 152 112 151 77 151 49 139 49 114 48 94 63 76 85 67Z"/>
+ <g fill="#ffb4b7" stroke="none">
+ <path d="M90 62C80 40 75 23 81 22 86 21 94 40 99 60Z"/>
+ <path d="M134 60C136 41 146 20 151 22 157 25 146 49 140 63Z"/>
+ <ellipse cx="76" cy="120" rx="11" ry="6.5"/><ellipse cx="143" cy="120" rx="11" ry="6.5"/></g>
+ <g fill="#262534" stroke="none"><ellipse cx="87" cy="106" rx="5" ry="7.3"/><ellipse cx="131" cy="106" rx="5" ry="7.3"/></g>
+ <path d="M100 116q3 8 9 1 5 7 9-1" fill="none"/>
+ <path d="M136 158q-5-18 10-20 14-2 15 17 2 10-12 10-11 0-13-7Z" fill="#fffdf7"/>
+ <g transform="rotate(-34 58 142)">
+ <rect x="45" y="79" width="26" height="89" rx="6" fill="#ffce39"/>
+ <path fill="#ffe3b0" d="m45 162 13 27 13-27-6 3-7-4-7 4z"/>
+ <path fill="#262534" d="m54 181 4 8 4-8z"/>
+ <path fill="#ff9da9" d="M45 98V87a8 8 0 0 1 8-8h10a8 8 0 0 1 8 8v11Z"/>
+ <path fill="#bfe6ee" d="M44 96h28v10H44z"/>
+ <path d="M53 112v43" stroke="#fff3ab" stroke-width="4"/>
+ </g>
+ <path d="M61 159C50 146 61 132 75 138 85 143 87 154 79 161Q69 168 61 159Z" fill="#fffdf7"/>
+ </g></symbol>
+</defs>
+</svg>
+<div class="shell">
+<header>
+ <div class="logo">
+ <svg viewBox="0 0 64 64" aria-hidden="true">
+ <g stroke="#262534" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="15" y="13" width="43" height="44" rx="9" transform="rotate(10 37 35)" fill="#c0aeff"/>
+ <g transform="rotate(-10 27 31)">
+ <rect x="4" y="7" width="46" height="46" rx="9" fill="#ffda54"/>
+ <path d="M27 15v3m-14 7v-5h28v5m-21 2h14l-7 6v9l-5-1m-8-7h26" fill="none" stroke-width="3.8"/></g>
+ <path d="m51 6 2-5m4 10 5-3" fill="none"/></g></svg>
+ <h1>拆字输入法</h1></div>
+ <nav class="modes" aria-label="游戏模式">
+ <button id="duo" aria-pressed="true"><svg class="icon"><use href="#people"/></svg>双人接力</button>
+ <button id="solo" aria-pressed="false"><svg class="icon"><use href="#person"/></svg>单人练习</button>
+ <button id="type" aria-pressed="false"><svg class="icon"><use href="#computer"/></svg>真输入法</button>
+ </nav>
+ <div class="tools">
+ <button class="round" id="audioBtn" aria-label="关闭音效" title="关闭音效"><svg class="icon"><use href="#sound"/></svg></button>
+ <button class="btn" id="rules"><svg class="icon"><use href="#help"/></svg>玩法说明</button>
+ </div>
+</header>
+<main>
+ <section class="card board">
+ <div class="boardhead">
+ <h2><svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262534" stroke-width="2.3" stroke-linecap="round"><rect x="1.5" y="5" width="29" height="22" rx="5" fill="#c6b7fa"/><path d="M7 11h1m5 0h1m5 0h1m5 0h.3M7 16h1m5 0h1m5 0h1m5 0h.3M10 21h12"/></svg>数字键盘</h2>
+ <div class="tools" id="boardTools">
+ <button class="minor" id="randomize"><svg class="icon"><use href="#shuffle"/></svg>换一张</button>
+ <button class="minor" id="editTable"><svg class="icon"><use href="#edit"/></svg>编辑</button>
+ <button class="minor" id="settingsBtn" aria-label="键盘与练习设置" title="键盘与练习设置"><svg class="icon"><use href="#settingsIcon"/></svg><span>设置</span></button>
+ </div>
+ <button id="restart" class="minor" hidden><svg class="icon"><use href="#undo"/></svg>重新输入</button>
+ </div>
+ <div id="grid" class="grid"></div>
+ <div id="foot" class="foot"></div>
+ </section>
+ <section class="card play" id="play" aria-live="polite">
+ <div class="banner">
+ <div class="tag" id="round"></div>
+ <h2 id="stage"></h2>
+ <svg class="rabbit" aria-hidden="true" viewBox="0 0 206 165" preserveAspectRatio="xMidYMax meet"><use href="#bunny"/></svg>
+ </div>
+ <div class="content" id="content"></div>
+ </section>
+</main>
+</div>
+<dialog id="settings" aria-labelledby="settingsTitle">
+ <div class="dialoghead"><h2 id="settingsTitle"><svg class="icon"><use href="#settingsIcon"/></svg>键盘与练习设置</h2><button data-close aria-label="取消设置"><svg class="icon"><use href="#close"/></svg></button></div>
+ <label class="practiceOption" for="autoRefresh"><span>单人练习每题自动换表<small>关闭后沿用当前码表，可手动换表。</small></span><input type="checkbox" role="switch" id="autoRefresh" checked></label>
+ <div class="line"><span class="label">每键偏旁数量</span><button class="link" id="defaultSize">恢复默认</button></div>
+ <div id="uniform" role="group" aria-label="每个数字的偏旁数量"></div>
+ <div class="line"><span class="label">单独调整</span><small id="sizeTotal" aria-live="polite"></small></div>
+ <div id="perKey"></div>
+ <p id="sizeNotice"></p>
+ <div class="actions"><button class="primary" id="applySize">应用设置</button></div>
+</dialog>
+<dialog id="instructions" aria-labelledby="rulesTitle">
+ <div class="dialoghead"><h2 id="rulesTitle">玩法说明</h2><button data-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+ <p><b>真输入法</b>　按数字键，电脑会列出完整匹配的候选字。点字上屏，或用左右键选字、空格或回车确认。退格先删编码，再删正文。切换模式会保留正文，刷新页面前请先复制。</p>
+ <ol>
+ <li><b>甲当用户</b>　请乙先别看屏幕。输入想打的字，按拆字顺序点数字键，也能用电脑键盘输入。退格删一位，Esc 清空编码。</li>
+ <li><b>乙当输入法</b>　交接后，根据编码拼字。可点击键上的部件打草稿，每次提交一个汉字，不限次数。</li>
+ <li><b>候选与上屏</b>　按顺序完整匹配编码的字进入候选栏。点击候选字可查看拆法。命中目标字就自动上屏，换人继续。不同字可以同码，同一个键可以重复按。</li>
+ </ol>
+ <p id="ruleEx"></p>
+ <p style="margin-top:10px">点数字键盘旁的「设置」，可以统一或分别设定每个键的偏旁数量，每键 4～8 个，默认 6 个。三个模式共用此设置。</p>
+ <p style="margin-top:10px">用「查看拆法」检查码表是否够用。甲也可以编辑码表、轮流填写或提前补充双方认可的拆法。补充内容在本次页面打开期间有效。</p>
+ <p style="margin-top:10px"><b>单人练习</b>　电脑扮演用户，优先选有 3～5 个合法候选字的题。答对或放弃后会列出本题全部合法候选字，点字查看拆法。可在设置里关闭每题自动换表，用同一张码表反复练习。</p>
+ <details id="helpData"><summary>拆字库与授权</summary>本地拆字库使用 <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noreferrer">Make Me a Hanzi</a> 的 dictionary.txt，提取有完整部件的拆分并保留顺序。数据依 LGPL-3.0 或更高版本发布。<button class="mini" onclick="$('credits').showModal()">查看许可</button></details>
+ <button class="primary" data-close>知道了</button>
+</dialog>
+<dialog id="credits"><div class="dialoghead"><h2>数据许可</h2><button data-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px">Make Me a Hanzi — https://github.com/skishore/makemeahanzi
+dictionary.txt derived from Unihan and CJKlib. Dictionary data licensed under LGPL v3 or later.
+2026-12-21: extracted character and ordered component strings, removed layout operators and incomplete entries. Editable source in the ids data block of this file.
+
+For data derived from the Unihan database the following notice applies:
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2009 Unicode, Inc. All rights reserved. Distributed under the
+Terms of Use in http://www.unicode.org/copyright.html.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+the Unicode data files and any associated documentation (the "Data Files") or
+Unicode software and any associated documentation (the "Software") to deal in
+the Data Files or Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, and/or sell copies of
+the Data Files or Software, and to permit persons to whom the Data Files or
+Software are furnished to do so, provided that (a) the above copyright notice(s)
+and this permission notice appear with all copies of the Data Files or Software,
+(b) both the above copyright notice(s) and this permission notice appear in
+associated documentation, and (c) there is clear notice in each modified Data
+File or in the Software as well as in the documentation associated with the Data
+File(s) or Software that the data or software has been modified.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF THIRD
+PARTY RIGHTS. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS
+NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL
+DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING
+OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA FILES OR
+SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall not be
+used in advertising or otherwise to promote the sale, use or other dealings in
+these Data Files or Software without prior written authorization of the
+copyright holder.
+
+
+Distributed source code is released under the LGPL, if not otherwise noted:
+
+		   GNU LESSER GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. &lt;http://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+
+  This version of the GNU Lesser General Public License incorporates
+the terms and conditions of version 3 of the GNU General Public
+License, supplemented by the additional permissions listed below.
+
+  0. Additional Definitions. 
+
+  As used herein, "this License" refers to version 3 of the GNU Lesser
+General Public License, and the "GNU GPL" refers to version 3 of the GNU
+General Public License.
+
+  "The Library" refers to a covered work governed by this License,
+other than an Application or a Combined Work as defined below.
+
+  An "Application" is any work that makes use of an interface provided
+by the Library, but which is not otherwise based on the Library.
+Defining a subclass of a class defined by the Library is deemed a mode
+of using an interface provided by the Library.
+
+  A "Combined Work" is a work produced by combining or linking an
+Application with the Library.  The particular version of the Library
+with which the Combined Work was made is also called the "Linked
+Version".
+
+  The "Minimal Corresponding Source" for a Combined Work means the
+Corresponding Source for the Combined Work, excluding any source code
+for portions of the Combined Work that, considered in isolation, are
+based on the Application, and not on the Linked Version.
+
+  The "Corresponding Application Code" for a Combined Work means the
+object code and/or source code for the Application, including any data
+and utility programs needed for reproducing the Combined Work from the
+Application, but excluding the System Libraries of the Combined Work.
+
+  1. Exception to Section 3 of the GNU GPL.
+
+  You may convey a covered work under sections 3 and 4 of this License
+without being bound by section 3 of the GNU GPL.
+
+  2. Conveying Modified Versions.
+
+  If you modify a copy of the Library, and, in your modifications, a
+facility refers to a function or data to be supplied by an Application
+that uses the facility (other than as an argument passed when the
+facility is invoked), then you may convey a copy of the modified
+version:
+
+   a) under this License, provided that you make a good faith effort to
+   ensure that, in the event an Application does not supply the
+   function or data, the facility still operates, and performs
+   whatever part of its purpose remains meaningful, or
+
+   b) under the GNU GPL, with none of the additional permissions of
+   this License applicable to that copy.
+
+  3. Object Code Incorporating Material from Library Header Files.
+
+  The object code form of an Application may incorporate material from
+a header file that is part of the Library.  You may convey such object
+code under terms of your choice, provided that, if the incorporated
+material is not limited to numerical parameters, data structure
+layouts and accessors, or small macros, inline functions and templates
+(ten or fewer lines in length), you do both of the following:
+
+   a) Give prominent notice with each copy of the object code that the
+   Library is used in it and that the Library and its use are
+   covered by this License.
+
+   b) Accompany the object code with a copy of the GNU GPL and this license
+   document.
+
+  4. Combined Works.
+
+  You may convey a Combined Work under terms of your choice that,
+taken together, effectively do not restrict modification of the
+portions of the Library contained in the Combined Work and reverse
+engineering for debugging such modifications, if you also do each of
+the following:
+
+   a) Give prominent notice with each copy of the Combined Work that
+   the Library is used in it and that the Library and its use are
+   covered by this License.
+
+   b) Accompany the Combined Work with a copy of the GNU GPL and this license
+   document.
+
+   c) For a Combined Work that displays copyright notices during
+   execution, include the copyright notice for the Library among
+   these notices, as well as a reference directing the user to the
+   copies of the GNU GPL and this license document.
+
+   d) Do one of the following:
+
+       0) Convey the Minimal Corresponding Source under the terms of this
+       License, and the Corresponding Application Code in a form
+       suitable for, and under terms that permit, the user to
+       recombine or relink the Application with a modified version of
+       the Linked Version to produce a modified Combined Work, in the
+       manner specified by section 6 of the GNU GPL for conveying
+       Corresponding Source.
+
+       1) Use a suitable shared library mechanism for linking with the
+       Library.  A suitable mechanism is one that (a) uses at run time
+       a copy of the Library already present on the user's computer
+       system, and (b) will operate properly with a modified version
+       of the Library that is interface-compatible with the Linked
+       Version. 
+
+   e) Provide Installation Information, but only if you would otherwise
+   be required to provide such information under section 6 of the
+   GNU GPL, and only to the extent that such information is
+   necessary to install and execute a modified version of the
+   Combined Work produced by recombining or relinking the
+   Application with a modified version of the Linked Version. (If
+   you use option 4d0, the Installation Information must accompany
+   the Minimal Corresponding Source and Corresponding Application
+   Code. If you use option 4d1, you must provide the Installation
+   Information in the manner specified by section 6 of the GNU GPL
+   for conveying Corresponding Source.)
+
+  5. Combined Libraries.
+
+  You may place library facilities that are a work based on the
+Library side by side in a single library together with other library
+facilities that are not Applications and are not covered by this
+License, and convey such a combined library under terms of your
+choice, if you do both of the following:
+
+   a) Accompany the combined library with a copy of the same work based
+   on the Library, uncombined with any other library facilities,
+   conveyed under the terms of this License.
+
+   b) Give prominent notice with the combined library that part of it
+   is a work based on the Library, and explaining where to find the
+   accompanying uncombined form of the same work.
+
+  6. Revised Versions of the GNU Lesser General Public License.
+
+  The Free Software Foundation may publish revised and/or new versions
+of the GNU Lesser General Public License from time to time. Such new
+versions will be similar in spirit to the present version, but may
+differ in detail to address new problems or concerns.
+
+  Each version is given a distinguishing version number. If the
+Library as you received it specifies that a certain numbered version
+of the GNU Lesser General Public License "or any later version"
+applies to it, you have the option of following the terms and
+conditions either of that published version or of any later version
+published by the Free Software Foundation. If the Library as you
+received it does not specify a version number of the GNU Lesser
+General Public License, you may choose any version of the GNU Lesser
+General Public License ever published by the Free Software Foundation.
+
+  If the Library as you received it specifies that a proxy can decide
+whether future versions of the GNU Lesser General Public License shall
+apply, that proxy's public statement of acceptance of any version is
+permanent authorization for you to choose that version for the
+Library.
+
+
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. &lt;https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+  The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works.  By contrast,
+the GNU General Public License is intended to guarantee your freedom to
+share and change all versions of a program--to make sure it remains free
+software for all its users.  We, the Free Software Foundation, use the
+GNU General Public License for most of our software; it applies also to
+any other work released this way by its authors.  You can apply it to
+your programs, too.
+
+  When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.
+
+  To protect your rights, we need to prevent others from denying you
+these rights or asking you to surrender the rights.  Therefore, you have
+certain responsibilities if you distribute copies of the software, or if
+you modify it: responsibilities to respect the freedom of others.
+
+  For example, if you distribute copies of such a program, whether
+gratis or for a fee, you must pass on to the recipients the same
+freedoms that you received.  You must make sure that they, too, receive
+or can get the source code.  And you must show them these terms so they
+know their rights.
+
+  Developers that use the GNU GPL protect your rights with two steps:
+(1) assert copyright on the software, and (2) offer you this License
+giving you legal permission to copy, distribute and/or modify it.
+
+  For the developers' and authors' protection, the GPL clearly explains
+that there is no warranty for this free software.  For both users' and
+authors' sake, the GPL requires that modified versions be marked as
+changed, so that their problems will not be attributed erroneously to
+authors of previous versions.
+
+  Some devices are designed to deny users access to install or run
+modified versions of the software inside them, although the manufacturer
+can do so.  This is fundamentally incompatible with the aim of
+protecting users' freedom to change the software.  The systematic
+pattern of such abuse occurs in the area of products for individuals to
+use, which is precisely where it is most unacceptable.  Therefore, we
+have designed this version of the GPL to prohibit the practice for those
+products.  If such problems arise substantially in other domains, we
+stand ready to extend this provision to those domains in future versions
+of the GPL, as needed to protect the freedom of users.
+
+  Finally, every program is threatened constantly by software patents.
+States should not allow patents to restrict development and use of
+software on general-purpose computers, but in those that do, we wish to
+avoid the special danger that patents applied to a free program could
+make it effectively proprietary.  To prevent this, the GPL assures that
+patents cannot be used to render the program non-free.
+
+  The precise terms and conditions for copying, distribution and
+modification follow.
+
+                       TERMS AND CONDITIONS
+
+  0. Definitions.
+
+  "This License" refers to version 3 of the GNU General Public License.
+
+  "Copyright" also means copyright-like laws that apply to other kinds of
+works, such as semiconductor masks.
+
+  "The Program" refers to any copyrightable work licensed under this
+License.  Each licensee is addressed as "you".  "Licensees" and
+"recipients" may be individuals or organizations.
+
+  To "modify" a work means to copy from or adapt all or part of the work
+in a fashion requiring copyright permission, other than the making of an
+exact copy.  The resulting work is called a "modified version" of the
+earlier work or a work "based on" the earlier work.
+
+  A "covered work" means either the unmodified Program or a work based
+on the Program.
+
+  To "propagate" a work means to do anything with it that, without
+permission, would make you directly or secondarily liable for
+infringement under applicable copyright law, except executing it on a
+computer or modifying a private copy.  Propagation includes copying,
+distribution (with or without modification), making available to the
+public, and in some countries other activities as well.
+
+  To "convey" a work means any kind of propagation that enables other
+parties to make or receive copies.  Mere interaction with a user through
+a computer network, with no transfer of a copy, is not conveying.
+
+  An interactive user interface displays "Appropriate Legal Notices"
+to the extent that it includes a convenient and prominently visible
+feature that (1) displays an appropriate copyright notice, and (2)
+tells the user that there is no warranty for the work (except to the
+extent that warranties are provided), that licensees may convey the
+work under this License, and how to view a copy of this License.  If
+the interface presents a list of user commands or options, such as a
+menu, a prominent item in the list meets this criterion.
+
+  1. Source Code.
+
+  The "source code" for a work means the preferred form of the work
+for making modifications to it.  "Object code" means any non-source
+form of a work.
+
+  A "Standard Interface" means an interface that either is an official
+standard defined by a recognized standards body, or, in the case of
+interfaces specified for a particular programming language, one that
+is widely used among developers working in that language.
+
+  The "System Libraries" of an executable work include anything, other
+than the work as a whole, that (a) is included in the normal form of
+packaging a Major Component, but which is not part of that Major
+Component, and (b) serves only to enable use of the work with that
+Major Component, or to implement a Standard Interface for which an
+implementation is available to the public in source code form.  A
+"Major Component", in this context, means a major essential component
+(kernel, window system, and so on) of the specific operating system
+(if any) on which the executable work runs, or a compiler used to
+produce the work, or an object code interpreter used to run it.
+
+  The "Corresponding Source" for a work in object code form means all
+the source code needed to generate, install, and (for an executable
+work) run the object code and to modify the work, including scripts to
+control those activities.  However, it does not include the work's
+System Libraries, or general-purpose tools or generally available free
+programs which are used unmodified in performing those activities but
+which are not part of the work.  For example, Corresponding Source
+includes interface definition files associated with source files for
+the work, and the source code for shared libraries and dynamically
+linked subprograms that the work is specifically designed to require,
+such as by intimate data communication or control flow between those
+subprograms and other parts of the work.
+
+  The Corresponding Source need not include anything that users
+can regenerate automatically from other parts of the Corresponding
+Source.
+
+  The Corresponding Source for a work in source code form is that
+same work.
+
+  2. Basic Permissions.
+
+  All rights granted under this License are granted for the term of
+copyright on the Program, and are irrevocable provided the stated
+conditions are met.  This License explicitly affirms your unlimited
+permission to run the unmodified Program.  The output from running a
+covered work is covered by this License only if the output, given its
+content, constitutes a covered work.  This License acknowledges your
+rights of fair use or other equivalent, as provided by copyright law.
+
+  You may make, run and propagate covered works that you do not
+convey, without conditions so long as your license otherwise remains
+in force.  You may convey covered works to others for the sole purpose
+of having them make modifications exclusively for you, or provide you
+with facilities for running those works, provided that you comply with
+the terms of this License in conveying all material for which you do
+not control copyright.  Those thus making or running the covered works
+for you must do so exclusively on your behalf, under your direction
+and control, on terms that prohibit them from making any copies of
+your copyrighted material outside their relationship with you.
+
+  Conveying under any other circumstances is permitted solely under
+the conditions stated below.  Sublicensing is not allowed; section 10
+makes it unnecessary.
+
+  3. Protecting Users' Legal Rights From Anti-Circumvention Law.
+
+  No covered work shall be deemed part of an effective technological
+measure under any applicable law fulfilling obligations under article
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+similar laws prohibiting or restricting circumvention of such
+measures.
+
+  When you convey a covered work, you waive any legal power to forbid
+circumvention of technological measures to the extent such circumvention
+is effected by exercising rights under this License with respect to
+the covered work, and you disclaim any intention to limit operation or
+modification of the work as a means of enforcing, against the work's
+users, your or third parties' legal rights to forbid circumvention of
+technological measures.
+
+  4. Conveying Verbatim Copies.
+
+  You may convey verbatim copies of the Program's source code as you
+receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice;
+keep intact all notices stating that this License and any
+non-permissive terms added in accord with section 7 apply to the code;
+keep intact all notices of the absence of any warranty; and give all
+recipients a copy of this License along with the Program.
+
+  You may charge any price or no price for each copy that you convey,
+and you may offer support or warranty protection for a fee.
+
+  5. Conveying Modified Source Versions.
+
+  You may convey a work based on the Program, or the modifications to
+produce it from the Program, in the form of source code under the
+terms of section 4, provided that you also meet all of these conditions:
+
+    a) The work must carry prominent notices stating that you modified
+    it, and giving a relevant date.
+
+    b) The work must carry prominent notices stating that it is
+    released under this License and any conditions added under section
+    7.  This requirement modifies the requirement in section 4 to
+    "keep intact all notices".
+
+    c) You must license the entire work, as a whole, under this
+    License to anyone who comes into possession of a copy.  This
+    License will therefore apply, along with any applicable section 7
+    additional terms, to the whole of the work, and all its parts,
+    regardless of how they are packaged.  This License gives no
+    permission to license the work in any other way, but it does not
+    invalidate such permission if you have separately received it.
+
+    d) If the work has interactive user interfaces, each must display
+    Appropriate Legal Notices; however, if the Program has interactive
+    interfaces that do not display Appropriate Legal Notices, your
+    work need not make them do so.
+
+  A compilation of a covered work with other separate and independent
+works, which are not by their nature extensions of the covered work,
+and which are not combined with it such as to form a larger program,
+in or on a volume of a storage or distribution medium, is called an
+"aggregate" if the compilation and its resulting copyright are not
+used to limit the access or legal rights of the compilation's users
+beyond what the individual works permit.  Inclusion of a covered work
+in an aggregate does not cause this License to apply to the other
+parts of the aggregate.
+
+  6. Conveying Non-Source Forms.
+
+  You may convey a covered work in object code form under the terms
+of sections 4 and 5, provided that you also convey the
+machine-readable Corresponding Source under the terms of this License,
+in one of these ways:
+
+    a) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by the
+    Corresponding Source fixed on a durable physical medium
+    customarily used for software interchange.
+
+    b) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by a
+    written offer, valid for at least three years and valid for as
+    long as you offer spare parts or customer support for that product
+    model, to give anyone who possesses the object code either (1) a
+    copy of the Corresponding Source for all the software in the
+    product that is covered by this License, on a durable physical
+    medium customarily used for software interchange, for a price no
+    more than your reasonable cost of physically performing this
+    conveying of source, or (2) access to copy the
+    Corresponding Source from a network server at no charge.
+
+    c) Convey individual copies of the object code with a copy of the
+    written offer to provide the Corresponding Source.  This
+    alternative is allowed only occasionally and noncommercially, and
+    only if you received the object code with such an offer, in accord
+    with subsection 6b.
+
+    d) Convey the object code by offering access from a designated
+    place (gratis or for a charge), and offer equivalent access to the
+    Corresponding Source in the same way through the same place at no
+    further charge.  You need not require recipients to copy the
+    Corresponding Source along with the object code.  If the place to
+    copy the object code is a network server, the Corresponding Source
+    may be on a different server (operated by you or a third party)
+    that supports equivalent copying facilities, provided you maintain
+    clear directions next to the object code saying where to find the
+    Corresponding Source.  Regardless of what server hosts the
+    Corresponding Source, you remain obligated to ensure that it is
+    available for as long as needed to satisfy these requirements.
+
+    e) Convey the object code using peer-to-peer transmission, provided
+    you inform other peers where the object code and Corresponding
+    Source of the work are being offered to the general public at no
+    charge under subsection 6d.
+
+  A separable portion of the object code, whose source code is excluded
+from the Corresponding Source as a System Library, need not be
+included in conveying the object code work.
+
+  A "User Product" is either (1) a "consumer product", which means any
+tangible personal property which is normally used for personal, family,
+or household purposes, or (2) anything designed or sold for incorporation
+into a dwelling.  In determining whether a product is a consumer product,
+doubtful cases shall be resolved in favor of coverage.  For a particular
+product received by a particular user, "normally used" refers to a
+typical or common use of that class of product, regardless of the status
+of the particular user or of the way in which the particular user
+actually uses, or expects or is expected to use, the product.  A product
+is a consumer product regardless of whether the product has substantial
+commercial, industrial or non-consumer uses, unless such uses represent
+the only significant mode of use of the product.
+
+  "Installation Information" for a User Product means any methods,
+procedures, authorization keys, or other information required to install
+and execute modified versions of a covered work in that User Product from
+a modified version of its Corresponding Source.  The information must
+suffice to ensure that the continued functioning of the modified object
+code is in no case prevented or interfered with solely because
+modification has been made.
+
+  If you convey an object code work under this section in, or with, or
+specifically for use in, a User Product, and the conveying occurs as
+part of a transaction in which the right of possession and use of the
+User Product is transferred to the recipient in perpetuity or for a
+fixed term (regardless of how the transaction is characterized), the
+Corresponding Source conveyed under this section must be accompanied
+by the Installation Information.  But this requirement does not apply
+if neither you nor any third party retains the ability to install
+modified object code on the User Product (for example, the work has
+been installed in ROM).
+
+  The requirement to provide Installation Information does not include a
+requirement to continue to provide support service, warranty, or updates
+for a work that has been modified or installed by the recipient, or for
+the User Product in which it has been modified or installed.  Access to a
+network may be denied when the modification itself materially and
+adversely affects the operation of the network or violates the rules and
+protocols for communication across the network.
+
+  Corresponding Source conveyed, and Installation Information provided,
+in accord with this section must be in a format that is publicly
+documented (and with an implementation available to the public in
+source code form), and must require no special password or key for
+unpacking, reading or copying.
+
+  7. Additional Terms.
+
+  "Additional permissions" are terms that supplement the terms of this
+License by making exceptions from one or more of its conditions.
+Additional permissions that are applicable to the entire Program shall
+be treated as though they were included in this License, to the extent
+that they are valid under applicable law.  If additional permissions
+apply only to part of the Program, that part may be used separately
+under those permissions, but the entire Program remains governed by
+this License without regard to the additional permissions.
+
+  When you convey a copy of a covered work, you may at your option
+remove any additional permissions from that copy, or from any part of
+it.  (Additional permissions may be written to require their own
+removal in certain cases when you modify the work.)  You may place
+additional permissions on material, added by you to a covered work,
+for which you have or can give appropriate copyright permission.
+
+  Notwithstanding any other provision of this License, for material you
+add to a covered work, you may (if authorized by the copyright holders of
+that material) supplement the terms of this License with terms:
+
+    a) Disclaiming warranty or limiting liability differently from the
+    terms of sections 15 and 16 of this License; or
+
+    b) Requiring preservation of specified reasonable legal notices or
+    author attributions in that material or in the Appropriate Legal
+    Notices displayed by works containing it; or
+
+    c) Prohibiting misrepresentation of the origin of that material, or
+    requiring that modified versions of such material be marked in
+    reasonable ways as different from the original version; or
+
+    d) Limiting the use for publicity purposes of names of licensors or
+    authors of the material; or
+
+    e) Declining to grant rights under trademark law for use of some
+    trade names, trademarks, or service marks; or
+
+    f) Requiring indemnification of licensors and authors of that
+    material by anyone who conveys the material (or modified versions of
+    it) with contractual assumptions of liability to the recipient, for
+    any liability that these contractual assumptions directly impose on
+    those licensors and authors.
+
+  All other non-permissive additional terms are considered "further
+restrictions" within the meaning of section 10.  If the Program as you
+received it, or any part of it, contains a notice stating that it is
+governed by this License along with a term that is a further
+restriction, you may remove that term.  If a license document contains
+a further restriction but permits relicensing or conveying under this
+License, you may add to a covered work material governed by the terms
+of that license document, provided that the further restriction does
+not survive such relicensing or conveying.
+
+  If you add terms to a covered work in accord with this section, you
+must place, in the relevant source files, a statement of the
+additional terms that apply to those files, or a notice indicating
+where to find the applicable terms.
+
+  Additional terms, permissive or non-permissive, may be stated in the
+form of a separately written license, or stated as exceptions;
+the above requirements apply either way.
+
+  8. Termination.
+
+  You may not propagate or modify a covered work except as expressly
+provided under this License.  Any attempt otherwise to propagate or
+modify it is void, and will automatically terminate your rights under
+this License (including any patent licenses granted under the third
+paragraph of section 11).
+
+  However, if you cease all violation of this License, then your
+license from a particular copyright holder is reinstated (a)
+provisionally, unless and until the copyright holder explicitly and
+finally terminates your license, and (b) permanently, if the copyright
+holder fails to notify you of the violation by some reasonable means
+prior to 60 days after the cessation.
+
+  Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from that
+copyright holder, and you cure the violation prior to 30 days after
+your receipt of the notice.
+
+  Termination of your rights under this section does not terminate the
+licenses of parties who have received copies or rights from you under
+this License.  If your rights have been terminated and not permanently
+reinstated, you do not qualify to receive new licenses for the same
+material under section 10.
+
+  9. Acceptance Not Required for Having Copies.
+
+  You are not required to accept this License in order to receive or
+run a copy of the Program.  Ancillary propagation of a covered work
+occurring solely as a consequence of using peer-to-peer transmission
+to receive a copy likewise does not require acceptance.  However,
+nothing other than this License grants you permission to propagate or
+modify any covered work.  These actions infringe copyright if you do
+not accept this License.  Therefore, by modifying or propagating a
+covered work, you indicate your acceptance of this License to do so.
+
+  10. Automatic Licensing of Downstream Recipients.
+
+  Each time you convey a covered work, the recipient automatically
+receives a license from the original licensors, to run, modify and
+propagate that work, subject to this License.  You are not responsible
+for enforcing compliance by third parties with this License.
+
+  An "entity transaction" is a transaction transferring control of an
+organization, or substantially all assets of one, or subdividing an
+organization, or merging organizations.  If propagation of a covered
+work results from an entity transaction, each party to that
+transaction who receives a copy of the work also receives whatever
+licenses to the work the party's predecessor in interest had or could
+give under the previous paragraph, plus a right to possession of the
+Corresponding Source of the work from the predecessor in interest, if
+the predecessor has it or can get it with reasonable efforts.
+
+  You may not impose any further restrictions on the exercise of the
+rights granted or affirmed under this License.  For example, you may
+not impose a license fee, royalty, or other charge for exercise of
+rights granted under this License, and you may not initiate litigation
+(including a cross-claim or counterclaim in a lawsuit) alleging that
+any patent claim is infringed by making, using, selling, offering for
+sale, or importing the Program or any portion of it.
+
+  11. Patents.
+
+  A "contributor" is a copyright holder who authorizes use under this
+License of the Program or a work on which the Program is based.  The
+work thus licensed is called the contributor's "contributor version".
+
+  A contributor's "essential patent claims" are all patent claims
+owned or controlled by the contributor, whether already acquired or
+hereafter acquired, that would be infringed by some manner, permitted
+by this License, of making, using, or selling its contributor version,
+but do not include claims that would be infringed only as a
+consequence of further modification of the contributor version.  For
+purposes of this definition, "control" includes the right to grant
+patent sublicenses in a manner consistent with the requirements of
+this License.
+
+  Each contributor grants you a non-exclusive, worldwide, royalty-free
+patent license under the contributor's essential patent claims, to
+make, use, sell, offer for sale, import and otherwise run, modify and
+propagate the contents of its contributor version.
+
+  In the following three paragraphs, a "patent license" is any express
+agreement or commitment, however denominated, not to enforce a patent
+(such as an express permission to practice a patent or covenant not to
+sue for patent infringement).  To "grant" such a patent license to a
+party means to make such an agreement or commitment not to enforce a
+patent against the party.
+
+  If you convey a covered work, knowingly relying on a patent license,
+and the Corresponding Source of the work is not available for anyone
+to copy, free of charge and under the terms of this License, through a
+publicly available network server or other readily accessible means,
+then you must either (1) cause the Corresponding Source to be so
+available, or (2) arrange to deprive yourself of the benefit of the
+patent license for this particular work, or (3) arrange, in a manner
+consistent with the requirements of this License, to extend the patent
+license to downstream recipients.  "Knowingly relying" means you have
+actual knowledge that, but for the patent license, your conveying the
+covered work in a country, or your recipient's use of the covered work
+in a country, would infringe one or more identifiable patents in that
+country that you have reason to believe are valid.
+
+  If, pursuant to or in connection with a single transaction or
+arrangement, you convey, or propagate by procuring conveyance of, a
+covered work, and grant a patent license to some of the parties
+receiving the covered work authorizing them to use, propagate, modify
+or convey a specific copy of the covered work, then the patent license
+you grant is automatically extended to all recipients of the covered
+work and works based on it.
+
+  A patent license is "discriminatory" if it does not include within
+the scope of its coverage, prohibits the exercise of, or is
+conditioned on the non-exercise of one or more of the rights that are
+specifically granted under this License.  You may not convey a covered
+work if you are a party to an arrangement with a third party that is
+in the business of distributing software, under which you make payment
+to the third party based on the extent of your activity of conveying
+the work, and under which the third party grants, to any of the
+parties who would receive the covered work from you, a discriminatory
+patent license (a) in connection with copies of the covered work
+conveyed by you (or copies made from those copies), or (b) primarily
+for and in connection with specific products or compilations that
+contain the covered work, unless you entered into that arrangement,
+or that patent license was granted, prior to 28 March 2007.
+
+  Nothing in this License shall be construed as excluding or limiting
+any implied license or other defenses to infringement that may
+otherwise be available to you under applicable patent law.
+
+  12. No Surrender of Others' Freedom.
+
+  If conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot convey a
+covered work so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you may
+not convey it at all.  For example, if you agree to terms that obligate you
+to collect a royalty for further conveying from those to whom you convey
+the Program, the only way you could satisfy both those terms and this
+License would be to refrain entirely from conveying the Program.
+
+  13. Use with the GNU Affero General Public License.
+
+  Notwithstanding any other provision of this License, you have
+permission to link or combine any covered work with a work licensed
+under version 3 of the GNU Affero General Public License into a single
+combined work, and to convey the resulting work.  The terms of this
+License will continue to apply to the part which is the covered work,
+but the special requirements of the GNU Affero General Public License,
+section 13, concerning interaction through a network will apply to the
+combination as such.
+
+  14. Revised Versions of this License.
+
+  The Free Software Foundation may publish revised and/or new versions of
+the GNU General Public License from time to time.  Such new versions will
+be similar in spirit to the present version, but may differ in detail to
+address new problems or concerns.
+
+  Each version is given a distinguishing version number.  If the
+Program specifies that a certain numbered version of the GNU General
+Public License "or any later version" applies to it, you have the
+option of following the terms and conditions either of that numbered
+version or of any later version published by the Free Software
+Foundation.  If the Program does not specify a version number of the
+GNU General Public License, you may choose any version ever published
+by the Free Software Foundation.
+
+  If the Program specifies that a proxy can decide which future
+versions of the GNU General Public License can be used, that proxy's
+public statement of acceptance of a version permanently authorizes you
+to choose that version for the Program.
+
+  Later license versions may give you additional or different
+permissions.  However, no additional obligations are imposed on any
+author or copyright holder as a result of your choosing to follow a
+later version.
+
+  15. Disclaimer of Warranty.
+
+  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY
+OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+  16. Limitation of Liability.
+
+  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
+THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
+DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
+PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
+EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGES.
+
+  17. Interpretation of Sections 15 and 16.
+
+  If the disclaimer of warranty and limitation of liability provided
+above cannot be given local legal effect according to their terms,
+reviewing courts shall apply local law that most closely approximates
+an absolute waiver of all civil liability in connection with the
+Program, unless a warranty or assumption of liability accompanies a
+copy of the Program in return for a fee.
+
+                     END OF TERMS AND CONDITIONS
+
+            How to Apply These Terms to Your New Programs
+
+  If you develop a new program, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make it
+free software which everyone can redistribute and change under these terms.
+
+  To do so, attach the following notices to the program.  It is safest
+to attach them to the start of each source file to most effectively
+state the exclusion of warranty; and each file should have at least
+the "copyright" line and a pointer to where the full notice is found.
+
+    &lt;one line to give the program's name and a brief idea of what it does.>
+    Copyright (C) &lt;year>  &lt;name of author>
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see &lt;https://www.gnu.org/licenses/>.
+
+Also add information on how to contact you by electronic and paper mail.
+
+  If the program does terminal interaction, make it output a short
+notice like this when it starts in an interactive mode:
+
+    &lt;program>  Copyright (C) &lt;year>  &lt;name of author>
+    This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+    This is free software, and you are welcome to redistribute it
+    under certain conditions; type `show c' for details.
+
+The hypothetical commands `show w' and `show c' should show the appropriate
+parts of the General Public License.  Of course, your program's commands
+might be different; for a GUI interface, you would use an "about box".
+
+  You should also get your employer (if you work as a programmer) or school,
+if any, to sign a "copyright disclaimer" for the program, if necessary.
+For more information on this, and how to apply and follow the GNU GPL, see
+&lt;https://www.gnu.org/licenses/>.
+
+  The GNU General Public License does not permit incorporating your program
+into proprietary programs.  If your program is a subroutine library, you
+may consider it more useful to permit linking proprietary applications with
+the library.  If this is what you want to do, use the GNU Lesser General
+Public License instead of this License.  But first, please read
+&lt;https://www.gnu.org/licenses/why-not-lgpl.html>.
+</pre></dialog>
+<dialog id="custom" aria-labelledby="customTitle">
+ <div class="dialoghead"><h2 id="customTitle">补充拆法</h2><button data-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+ <label for="customWord">汉字</label><div class="entry"><input id="customWord" placeholder="例如 滩" autocomplete="off"></div>
+ <label for="customParts">部件顺序</label><div class="entry"><input id="customParts" placeholder="例如 氵又隹" autocomplete="off"></div>
+ <small>请只补充双方认可的拆法。本次打开网页期间有效，再次填写同一个字会替换之前的补充。</small>
+ <div class="check bad" id="customMessage"></div>
+ <button id="addCustom" class="primary">保存拆法</button>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+ <div class="dialoghead"><h2 id="editTitle">编辑码表</h2><button data-close aria-label="取消编辑"><svg class="icon"><use href="#close"/></svg></button></div>
+ <div class="line"><button id="turns" class="minor">轮流填写</button><button id="example" class="link">载入示例码表</button></div>
+ <div class="editgrid" id="editgrid"></div>
+ <p id="editHelp">每行填 4～8 个偏旁或笔画。选中一行后，也可以点下方的偏旁添加。</p>
+ <div id="bank" class="bank"></div>
+ <p id="editMsg" role="alert"></p>
+ <div class="actions"><button class="primary" id="save">保存码表</button></div>
+</dialog>
+<dialog id="confirmBox" aria-labelledby="question">
+ <div class="dialoghead"><h2 id="question"></h2><button data-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+ <p id="detail"></p><div class="actions"><button id="yes" class="primary"></button><button class="link" id="no" data-close>取消</button></div>
+</dialog>
+<dialog id="handoff" aria-labelledby="passTitle">
+ <svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#262534" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M22 39V25a18 18 0 0 1 36 0v14" fill="none" stroke-width="7"/><rect x="10" y="31" width="60" height="43" rx="10" fill="#ffda54"/><circle cx="40" cy="50" r="5" fill="#262534"/><path d="M40 55v6"/></g></svg>
+ <h2 id="passTitle"></h2><p>目标字已隐藏。接下来，请扮演输入法，根据编码提供候选字。</p><button id="ready" class="primary">开始组字</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script id="ids" type="text/plain">
+⺳冖八 㐌亻也 㐬亠厶川 㐭亠回 㐱人彡 㒸丷豕 㒼廿巾入入 㓞丰刀 㝵旦寸 㢆广里 㢟廴止 㣎白小彡 㥯爫工彐心 㧜扌匝 㬎日幺幺灬 㲋⺈口比 㳄氵欠 㼌瓜瓜 㿽兮皿 䍃爫缶 䕭艹燅 䙴覀大㔾 䜌糹言糹 䠀足尚 䧹广倠 䰾魚巴 䴉睘鳥 七一乚 丄丨一 丈一又 三一二 上⺊一 下一卜 丑刀二 且月一
+丕不一 丘斤一 丙一内 丛从一 东七小 丞氶一 丟王厶 丢王厶 两一冂从 严亚厂 並丷亚 个人丨 丫丷丨 丬冫丨 中口丨 丰三丨 串口口丨 丵业丷干 丸九丶 丹冂亠 为丶力丶 主丶王 丽一冂丶冂丶 举兴扌 乇丿七 么丿厶 义丶乂 乍丿下一 乏丿之 乒丘丿 乓丘丶 乖千北 乘禾北 九丿乙 乩占乚
+买乛头 乱舌乚 乳孚乚 乶甫乙 乹龺乚 乾龺乞 乿爫糸乚 了乛亅 争⺈彐亅 事一口彐亅 二一一 亍一丁 于二亅 云二厶 亘二日 亚一业 些此二 亟了叹一 亠丶一 亢亠几 交六乂 产亠丷厂 亨亠口了 亩亠田 享亠口子 京亠口小 亭亠口冖丁 亮亠口冖几 亲立一小 亳亠口冖乇 亵衣执 亶亠回旦 亹亠舋 亼人一 亿亻乙
+什亻十 仁亻二 仂亻力 仃亻丁 仄厂人 仅亻又 仆亻卜 仇亻九 仉亻几 仌人人 仍亻乃 从人人 仑人匕 仓人㔾 仔亻子 仕亻士 他亻也 仗亻丈 付亻寸 仙亻山 仝人工 仞亻刃 仟亻千 仡亻乞 代亻弋 仨亻三 仪亻义 仫亻么 们亻门 仰亻卬 仲亻中 仳亻比 仵亻午 件亻牛 价亻介
+任亻壬 份亻分 仿亻方 企人止 伄亻弔 伉亻亢 伊亻尹 伍亻五 伎亻支 伏亻犬 伐亻戈 休亻木 伕亻夫 众人人人 优亻尤 伙亻火 会人云 伛亻区 伟亻韦 传亻专 伢亻牙 伥亻长 伦亻仑 伧亻仓 伪亻为 伫亻宀一 伯亻白 估亻古 伲亻尼 伴亻半 伶亻令 伸亻申 伺亻司 似亻以 伽亻加
+伾亻丕 佃亻田 但亻旦 佇亻宁 佈亻布 佉亻去 位亻立 低亻氐 住亻主 佐亻左 佑亻右 体亻本 佔亻占 何亻可 佗亻它 佘人示 佚亻失 佛亻弗 作亻乍 佝亻句 佞亻二女 佟亻冬 你亻尔 佣亻用 佤亻瓦 佥亼⺍一 佧亻卡 佩亻凡巾 佬亻老 佯亻羊 佰亻百 佳亻圭 佴亻耳 併亻并 佶亻吉
+佻亻兆 佼亻交 佽亻次 佾亻八月 使亻吏 侃亻口川 侄亻至 來木从 侈亻多 侉亻夸 例亻列 侌今云 侍亻寺 侏亻朱 侑亻有 侔亻牟 侖亼冊 侗亻同 供亻共 依亻衣 侠亻夹 侣亻吕 侥亻尧 侦亻贞 侧亻则 侨亻乔 侩亻会 侪亻齐 侬亻农 侮亻每 侯亻矦 侵亻彐冖又 侶亻呂 侷亻局 便亻更
+係亻系 促亻足 俄亻我 俅亻求 俉亻吾 俊亻夋 俎仌且 俏亻肖 俐亻利 俑亻甬 俗亻谷 俘亻孚 俚亻里 俛亻免 俜亻甹 保亻呆 俞亼刖 俟亻矣 俠亻夾 信亻言 俣亻吴 俦亻寿 俨亻严 俩亻两 俪亻丽 俭亻佥 修攸彡 俯亻府 俱亻具 俳亻非 俸亻奉 俺亻奄 俾亻卑 倀亻長 倆亻兩
+倉人户口 個亻固 倌亻官 倍亻咅 倏攸犬 們亻門 倒亻到 倔亻屈 倖亻幸 倘亻尚 候亻矦 倚亻奇 倜亻周 倝龺人 倞亻京 借亻昔 倠亻隹 倡亻昌 倥亻空 倦亻卷 倨亻居 倩亻青 倪亻兒 倫亻侖 倬亻卓 倭亻委 倮亻果 债亻责 倻亻耶 值亻直 倾亻顷 偃亻匽 假亻叚 偈亻曷 偉亻韋
+偌亻若 偎亻畏 偏亻扁 偕亻皆 做亻故 停亻亭 健亻建 偬亻怱 側亻則 偵亻貞 偶亻禺 偷亻俞 偻亻娄 偽亻為 偾亻贲 偿亻尝 傀亻鬼 傅亻尃 傈亻栗 傍亻旁 傑亻桀 傕亻隺 傖亻倉 傚亻效 傢亻家 傣亻泰 傥亻党 傧亻宾 储亻诸 傩亻难 催亻崔 傭亻庸 傯亻悤 傲亻敖 傳亻專
+債亻責 傺亻祭 傻亻囟八夂 傾亻頃 傿亻焉 僂亻婁 僅亻堇 僉亼口口从 像亻象 僑亻喬 僕亻菐 僖亻喜 僚亻尞 僥亻堯 僦亻就 僧亻曾 僬亻焦 僭亻朁 僮亻童 僱亻雇 僳亻粟 僵亻畺 價亻賈 僻亻辟 儀亻義 儂亻農 億亻意 儅亻當 儆亻敬 儇亻睘 儈亻會 儉亻僉 儋亻詹 儒亻需 儕亻齊
+儘亻盡 償亻賞 儡亻畾 優亻憂 儲亻諸 儷亻麗 儸亻羅 儺亻難 儻亻黨 儼亻嚴 儿丿乚 兀一儿 允厶儿 元二儿 兄口儿 充亠允 兇凶儿 光⺌兀 克十兄 兌八口儿 免⺈口儿 兑丷兄 兒臼儿 兓旡旡 兔免丶 兕凹儿 兖六允 兗六兄 党尚兄 兟先先 兢克克 內冂入 全入玉 兩一巾入入 公八厶
+六亠八 兮八丂 兰丷三 共廾一八 关丷天 兴⺍一八 兵丘八 其甘一八 具目一八 典曲八 兹八一幺幺 养羊儿 兼丷彐禾禾 兽丷田一口 冀北異 冁单展 内冂人 円冂丄 冈冂乂 冉冂土 冊冂卄 冋冂口 册冂冂一 再一冉 冏冂八口 冑由⺼ 冒日目 冓井再 冕日免 冗冖几 冘巾乚 写冖与 军冖车 冝冖且 冠冖元寸
+冡冖一豕 冢冖豖 冣冖取 冤冖兔 冥冖日六 冪冖幕 冬夂⺀ 冯冫马 冰冫水 冱冫互 冲冫中 决冫夬 况冫兄 冶冫台 冷冫令 冻冫东 冼冫先 冽冫列 净冫争 凄冫妻 准冫隹 凇冫松 凈冫爭 凉冫京 凋冫周 凌冫夌 凍冫東 减冫咸 凑冫奏 凛冫禀 凜冫稟 凝冫疑 几丿乙 凡几丶 凤几又
+処夂几 凫鸟几 凭任几 凯岂几 凰几皇 凱豈几 凳登几 凶凵乂 出屮凵 凼凵水 凿凵丵 刂丨亅 刃刀丶 刅刀八 分八刀 切七刀 刈乂刂 刊干刂 刍⺈彐 刎勿刂 刑开刂 划戈刂 刖月刂 列歹刂 刘文刂 则贝刂 刚冈刂 创仓刂 初衤刀 删册刂 判半刂 別另刂 刨包刂 利禾刂 刪冊刂
+别另刂 刮舌刂 到至刂 刳夸刂 刷尸巾刂 券龹刀 刹杀刂 刺朿刂 刻亥刂 刽会刂 刿岁刂 剀岂刂 剁朵刂 剂齐刂 剃弟刂 則貝刂 削肖刂 剋克刂 剌束刂 前丷一刖 剎杀刂 剐呙刂 剑佥刂 剔易刂 剖咅刂 剛岡刂 剜宛刂 剝彔刂 剞奇刂 剡炎刂 剥录刂 剧居刂 剩乘刂 剪前刀 剮咼刂
+副畐刂 割害刂 剳荅刂 創倉刂 剷産刂 剽票刂 剿巢刂 劁焦刂 劂厥刂 劃畫刂 劄答刂 劇豦刂 劈辟刀 劉卯金刂 劊會刂 劍僉刂 劐蒦刂 劑齊刂 劓鼻刂 劝又力 办力八 功工力 加力口 务夂力 劢万力 劣少力 劦力力力 动云力 助且力 努奴力 劫去力 劬句力 劭召力 励厉力 劳艹冖力
+劵龹力 劼吉力 劾亥力 势执力 勁巠力 勃孛力 勇甬力 勈甬力 勉免力 勋员力 勐孟力 勒革力 動重力 勖冒力 勘甚力 務矛务 勛員力 勝月劵 勞炏冖力 募莫力 勢埶力 勤堇力 勦巢力 勰劦思 勳熏力 勵厲力 勸雚力 勺勹丶 勻勹二 勾勹厶 勿勹丿丿 匀勹冫 包勹巳 匆勿丶 匈勹凶
+匊勹米 匋勹缶 匍勹甫 匏夸包 匐勹畐 匕乚丿 化亻匕 匙是匕 匛匚久 匝匚巾 匠匚斤 匡匚王 匣匚甲 匦匚轨 匧匚夾 匪匚非 匭匚軌 匮匚贵 匯匚淮 匱匚貴 匹匸儿 区匸乂 医匸矢 匽匸妟 匾匸扁 匿匸若 區匸品 十一丨 卂乙十 千丿十 卄十丨 卅一川 午丿干 卉十艹 半丷牛
+华化十 协十办 卑白十 卒亠从十 卓⺊早 協十劦 卖十买 南十冂丷干 博十尃 卜丨丶 卞亠卜 卟口卜 占⺊口 卡上卜 卢⺊尸 卤⺊囗乂 卦圭卜 卧臣卜 卫乛一 卬匕卩 危厃㔾 却去卩 卷龹㔾 卸午止卩 卹血卩 卺丞㔾 卻谷卩 厃⺈厂 厄厂㔾 厅厂丁 历厂力 厉厂万 压厂土丶 厌厂犬 厍厂车
+厓厂土土 厕厂则 厗厂辛 厘厂里 厚厂日子 厝厂昔 原厂泉 厢厂相 厣厂犬甲 厤厂秝 厥厂欮 厦厂夏 厨厂豆寸 厩厂既 厪厂堇 厭厂猒 厮厂斯 厲厂萬 厹九厶 去土厶 厽厶厶厶 县且厶 叁厶大三 参厶大彡 參厽人彡 叉又丶 双又又 反厂又 叒又又又 叔上小又 叕又又又又 取耳又 受爫冖又 变亦又 叙余又
+叛半反 叟臼丨又 叠叒冝 叢丵耳又 口冂一 古十口 句勹口 另口力 叨口刀 叩口卩 只口八 叫口丩 召刀口 叭口八 叮口丁 可丁口 台厶口 叱口匕 史口乂 叵匚口 叶口十 号口丂 叹口又 叻口力 叼口刁 叽口几 吁口于 吂亡口 吃口乞 各夂口 吆口幺 合亼口 吉士口 吊口巾 吋口寸
+同凡口 名夕口 吏丈口 吐口土 吒口乇 吓口下 吕口口 吖口丫 吗口马 君尹口 吝文口 吞天口 吟口今 吠口犬 吡口比 吣口心 否不口 吧口巴 吨口屯 吩口分 含今口 听口斤 吭口亢 吮口允 启户口 吱口支 吲口引 吴口天 吵口少 吶口內 吸口及 吹口欠 吻口勿 吼口孔 吾五口
+呀口牙 呂口丿口 呃口厄 呆口木 呈口王 告牛口 呋口夫 呎口尺 呐口内 呑夭口 呒口无 呓口艺 呔口太 呕口区 呖口历 呗口贝 员口贝 呙口内 呛口仓 呜口乌 呢口尼 呣口母 呤口令 呦口幼 周冂土口 呫口占 呱口瓜 呲口此 味口未 呵口可 呶口奴 呷口甲 呸口丕 呻口申 呼口乎
+命令口 咀口且 咂口匝 咄口出 咅立口 咆口包 咋口乍 和禾口 咎处口 咏口永 咐口付 咑口打 咒口口几 咔口卡 咕口古 咖口加 咙口龙 咚口冬 咛口宁 咝口丝 咠口耳 咢口口亏 咣口光 咤口宅 咥口至 咦口夷 咧口列 咨次口 咩口羊 咪口米 咫尺只 咬口交 咭口吉 咯口各 咱口自
+咳口亥 咴口灰 咸戊一口 咻口休 咼冎口 咽口因 咾口老 咿口伊 哀衣口 品口口口 哂口西 哄口共 哆口多 哇口圭 哈口合 响口向 哎口艾 哏口艮 哐口匡 哑口亚 哒口达 哓口尧 哔口毕 哕口岁 哗口华 哙口会 哚口朵 哜口齐 哝口农 哞口牟 哟口约 員口貝 哥可可 哦口我 哧口赤
+哨口肖 哩口里 哪口那 哭口口犬 哮口孝 哱口孛 哲折口 哳口折 哺口甫 哼口亨 哽口更 哿加可 唁口言 唄口貝 唅口含 唆口夋 唇辰口 唉口矣 唎口利 唏口希 唐广肀口 唑口坐 唔口吾 唚口彐冖又 唛口麦 唝口贡 唠口劳 唢口⺌贝 唣口皂 唤口奂 唧口即 唪口奉 唫口金 唬口虎 售隹口
+唯口隹 唰口刷 唱口昌 唳口戾 唵口奄 唷口育 唸口念 唼口妾 唾口垂 唿口忽 啁口周 啃口肯 啄口豖 商亠丷冏 啇亠丷冂古 啉口林 啊口阿 問門口 啐口卒 啓户攵口 啕口匋 啖口炎 啚口㐭 啜口叕 啞口亞 啟启攵 啡口非 啤口卑 啥口舍 啦口拉 啧口责 啪口拍 啫口者 啬土丷回 啭口转
+啮口齿 啰口罗 啴口单 啵口波 啶口定 啷口郎 啸口肃 啻帝口 啼口帝 啾口秋 喀口客 喁口禺 喂口畏 喃口南 善羊丷一口 喆吉吉 喇口剌 喈口皆 喉口侯 喊口咸 喋口枼 喏口若 喑口音 喔口屋 喘口耑 喙口彖 喚口奐 喜壴口 喝口曷 喟口胃 喧口宣 喨口亮 喪土口口亡 喬夭高 喱口厘
+喲口約 喳口查 喵口苗 喷口贲 喹口奎 喻口俞 喼口急 喽口娄 喾⺍冖告 喿品木 嗄口夏 嗅口臭 嗆口倉 嗇坐回 嗉口素 嗊口貢 嗌口益 嗍口朔 嗎口馬 嗐口害 嗑口盍 嗒口荅 嗓口桑 嗔口真 嗖口叟 嗚口烏 嗜口耆 嗝口鬲 嗟口差 嗡口翁 嗣口冊司 嗤口蚩 嗥口皋 嗦口索 嗨口海
+嗩口⺌貝 嗪口秦 嗫口聂 嗬口荷 嗯口恩 嗲口爹 嗳口爱 嗵口通 嗶口畢 嗷口敖 嗽口欶 嗾口族 嘀口啇 嘁口戚 嘅口既 嘆口堇 嘈口曹 嘉壴加 嘌口票 嘍口婁 嘎口戛 嘏古叚 嘔口區 嘖口責 嘗尚旨 嘘口虚 嘚口得 嘛口麻 嘜口麥 嘞口勒 嘟口都 嘢口野 嘣口崩 嘤口婴 嘧口密
+嘩口華 嘬口最 嘭口彭 嘮口勞 嘯口肅 嘰口幾 嘱口属 嘲口朝 嘴口觜 嘶口斯 嘸口無 嘹口尞 嘻口喜 嘼口口田一口 嘽口單 嘿口黑 噁口惡 噌口曾 噍口焦 噎口壹 噓口虛 噔口登 噗口菐 噘口厥 噙口禽 噜口鲁 噠口達 噢口奥 噤口禁 噥口農 噦口歲 器口口犬口口 噩王口口口口 噪口喿 噫口意
+噬口筮 噯口愛 噱口豦 噲口會 噴口賁 噶口葛 噸口頓 噹口當 噻口塞 噼口辟 嚀口寧 嚄口蒦 嚅口需 嚆口蒿 嚇口赫 嚎口豪 嚏口疐 嚓口察 嚕口魯 嚙口齒 嚣口口页口口 嚥口燕 嚨口龍 嚮鄉向 嚯口霍 嚴口口厂敢 嚷口襄 嚼口爵 囀口轉 囂口口頁口口 囈口藝 囉口羅 囌口蘇 囑口屬 囔口囊
+囗冂一 囚囗人 四囗儿 囝囗子 回囗口 囟丿囗乂 因囗大 囡囗女 团囗才 囤囗屯 囫囗勿 园囗元 困囗木 囱囗夂 围囗韦 囵囗仑 囷囗禾 囹囗令 固囗古 国囗玉 图囗冬 囿囗有 圂囗豕 圃囗甫 圄囗吾 圆囗员 圇囗侖 圈囗卷 圉囗幸 圊囗青 國囗或 圍囗韋 園囗袁 圓囗員 圖囗啚
+團囗專 圙囗八面 圜囗睘 土十一 圣又土 圤土卜 在才土 圩土于 圪土乞 圬土亏 圭土土 圮土己 圯土巳 地土也 圳土川 圹土广 场土勿 圻土斤 圼日土 圾土及 址土止 坂土反 均土匀 坊土方 坌分土 坍土丹 坎土欠 坏土不 坐从土 坑土亢 坒比土 块土夬 坛土云 坜土历 坝土贝
+坞土乌 坟土文 坠队土 坡土皮 坤土申 坦土旦 坨土它 坩土甘 坪土平 坫土占 坭土尼 坯土丕 坳土幼 坴土八土 坶土母 坷土可 坻土氐 坼土斥 垃土立 垄龙土 垅土龙 垆土卢 型刑土 垌土同 垒厽土 垓土亥 垔西土 垚土土土 垛土朵 垠土艮 垡伐土 垢土后 垣土亘 垤土至 垦艮土
+垧土向 垩亚土 垫执土 垭土亚 垮土夸 垯土达 垲土岂 垴土亠凶 垸土完 埂土更 埃土矣 埄土夆 埇土甬 埋土里 城土成 埏土延 埒土寽 埔土甫 埕土呈 埗土步 埘土时 埙土员 埚土呙 埝土念 域土或 埠土阜 埡土亞 埤土卑 埭土隶 埯土奄 埲土奉 埴土直 埵土垂 埶坴丸 執幸丸
+埸土易 培土咅 基其土 埼土奇 埽土帚 堀土屈 堂尚土 堃方方土 堅臤土 堆土隹 堇黄土 堊亞土 堋土朋 堍土兔 堑斩土 堕陏土 堙土垔 堞土枼 堠土侯 堡保土 堤土是 堪土甚 堯垚兀 堰土匽 報幸卩又 場土昜 堵土者 堿土咸 塄土罒方 塊土鬼 塋炏冖土 塌土日羽 塍月龹土 塑朔土 塔土荅
+塕土翁 塗涂土 塘土唐 塚土冢 塢土烏 塥土鬲 填土真 塬土原 塵鹿土 塹斬土 塾孰土 墀土犀 墁土曼 境土竟 墅野土 墉土庸 墊執土 墒土商 墓莫土 墙土啬 墚土梁 墜隊土 增土曾 墟土虚 墨黑土 墩土敦 墮隋土 墳土賁 墻土嗇 墼車殳土 墾貇土 壁辟土 壅雍土 壇土亶 壑㕡土
+壓厭土 壕土豪 壘畾土 壞土褱 壟龍土 壢土歷 壤土襄 壩土霸 壬丿士 壮丬士 壯爿士 壳士冗 壴土口 壶士冖业 壹士冖豆 壺士亞 壽士乛工一吋 夂丿又 夃乃又 处夂卜 夆夂丰 备夂田 夋厶八夂 夌土八夂 复亻日夂 夏一自夂 夕勹丶 外夕卜 夗夕㔾 夙几歹 多夕夕 夜亠亻夕 够句多 夠多句 夢艹罒冖夕
+夤夕寅 夥果多 大一人 天一大 太大丶 夫一大 夭丿大 央冂大 夯大力 失丿夫 夲大十 头⺀大 夷大弓 夸大亏 夹夫丷 夺大寸 夼大川 夾大从 奁大区 奂⺈央 奄大电 奇大可 奈大示 奋大田 奎大圭 契丰刀大 奓大多 奔大卉 奕亦大 奖丬夕大 套大镸 奘壯大 奚爫幺大 奠酋大 奢大者
+奥宀米大 奩大區 奪大隹寸 奭大皕 奮大隹田 奴女又 奶女乃 奸女干 她女也 奼女乇 好女子 妁女勺 如女口 妃女己 妄亡女 妆丬女 妇女彐 妈女马 妊女壬 妍女开 妒女户 妓女支 妖女夭 妗女今 妙女少 妝爿女 妞女丑 妟日女 妣女比 妤女予 妥爫女 妨女方 妩女无 妪女区 妫女为
+妮女尼 妯女由 妲女旦 妳女尔 妹女未 妻十彐女 妾辛女 姆女母 始女台 姐女且 姑女古 姒女以 姓女生 委禾女 姗女册 姘女并 姚女兆 姜羊女 姝女朱 姣女交 姥女老 姦女女女 姨女夷 姪女至 姫女臣 姬女臣 姮女亘 姹女宅 姻女因 姿次女 威戌女 娃女圭 娄米女 娅女亚 娆女尧
+娇女乔 娈亦女 娉女甹 娌女里 娑沙女 娓女尾 娘女良 娛女吳 娜女那 娟女肙 娠女辰 娣女弟 娥女我 娩女免 娭女矣 娱女吴 娲女呙 娴女闲 娶取女 娼女昌 婀女阿 婁母女 婆波女 婉女宛 婊女表 婕女疌 婚女昏 婢女卑 婦女帚 婧女青 婪林女 婭女亞 婴贝贝女 婵女单 婶女审
+婷女亭 婺敄女 婿女胥 媒女某 媕女弇 媚女眉 媛女爰 媧女咼 媪女昷 媳女息 媵朕女 媷女辱 媸女蚩 媽女馬 媾女冓 嫁女家 嫂女叟 嫉女疾 嫌女兼 嫒女爱 嫔女宾 嫖女票 嫗女區 嫘女累 嫚女曼 嫜女章 嫠未攵厂女 嫡女啇 嫣女焉 嫦女常 嫩女敕 嫪女翏 嫫女莫 嫱女啬 嫵女無
+嫻女閑 嬈女堯 嬉女喜 嬋女單 嬌女喬 嬖辟女 嬗女亶 嬛女睘 嬪女賓 嬰賏女 嬲男女男 嬴亡口月女凡 嬷女麽 嬸女審 孀女霜 孃女襄 孌䜌女 子了一 孔子乚 孕乃子 字宀子 存才子 孙子小 孚爫子 孛十冖子 孜子攵 孝耂子 孟子皿 孢子包 季禾子 孤子瓜 孥奴子 学⺍冖子 孨子子子 孩子亥
+孪亦子 孫子系 孬不好 孰享丸 孱尸孨 孳兹子 孵卵孚 孺子需 孽薛子 孿䜌子 宀丶冖 宁宀丁 它宀匕 宄宀九 宅宀乇 宇宀于 守宀寸 安宀女 宋宀木 完宀元 宏宀厷 宓宀必 宕宀石 宗宀示 官宀㠯 宙宀由 定宀疋 宛宀夗 宜宀且 宝宀玉 实宀头 宠宀龙 审宀申 客宀各 宣宀亘
+室宀至 宥宀有 宦宀臣 宪宀先 宫宀吕 宮宀呂 宰宀辛 害宀丰口 宴宀妟 宵宀肖 家宀豕 宸宀辰 容宀谷 宽宀苋 宾宀兵 宿宀佰 寂宀叔 寄宀奇 寅宀一由八 密宓山 寇宀元攴 富宀畐 寐宀爿未 寓宀禺 寝宀丬彐冖又 寞宀莫 察宀祭 寡宀頁刀 寢宀爿彐冖又 寤宀爿吾 寥宀翏 實宀貫 寧宀心皿丁 審宀番 寫宀舄
+寬宀艹見丶 寮宀尞 寰宀睘 寵宀龍 寶宀珤貝 对又寸 寺土寸 寻彐寸 导巳寸 寽爫寸 寿丰寸 封圭寸 尃甫寸 射身寸 将丬夕寸 將爿夕寸 專叀寸 尉尸示寸 尊酋寸 尋彐工口寸 尌壴寸 對业羊寸 導道寸 小亅八 少小丿 尔⺈小 尕乃小 尖小大 尗上小 尘小土 尙小冋 尚⺌冂口 尜小大小 尝尚云 尣八儿
+尤尢丶 尥尢勺 尧戈兀 尨犬彡 尬尢介 就京尤 尴尢监 尷尢監 尹一尸 尺尸乚 尻尸九 尼尸匕 尽尺⺀ 尾尸毛 尿尸水 局尺口 屁尸比 层尸云 屃尸贝 屄尸穴 居户古 屆尸凵士 屈尸出 屉尸世 届尸由 屋尸至 屌尸吊 屍尸死 屎尸米 屏户并 屐尸彳支 屑尸肖 屙尸阿 屚尸雨 屜尸彳世
+属尸禹 屠尸者 屡尸娄 屢尸婁 屣尸徙 層尸曾 履尸復 屦尸彳娄 屨尸彳婁 屬尸氺蜀 屭尸贔 屮凵丨 屯一屮 山凵丨 屹山乞 屺山己 屾山山 屿山与 岁山夕 岂山己 岈山牙 岌山及 岍山开 岐山支 岑山今 岔分山 岖山区 岗山冈 岘山见 岙夭山 岚山风 岛鸟山 岜山巴 岢山可 岣山句
+岩山石 岫山由 岬山甲 岭山令 岱代山 岳丘山 岵山古 岷山民 岸山厂干 岽山东 岿山归 峁山卯 峇山合 峋山旬 峒山同 峙山寺 峡山夹 峤山乔 峥山争 峦亦山 峨山我 峪山谷 峭山肖 峰山夆 峴山見 島烏山 峻山夋 峽山夾 崂山劳 崃山来 崆山空 崇山宗 崎山奇 崑山昆 崒山卒
+崔山隹 崖山厓 崗山岡 崙山侖 崛山屈 崞山享 崢山爭 崤山肴 崦山奄 崧山松 崩山朋 崭山斩 崮山固 崴山威 崽山思 崾山要 嵇禾尤山 嵊山乘 嵋山眉 嵌山甘欠 嵐山風 嵒品山 嵘山荣 嵛山俞 嵝山娄 嵞余屾 嵩山高 嵫山兹 嵬山鬼 嵯山差 嵴山脊 嶂山章 嶄山斬 嶇山區 嶗山勞
+嶙山粦 嶝山登 嶡山厥 嶧山睪 嶪山業 嶷山疑 嶸山榮 嶺山領 嶼山與 嶽山獄 巂崔冏 巅山颠 巆山營 巍山魏 巒䜌山 巔山顛 巖山嚴 川丿丨丨 巠一巛工 巡辶巛 巢巛果 巤巛鼠 工一丄 巧工丂 巩工凡 巫工从 差羊工 巵厂一巴 巷共巳 巹丞己 巽巳巳共 巾冂丨 巿一巾 帀一巾 币丿巾
+市亠巾 帅刂巾 帆巾凡 师刂帀 希乂布 帏巾韦 帐巾长 帑奴巾 帔巾皮 帕巾白 帖巾占 帘穴巾 帙巾失 帚彐冖巾 帛白巾 帜巾只 帝立巾 帥丿㠯巾 带卅冖巾 帧巾贞 師丿㠯帀 席广廿巾 帮邦巾 帱巾寿 帳巾長 帶卌冖巾 帷巾隹 常尚巾 帻巾责 帼巾国 帽巾冒 幀巾貞 幂冖旲巾 幃巾韋 幄巾屋
+幅巾畐 幌巾晃 幔巾曼 幕莫巾 幗巾國 幛巾章 幞巾菐 幟巾戠 幡巾番 幢巾童 幣敝巾 幫封帛 幬巾壽 干一十 平干丷 并丷开 幸土丷干 幹龺人干 幼幺力 幽山幺幺 幾幺幺戍 广丶厂 庀广匕 庄广土 庆广大 庇广比 床广木 庋广支 序广予 庐广户 庑广无 库广车 应广⺍一 底广氐 庖广包
+店广占 庙广由 府广付 庞广龙 废广发 庠广羊 庥广休 度广廿又 座广坐 庫广車 庭广廷 庳广卑 庵广奄 庶广廿灬 康广隶 庸广彐用 庹广廿尺 庾广臾 廁广則 廂广相 廄广既 廈广夏 廉广兼 廊广郎 廌鹿豸 廑广堇 廒广敖 廓广郭 廖广翏 廚广尌 廛广里八土 廝广斯 廟广朝 廠广敞 廡广無
+廢广發 廣广黄 廥广會 廨广解 廩广稟 廪广禀 廬广盧 廳广聽 延丿㢟 廷廴壬 建廴聿 廿廾一 开一廾 弁厶廾 异巳廾 弃亠厶廾 弄玉廾 弇合廾 弈亦廾 弊敝廾 式弋工 弑杀式 弒杀式 弔弓丨 引弓丨 弗弓丨丨 弘弓厶 弛弓也 张弓长 弥弓尔 弦弓玄 弧弓瓜 弩奴弓 弭弓耳 弮龹弓
+弯亦弓 弱弓冫弓冫 弳弓巠 張弓長 強弓厶虫 弹弓单 强弓虽 弼弓百弓 彀士冖一弓殳 彆敝弓 彈弓單 彊弓畺 彌弓爾 彎䜌弓 当⺌彐 彔彑氺 录彐氺 彖彑豕 彗丰丰彐 彘彑比矢 彙彑冖果 彝彑米糸廾 彞彐米糸廾 彟寻蒦 彡丿丿丿 形开彡 彤丹彡 彥文厂彡 彦产彡 彧或彡 彩采彡 彪虎彡 彬林彡 彭壴彡 彰章彡
+影景彡 彷彳方 彸彳公 役彳殳 彻彳切 彼彳皮 彿彳弗 征彳正 徂彳且 径彳又工 待彳寺 徇彳旬 很彳艮 徉彳羊 徊彳回 律彳聿 後彳幺夂 徐彳余 徑彳巠 徒彳走 徕彳来 得彳旦寸 徘彳非 徙彳歨 徜彳尚 從彳从足 徠彳來 御彳卸 徨彳皇 復彳复 循彳盾 徭彳䍃 微彳山兀攵 徯彳奚 徴彳山王攵
+徵彳山一王攵 德彳十罒一心 徹彳育攵 徼彳敫 徽彳山系攵 忄八丨 必心丿 忆忄乙 忉忄刀 忌己心 忍刃心 忏忄千 忐上心 忑下心 忒弋心 忕忄大 忖忄寸 志士心 忘亡心 忙忄亡 忝天⺗ 忞文心 忠中心 忡忄中 忤忄午 忧忄尤 忪忄公 快忄夬 忭忄卞 忮忄支 忱忄冘 念今心 忸忄丑 忻忄斤 忽勿心
+忾忄气 忿分心 怀忄不 态太心 怂从心 怃忄无 怄忄区 怅忄长 怆忄仓 怊忄召 怍忄乍 怎乍心 怏忄央 怒奴心 怔忄正 怕忄白 怖忄布 怙忄古 怛忄旦 怜忄令 思田心 怠台心 怡忄台 急刍心 怦忄平 性忄生 怨夗心 怩忄尼 怪忄圣 怫忄弗 怯忄去 怱匆心 怵忄术 总丷口心 怼对心
+恁任心 恂忄旬 恃忄寺 恆忄亙 恋亦心 恍忄光 恐巩心 恒忄亘 恓忄西 恕如心 恙羊心 恚圭心 恝㓞心 恢忄灰 恣次心 恤忄血 恥耳心 恧而心 恨忄艮 恩因心 恪忄各 恫忄同 恬忄舌 恭共⺗ 息自心 恰忄合 恳艮心 恶亚心 恸忄动 恹忄厌 恺忄岂 恻忄则 恼忄亠凶 恽忄军 恿甬心
+悃忄困 悄忄肖 悅忄兌 悉釆心 悌忄弟 悍忄旱 悒忄邑 悔忄每 悖忄孛 悚忄束 悛忄夋 悝忄里 悟忄吾 悠攸心 患串心 悤囱心 悦忄兑 悧忄利 您你心 悫士冗心 悬县心 悭忄坚 悯忄闵 悱忄非 悲非心 悴忄卒 悵忄長 悶門心 悸忄季 悻忄幸 悼忄卓 悽忄妻 情忄青 惆忄周 惊忄京
+惋忄宛 惑或心 惓忄卷 惕忄易 惘忄罔 惙忄叕 惚忄忽 惛忄昏 惜忄昔 惝忄尚 惟忄隹 惡亞心 惢心心心 惦忄店 惧忄具 惨忄参 惩征心 惫夂思 惬忄匚夹 惭忄斩 惮忄单 惯忄贯 惰忄左⺼ 惱忄巛囟 想相心 惴忄耑 惶忄皇 惹若心 惺忄星 惻忄則 愀忄秋 愁秋心 愆衍心 愈俞心 愉忄俞
+愍敃心 愎忄复 意音心 愕忄咢 愚禺心 愛爫冖心夂 愜忄匧 感咸心 愠忄昷 愣忄罒方 愤忄贲 愦忄贵 愧忄鬼 愫忄素 愴忄倉 愷忄豈 愾忄氣 愿原心 慄忄栗 慈兹心 慊忄兼 態能心 慌忄荒 慍忄囚皿 慎忄真 慑忄聂 慕莫⺗ 慘忄參 慚忄斬 慝匿心 慟忄動 慢忄曼 慣忄貫 慧彗心 慨忄既
+慪忄區 慫從心 慮虍思 慰尉心 慳忄堅 慴忄習 慵忄庸 慶鹿心夂 慷忄康 慼戚心 慾欲心 憂頁心夂 憊備心 憋敝心 憎忄曾 憐忄粦 憑馮心 憔忄焦 憚忄單 憝敦心 憤忄賁 憧忄童 憨敢心 憩舌自心 憫忄閔 憬忄景 憲宀龶罒心 憶忄意 憷忄楚 憹忄農 憾忄感 懂忄董 懇貇心 懈忄解 應广倠心
+懊忄奥 懋楙心 懑满心 懒忄赖 懔忄禀 懞忄蒙 懟對心 懣滿心 懦忄需 懨忄厭 懮忄憂 懲徴心 懵忄瞢 懶忄賴 懷忄褱 懸縣心 懺忄韱 懼忄瞿 懾忄聶 懿壹恣 戀䜌心 戆赣心 戇贛心 戊丿戈 戋戈一 戌戊一 戍戊丶 戏又戈 成丁戈 我扌戈 戒戈廾 戔戈戈 戕爿戈 或戈口一 戗仓戈
+战占戈 戚戊尗 戛一自戈 戜戈呈 戟龺戈 戠音戈 戡甚戈 戢咠戈 戤盈戈 戥星戈 戧倉戈 截十隹戈 戬晋戈 戮翏戈 戰單戈 戲虍豆戈 戳翟戈 戴十異戈 户丶尸 戽户斗 戾户犬 房户方 所户斤 扂户占 扃户冋 扆户衣 扇户羽 扈户邑 扉户非 扌二亅 扎扌乚 扑扌卜 扒扌八 打扌丁 扔扌乃
+払扌厶 托扌乇 扛扌工 扢扌乞 扣扌口 扦扌千 执扌丸 扩扌广 扪扌门 扫扌彐 扬扌昜 扭扌丑 扮扌分 扯扌止 扰扌尤 扳扌反 扶扌夫 批扌比 扼扌厄 找扌戈 技扌支 抃扌卞 抄扌少 抉扌夬 把扌巴 抑扌卬 抒扌予 抓扌爪 投扌殳 抖扌斗 抗扌亢 折扌斤 抚扌无 抛扌九力 抟扌专
+抠扌区 抡扌仑 抢扌仓 护扌户 报扌卩又 抨扌平 披扌皮 抬扌台 抱扌包 抵扌氐 抹扌末 抻扌申 押扌甲 抽扌由 抿扌民 拂扌弗 拄扌主 担扌旦 拆扌斥 拇扌母 拈扌占 拉扌立 拊扌付 拋扌尢力 拌扌半 拍扌白 拎扌令 拐扌另 拑扌甘 拒扌巨 拓扌石 拔扌犮 拖扌亻也 拗扌幼 拘扌句
+拙扌出 拚扌弁 招扌召 拜手手 拟扌以 拢扌龙 拣扌柬 拥扌用 拦扌兰 拧扌宁 拨扌发 括扌舌 拭扌式 拮扌吉 拯扌丞 拱扌共 拳龹手 拴扌全 拶扌巛夕 拷扌考 拼扌并 拽扌曳 拾扌合 拿合手 持扌寺 挂扌圭 指扌旨 挈㓞手 按扌安 挎扌夸 挑扌兆 挖扌穵 挚执手 挛亦手 挝扌过
+挞扌达 挟扌夹 挠扌尧 挡扌当 挢扌乔 挣扌争 挤扌齐 挥扌军 挨扌矣 挪扌那 挫扌坐 振扌辰 挲沙手 挹扌邑 挺扌廷 挽扌免 挾扌夾 捂扌吾 捃扌君 捅扌甬 捆扌困 捉扌足 捋扌寽 捌扌别 捍扌旱 捎扌肖 捏扌圼 捐扌肙 捕扌甫 捞扌劳 损扌员 捡扌佥 换扌奂 捣扌岛 捧扌奉
+捨扌舍 捩扌戾 捫扌門 捭扌卑 据扌居 捱扌厓 捲扌卷 捶扌垂 捷扌疌 捺扌奈 捻扌念 掀扌欣 掂扌店 掃扌帚 掄扌侖 掇扌叕 授扌受 掉扌卓 掊扌咅 掌尚手 掎扌奇 掏扌匋 掐扌臽 排扌非 掖扌夜 掘扌屈 掙扌爭 掛扌卦 掠扌京 採扌采 掣制手 接扌妾 控扌空 推扌隹 掩扌奄
+措扌昔 掬扌匊 掭扌忝 掮扌肩 掰手分手 掱手手手 掳扌虏 掴扌国 掷扌郑 掸扌单 掺扌参 掼扌贯 掾扌彖 揀扌柬 揄扌俞 揆扌癸 揉扌柔 揍扌奏 揎扌宣 描扌苗 提扌是 插扌臿 揖扌咠 揚扌昜 換扌奐 揞扌音 揠扌匽 握扌屋 揣扌耑 揩扌皆 揪扌秋 揭扌曷 揮扌軍 揲扌枼 援扌爰
+揶扌耶 揸扌查 揽扌览 揿扌钦 搀扌免⺀ 搁扌阁 搂扌娄 搅扌觉 搋扌虒 搌扌展 損扌員 搏扌尃 搐扌畜 搒扌旁 搓扌差 搔扌蚤 搖扌䍃 搗扌島 搛扌兼 搜扌叟 搞扌高 搠扌朔 搡扌桑 搦扌弱 搪扌唐 搬扌般 搭扌荅 搶扌倉 携扌隽 搽扌茶 搿手合手 摀扌烏 摁扌恩 摄扌聂 摅扌虑
+摆扌罢 摇扌䍃 摈扌宾 摊扌难 摑扌國 摒扌屏 摔扌率 摘扌啇 摞扌累 摟扌婁 摧扌崔 摩麻手 摭扌庶 摯執手 摳扌區 摶扌專 摸扌莫 摹莫手 摺扌習 摻扌參 摽扌票 撂扌畧 撄扌婴 撅扌厥 撇扌敝 撈扌勞 撐扌牚 撑扌掌 撒扌散 撓扌堯 撕扌斯 撖扌敢 撙扌尊 撞扌童 撣扌單
+撤扌育攵 撥扌發 撩扌尞 撫扌無 撬扌毳 播扌番 撮扌最 撰扌巽 撲扌菐 撳扌欽 撵扌辇 撷扌颉 撸扌鲁 撺扌窜 撻扌達 撼扌感 撾扌過 撿扌僉 擀扌幹 擁扌雍 擂扌雷 擄扌虜 擅扌亶 擇扌睪 擊毄手 擋扌當 操扌喿 擎敬手 擐扌睘 擒扌禽 擔扌詹 擗扌辟 擘辟手 據扌豦 擞扌数
+擠扌齊 擡扌臺 擢扌翟 擤扌鼻 擦扌察 擬扌疑 擯扌賓 擰扌寧 擱扌閣 擲扌鄭 擴扌廣 擷扌頡 擺扌罷 擻扌數 擼扌魯 擾扌憂 擿扌適 攀樊手 攆扌輦 攉扌霍 攏扌龍 攒扌赞 攔扌闌 攘扌襄 攙扌毚 攛扌竄 攜扌巂 攝扌聶 攢扌贊 攣䜌手 攤扌難 攥扌纂 攪扌覺 攫扌矍 攬扌覽
+攮扌囊 支十又 攴⺊又 收丩攵 攸亻丨攵 改己攵 攻工攵 放方攵 政正攵 敃民攵 敄矛攵 故古攵 效交攵 敉米攵 敌舌攵 敏每攵 救求攵 敕束攵 敗貝攵 敘余攵 教孝攵 敛佥攵 敞尚攵 敦享攵 敪叕攵 敫白方攵 敬苟攵 数娄攵 敲高攴 整敕正 敵啇攵 敷旉攵 數婁攵 斂僉攵 斃敝死
+文亠乂 斋文而 斌文武 斐非文 斑王文王 斓文阑 斕文闌 料米斗 斛角斗 斜余斗 斟甚斗 斡倝斗 斤厂下 斥斤丶 斦斤斤 斧父斤 斩车斤 斫石斤 斬車斤 斯其斤 新亲斤 施方㐌 旁立方 旉甫方 无一尢 日口一 旦日一 旧丨日 旨匕日 早日十 旬勹日 旭九日 旮九日 旯日九 旰日干
+旱日干 旲日大 时日寸 旷日广 旺日王 昀日匀 昂日卬 昃日仄 昆日比 昇日升 昉日方 昊日天 昌日曰 明日月 昏氏日 易日勿 昔廿日 昕日斤 昙日云 昜旦勿 昝处日 星日生 映日央 昧日未 昨日乍 昫日句 昬民日 昭日召 是日疋 昱日立 昴日卯 昵日尼 昶永日 昷日皿 昼尺旦
+显日业 晁日兆 時日寺 晃日光 晉一厶厶一日 晋亚日 晌日向 晏日安 晒日西 晓日尧 晔日华 晕日军 晖日军 晗日含 晚日免 晝聿旦 晟日成 晡日甫 晤日吾 晦日每 晨日辰 晬日卒 普並日 景日京 晰日析 晴日青 晶日日日 晷日咎 智知日 晾日京 暂斩日 暄日宣 暆日施 暇日叚 暈日軍
+暉日軍 暋敃日 暌日癸 暑日者 暖日爰 暗日音 暝日冥 暠日高 暡日翁 暢申昜 暧日爱 暨既旦 暫斬日 暮莫日 暱日匿 暴日共水 暹辶日隹 暾日敦 曄日華 曆厤日 曇日雲 曉日堯 曖日愛 曙日署 曚日蒙 曛日熏 曜日翟 曝日暴 曠日廣 曦日羲 曩日襄 曬日麗 曰口一 曲曰丨丨 更一曰乂
+書聿曰 曼日罒又 替夫夫日 最日取 月冂二 朊⺼元 朋月月 服月卩又 朐月句 朔屰月 朕月关 朗良月 望亡月王 朝龺月 期其月 朦月蒙 朧月龍 木十八 未一木 末木一 本木一 札木乚 术木丶 朱一木 朴木卜 朵几木 机木几 朽木丂 朿木冂 杀乂木 杂九木 权木又 杆木干 杈木叉 杉木彡
+杌木兀 李木子 杏木口 材木才 村木寸 杓木勺 杖木丈 杜木土 杞木己 束木口 杠木工 条夂木 来未丷 杨木昜 杩木马 杪木少 杭木亢 杯木不 杰木灬 東木日 杲日木 杳木日 杵木午 杷木巴 杼木予 松木公 板木反 极木及 构木勾 枇木比 枉木王 枋木方 析木斤 枒木牙 枓木斗
+枕木冘 林木木 枘木内 枚木攵 果田木 枝木支 枞木从 枢木区 枣朿⺀ 枥木历 枧木见 枨木长 枪木仓 枫木风 枭鸟木 枯木古 枰木平 枳木只 枵木号 架加木 枷木加 枸木句 枼世木 柁木它 柃木令 柄木丙 柊木冬 柏木白 某甘木 柑木甘 柒氵七木 染氿木 柔矛木 柘木石 柙木甲
+柚木由 柜木巨 柝木斥 柞木乍 柠木宁 柢木氐 查木旦 柩木匛 柬束八 柯木可 柰木示 柱木主 柳木卯 柴此木 柵木冊 柽木圣 柿木市 栀木卮 栅木册 标木示 栈木戋 栉木节 栊木龙 栋木东 栌木卢 栎木乐 栏木兰 树木对 栓木全 栖木西 栗覀木 栝木舌 校木交 栩木羽 株木朱
+栱木共 栲木考 栳木老 样木羊 核木亥 根木艮 格木各 栽戈木 栾亦木 桀舛木 桁木行 桂木圭 桃木兆 桄木光 桅木危 框木匡 案安木 桉木安 桊龹木 桌卓木 桎木至 桐木同 桑叒木 桓木亘 桔木吉 桕木臼 桠木亚 桡木尧 桢木贞 档木当 桤木岂 桥木乔 桦木华 桧木会 桨丬夕木
+桩木庄 桫木沙 桲木孛 桴木孚 桶木甬 桷木角 桼木人氺 桿木旱 梁氵刅木 梃木廷 梅木每 梆木邦 梏木告 梓木辛 梔木巵 梗木更 條亻丨条 梟鳥木 梢木肖 梣木岑 梦林夕 梧木吾 梨利木 梭木夋 梯木弟 械木戒 梳木㐬 梵林凡 梼木寿 梾木来 梿木连 检木佥 棂木灵 棄亠厶廾木 棉木帛
+棋木其 棍木昆 棒木奉 棕木宗 棗朿朿 棘朿朿 棚木朋 棟木東 棠尚木 棣木隶 棥木爻木 棧木戔 森木木木 棰木垂 棱木夌 棲木妻 棵木果 棶木來 棹木卓 棺木官 棻艹分木 棼林分 椁木享 椅木奇 椆木周 椋木京 植木直 椎木隹 椐木居 椒木叔 椟木卖 椠斩木 椤木罗 椥木知 椪木並
+椭木陏 椰木耶 椴木段 椹木甚 椽木彖 椿木春 楂木查 楊木昜 楓木風 楔木契 楗木建 楙木矛木 楚林疋 楛木苦 楝木柬 楞木罒方 楠木南 楣木眉 楦木宣 楨木貞 楫木咠 楮木者 楱木奏 極木亟 楷木皆 楸木秋 楹木盈 楼木娄 榀木品 概木既 榄木览 榅木昷 榆木俞 榇木亲 榈木闾
+榉木举 榍木屑 榔木郎 榕木容 榘矩木 榛木秦 榜木旁 榧木匪 榨木窄 榫木隼 榭木射 榮炏冖木 榱木衰 榲木囚皿 榴木留 榷木隺 榻木日羽 榿木豈 槀高木 槁木高 槃般木 槊朔木 構木冓 槌木追 槍木倉 槎木差 槐木鬼 槓木貢 槔木皋 槛木监 槜木隽 槟木宾 槠木诸 槤木連 槨木郭
+槭木戚 槲木斛 槳將木 槺木康 槽木曹 槿木堇 樁木舂 樂幺白幺木 樅木從 樆木离 樊棥大 樑木梁 樓木婁 樗木雩 樘木堂 標木票 樛木翏 樞木區 樟木章 模木莫 樣木羕 樨木犀 横木黄 樯木啬 樱木婴 樵木焦 樸木菐 樹木尌 樺木華 樽木尊 樾木越 橄木敢 橇木毳 橈木堯 橋木喬
+橘木矞 橙木登 橛木厥 機木幾 橡木象 橢木隋 橥猪木 橫木黃 橱木厨 橹木鲁 橼木缘 橾木喿 檀木亶 檃阝爫工彐木 檄木敫 檎木禽 檐木詹 檑木雷 檔木當 檗辟木 檜木會 檠敬木 檢木僉 檩木禀 檫木察 檬木蒙 檮木壽 檯木臺 檳木賓 檵木㡭 檸木寧 檻木監 櫃木匚貴 櫆木魁 櫓木魯
+櫚木閭 櫛木節 櫞木緣 櫟木樂 櫥木廚 櫪木歷 櫫豬木 櫱辥木 櫸木舉 櫻木嬰 欄木闌 權木雚 欒䜌木 欖木覽 欞木靈 欠⺈人 次冫欠 欢又欠 欣斤欠 欤与欠 欧区欠 欮屰欠 欲谷欠 欶束欠 欷希欠 欸矣欠 欹奇欠 欺其欠 欻炎欠 欽釒欠 款士示欠 欿臽欠 歃臿欠 歆音欠 歇曷欠
+歉兼欠 歌哥欠 歎堇欠 歐區欠 歔虚欠 歙翕欠 歛僉欠 歡雚欠 止上丨 正一止 此止匕 武一弋止 歧止支 歨止止 歪不正 歰刃刃止止 歷厤止 歸丿㠯止帚 歹一夕 歺⺊夕 死歹匕 歼歹千 殁歹殳 殂歹且 殃歹央 殄歹㐱 殆歹台 殉歹旬 殊歹朱 残歹戋 殍歹孚 殒歹员 殓歹佥 殖歹直 殗歹奄
+殘歹戔 殚歹单 殛歹亟 殞歹員 殡歹宾 殪歹壹 殫歹單 殭歹畺 殮歹僉 殯歹賓 殲歹韱 殳几又 殴区殳 殷㐆殳 殸声殳 殹医殳 殺杀殳 殼壳殳 殽肴殳 殿尸共殳 毀臼土殳 毁臼工殳 毂士军车 毄軎殳 毅豙殳 毆區殳 毒龶母 毓每㐬 比匕匕 毕比十 毖比必 毗田比 毙比死 毚㲋兔 毛乇一
+毡毛占 毪毛牟 毫亠口冖毛 毯毛炎 毳毛毛毛 毵参毛 毹俞毛 毽毛建 氂未攵厂毛 氅敞毛 氆毛普 氇毛鲁 氈亶毛 氍瞿毛 氐氏丶 民巳戈 氓亡民 氕气丿 氖气乃 氘气刂 氙气山 氚气川 氛气分 氜气日 氟气弗 氡气冬 氢气又工 氣气米 氤气因 氦气亥 氧气羊 氨气安 氩气亚 氪气克 氫气巠
+氮气炎 氯气录 氰气青 氲气昷 氳气囚皿 氹乙水 氽人水 氾氵㔾 氿氵九 汀氵丁 汁氵十 求一氺 汆入水 汇氵匚 汉氵又 汊氵叉 汐氵夕 汒氵亡 汔氵乞 汕氵山 汗氵干 汛氵卂 汜氵巳 汝氵女 汞工水 江氵工 池氵也 污氵亏 汤氵昜 汧氵开 汨氵日 汩氵曰 汪氵王 汰氵太 汲氵及
+汴氵卞 汶氵文 汹氵凶 決氵夬 汽氵气 汾氵分 沁氵心 沂氵斤 沃氵夭 沅氵元 沆氵亢 沇氵允 沈氵冘 沉氵冗 沌氵屯 沏氵切 沐氵木 沓水日 沔氵丏 沖氵中 沙氵少 沛氵巿 沟氵勾 没氵殳 沣氵丰 沤氵区 沥氵历 沦氵仑 沧氵仓 沩氵为 沪氵户 沫氵末 沭氵术 沮氵且 沱氵它
+河氵可 沸氵弗 油氵由 治氵台 沼氵召 沽氵古 沾氵占 沿氵几口 況氵兄 泄氵世 泅氵囚 泆氵失 泉白水 泊氵白 泌氵必 泐氵阞 泓氵弘 泔氵甘 法氵去 泖氵卯 泗氵四 泙氵平 泛氵乏 泞氵宁 泠氵令 泡氵包 波氵皮 泣氵立 泥氵尼 注氵主 泪氵目 泫氵玄 泮氵半 泯氵民 泱氵央
+泳氵永 泵石水 泶⺍冖水 泷氵龙 泸氵卢 泺氵乐 泻氵写 泼氵发 洁氵吉 洄氵回 洇氵因 洋氵羊 洌氵列 洎氵自 洒氵西 洗氵先 洙氵朱 洚氵夅 洛氵各 洞氵同 洣氵米 津氵聿 洧氵有 洨氵交 洩氵曳 洪氵共 洫氵血 洮氵兆 洰氵巨 洱氵耳 洲氵州 洳氵如 洵氵旬 洶氵匈 洹氵亘
+活氵舌 洼氵圭 洽氵合 流氵㐬 浃氵夹 浅氵戋 浆丬夕水 浇氵尧 浈氵贞 浉氵师 浊氵虫 测氵则 浍氵会 济氵齐 浏氵刘 浐氵产 浑氵军 浒氵许 浓氵农 浔氵寻 浙氵折 浚氵夋 浜氵兵 浞氵足 浠氵希 浣氵完 浦氵甫 浩氵告 浪氵良 浮氵孚 浯氵吾 浴氵谷 海氵每 浸氵彐冖又 浹氵夾
+浼氵免 浽氵妥 涂氵余 涅氵圼 涇氵巠 消氵肖 涉氵步 涌氵甬 涎氵延 涑氵束 涓氵肙 涔氵岑 涕氵弟 涖氵位 涛氵寿 涝氵劳 涞氵来 涟氵连 涠氵围 涡氵呙 涣氵奂 涤氵条 润氵闰 涧氵间 涨氵张 涩氵刃止 涪氵咅 涫氵官 涮氵刷 涯氵厓 液氵夜 涵氵函 涸氵固 涼氵京 涿氵豖
+淀氵定 淄氵甾 淅氵析 淆氵肴 淇氵其 淋氵林 淌氵尚 淑氵叔 淒氵妻 淖氵卓 淘氵匋 淙氵宗 淚氵戾 淝氵肥 淞氵松 淠氵畀 淡氵炎 淤氵於 淥氵彔 淦氵金 淨氵爭 淩氵夌 淪氵侖 淫氵爫壬 淬氵卒 淮氵隹 淯氵育 深氵罙 淳氵享 淵氵片爿一 淶氵來 混氵昆 淹氵奄 淺氵戔 添氵忝
+淼水水水 清氵青 渌氵录 渍氵责 渎氵卖 渐氵斩 渑氵黾 渔氵鱼 渖氵审 渗氵参 渙氵奐 渚氵者 減氵咸 渝氵俞 渠洰木 渡氵度 渣氵查 渤氵勃 渥氵屋 渦氵咼 温氵昷 渫氵枼 測氵則 渭氵胃 港氵巷 渲氵宣 渴氵曷 游氵斿 渺氵眇 渾氵軍 湃氵拜 湄氵眉 湉氵恬 湊氵奏 湍氵耑
+湎氵面 湓氵盆 湔氵前 湖氵胡 湘氵相 湛氵甚 湞氵貞 湟氵皇 湣氵昬 湧氵勈 湫氵秋 湮氵垔 湯氵昜 湴氵並 湼氵臼工 湾氵弯 湿氵显 溃氵贵 溅氵贱 溆氵叙 溉氵既 溏氵唐 源氵原 準淮十 溘氵盍 溜氵留 溝氵冓 溟氵冥 溢氵益 溥氵尃 溦氵山一几攵 溧氵西木 溪氵奚 溫氵囚皿 溯氵朔
+溱氵秦 溲氵叟 溴氵臭 溶氵容 溷氵圂 溺氵弱 溻氵日羽 溽氵辱 滁氵除 滂氵旁 滄氵倉 滅氵烕 滇氵真 滊氵氣 滋氵兹 滌氵條 滎炏冖水 滏氵釜 滑氵骨 滓氵宰 滔氵舀 滕月龹氺 滗氵笔 滚氵衮 滞氵带 滟氵艳 滠氵聂 满氵艹两 滢氵莹 滤氵虑 滥氵监 滦氵栾 滨氵宾 滩氵难 滬氵扈
+滯氵帶 滲氵參 滴氵啇 滷氵鹵 滸氵許 滹氵虖 滻氵産 滾氵袞 滿氵㒼 漁氵魚 漂氵票 漆氵桼 漉氵鹿 漏氵屚 漓氵离 演氵寅 漕氵曹 漚氵區 漠氵莫 漢氵堇 漣氵連 漤氵婪 漩氵旋 漪氵猗 漫氵曼 漬氵責 漭氵莽 漯氵累 漱氵欶 漲氵張 漳氵章 漵氵敘 漶氵患 漸氵斬 漼氵崔
+漾氵羕 漿將水 潆氵萦 潇氵萧 潋氵敛 潍氵维 潑氵發 潔氵絜 潘氵番 潛氵朁 潜氵替 潞氵路 潟氵舄 潢氵黄 潤氵閏 潦氵尞 潭氵覃 潮氵朝 潯氵尋 潰氵貴 潲氵稍 潴氵猪 潸氵林月 潺氵孱 潼氵童 潽氵普 澀氵歰 澄氵登 澆氵堯 澇氵勞 澈氵育攵 澉氵敢 澌氵斯 澍氵尌 澎氵彭
+澗氵間 澜氵阑 澠氵黽 澡氵喿 澤氵睪 澥氵解 澧氵豊 澱氵殿 澳氵奥 澶氵亶 澹氵詹 激氵敫 濁氵蜀 濂氵廉 濃氵農 濉氵睢 濊氵歲 濑氵赖 濒氵频 濕氵㬎 濘氵寧 濛氵蒙 濞氵鼻 濟氵齊 濠氵豪 濡氵需 濤氵壽 濫氵監 濮氵僕 濯氵翟 濰氵維 濱氵賓 濺氵賤 濾氵慮 瀆氵賣
+瀉氵寫 瀋氵審 瀏氵劉 瀑氵暴 瀕氵頻 瀘氵盧 瀚氵翰 瀛氵嬴 瀝氵歷 瀟氵蕭 瀣氵韰 瀧氵龍 瀨氵賴 瀰氵彌 瀵氵糞 瀹氵龠 瀾氵闌 灌氵雚 灏氵颢 灑氵麗 灘氵難 灞氵霸 灣氵彎 火丷人 灭一火 灯火丁 灵彐火 灶火土 灸久火 灼火勺 災巛火 灾宀火 灿火山 炀火昜 炅日火
+炆火文 炉火户 炊火欠 炎火火 炏火火 炒火少 炔火夬 炕火亢 炖火屯 炙月火 炜火韦 炝火仓 炤火召 炫火玄 炬火巨 炭山灰 炮火包 炯火冋 炱台火 炳火丙 炷火主 炸火乍 点占灬 炻火石 炼火柬 炽火只 烀火乎 烁火乐 烂火兰 烈列灬 烊火羊 烕戊灭 烘火共 烙火各 烛火虫
+烜火亘 烝丞灬 烟火因 烤火考 烦火页 烧火尧 烨火华 烩火会 烫汤火 烬火尽 热执灬 烯火希 烴火巠 烷火完 烹亨灬 烽火夆 焊火旱 焌火夋 焐火吾 焓火含 焕火奂 焖火闷 焗火局 焘寿灬 焙火咅 焚林火 焢火空 焦隹灬 焯火卓 焰火臽 焱火火火 然肰灬 煅火段 煆火叚 煉火柬
+煊火宣 煌火皇 煎前灬 煙火垔 煜火昱 煞刍攵灬 煢炏冖卂 煤火某 煥火奐 煦昫灬 照昭灬 煨火畏 煩火頁 煬火昜 煮者灬 煲保火 煳火胡 煸火扁 煺火退 煽火扇 熄火息 熊能灬 熒炏冖火 熔火容 熘火留 熙巸灬 熜火悤 熟孰灬 熠火習 熨尉火 熬敖灬 熰火區 熱埶灬 熳火曼 熵火商
+熹喜灬 熾火戠 燃火然 燅坴炎 燈火登 燉火敦 燎火尞 燒火堯 燔火番 燕廿口北灬 燙湯火 燜火悶 營炏冖吕 燠火奥 燥火喿 燦火粲 燧火遂 燬火毁 燭火蜀 燮火言火又 燴火會 燹豩火 燻火熏 燼火盡 燾壽灬 爆火暴 爇艹熱 爌火廣 爍火樂 爐火盧 爛火闌 爝火爵 爬爪巴 爭爫彐亅 爯爫冉
+爰爫一友 爱爫冖友 爵爫罒良寸 父八乂 爷父卩 爸父巴 爹父多 爺父耶 爻乂乂 爽大爻爻 爿丩厂 牆爿嗇 版片反 牌片卑 牍片卖 牒片枼 牖片户甫 牘片賣 牚尚牙 牝牛匕 牟厶牛 牠牛也 牡牛土 牢宀牛 牦牛毛 牧牛攵 物牛勿 牮代牛 牯牛古 牲牛生 牴牛氐 牵大冖牛 牸牛字 特牛寺 牺牛西
+牽玄冖牛 牾牛吾 牿牛告 犀尾牛 犁利牛 犄牛奇 犊牛卖 犋牛具 犍牛建 犎封牛 犏牛扁 犒牛高 犟强牛 犢牛賣 犧牛羲 犪牛夔 犬大丶 犯犭㔾 犰犭九 犴犭干 状丬犬 犷犭广 犸犭马 犹犭尤 犾犭犬 狀爿犬 狁犭允 狂犭王 狃犭丑 狄犭火 狈犭贝 狉犭丕 狊目犬 狍犭包 狎犭甲
+狐犭瓜 狒犭弗 狗犭句 狙犭且 狞犭宁 狠犭艮 狡犭交 狨犭戎 狩犭守 独犭虫 狭犭夹 狮犭师 狯犭会 狰犭争 狱犭讠犬 狲犭孙 狳犭余 狴犭坒 狷犭肙 狸犭里 狹犭夾 狺犭言 狻犭夋 狼犭良 狽犭貝 猁犭利 猃犭佥 猇犭虎 猊犭兒 猋犬犬犬 猎犭昔 猒明犬 猓犭果 猕犭弥 猖犭昌
+猗犭奇 猙犭爭 猛犭孟 猜犭青 猝犭卒 猞犭舍 猡犭罗 猢犭胡 猥犭畏 猩犭星 猪犭者 猫犭苗 猬犭胃 献南犬 猱犭柔 猲犭曷 猳犭叚 猴犭侯 猵犭扁 猶犭酋 猷酋犬 猸犭眉 猹犭查 猻犭孫 猾犭骨 猿犭袁 獄犭言犬 獅犭師 獍犭竟 獎將犬 獐犭章 獒敖犬 獗犭厥 獠犭尞 獨犭蜀
+獬犭解 獭犭赖 獯犭熏 獲犭蒦 獵犭巤 獷犭廣 獸嘼犬 獻鬳犬 獾犭雚 玃犭矍 玄亠幺 玉王丶 王一土 玎王丁 玑王几 玓王勺 玖王久 玗王于 玛王马 玟王文 玡王牙 玢王分 玨王王 玩王元 玫王攵 玮王韦 环王不 现王见 玲王令 玳王代 玷王占 玺尔玉 玻王皮 珀王白 珂王可
+珈王加 珉王民 珊王册 珍王人彡 珏王玉 珐王去 珑王龙 珙王共 珞王各 珠王朱 珤王缶 珥王耳 珧王兆 珩王行 班王刂王 珮王几帀 珲王军 現王見 球王求 琅王良 理王里 琉王㐬 琊王邪 琏王连 琐王⺌贝 琚王居 琛王罙 琢王豖 琥王虎 琦王奇 琨王昆 琪王其 琬王宛 琮王宗 琰王炎
+琳王林 琴玨今 琵玨比 琶玨巴 琼王京 瑁王冒 瑄王宣 瑋王韋 瑕王叚 瑗王爰 瑙王巛囟 瑚王胡 瑛王英 瑜王俞 瑞王耑 瑟玨必 瑣王⺌貝 瑤王䍃 瑩炏冖玉 瑪王馬 瑭王唐 瑯王郎 瑰王鬼 瑱王真 瑶王䍃 瑷王爱 瑾王堇 璀王崔 璁王悤 璃王离 璇王旋 璋王章 璎王婴 璐王路 璚王矞
+璜王黄 璞王菐 璣王幾 璦王愛 璧辟玉 璨王粲 璩王豦 環王睘 璽爾玉 瓅王樂 瓊王敻 瓏王龍 瓒王赞 瓔王嬰 瓞瓜失 瓠夸瓜 瓢票瓜 瓣辛瓜辛 瓤襄瓜 瓮公瓦 瓯区瓦 瓴令瓦 瓶并瓦 瓷次瓦 瓿咅瓦 甄垔瓦 甌區瓦 甍艹罒冖瓦 甏彭瓦 甑曾瓦 甓辟瓦 甕雍瓦 甘卄二 甙弋甘 甚甘匹
+甜舌甘 生一土 產文厂生 産产生 甤豕生 甥生男 甦更生 甩月乚 甪丿用 甫十用 甭不用 甯宀心用 田冂土 申日丨 电曰乚 男田力 甸勹田 甹由丂 町田丁 画一凵田 甾巛田 畀田丌 畅申昜 畈田反 畋田攵 界田介 畎田犬 畐一口田 畑火田 畔田半 留卯田 畚厶大田 畛田㐱 畜玄田 畝亩久
+畟田八夂 畢田卄十 略田各 畦田圭 畧田各 畫聿田一 畬余田 異田共 畲佘田 畴田寿 當尚田 畸田奇 畹田宛 畺一田一田一 畾田田田 疃田童 疆弓土畺 疇田壽 疊畾冝 疌彐疋 疏疋㐬 疐十冖田疋 疒广冫 疔疒丁 疖疒卩 疗疒了 疙疒乞 疚疒久 疝疒山 疠疒万 疡疒昜 疣疒尤 疤疒巴 疥疒介 疫疒殳
+疬疒历 疭疒从 疮疒仓 疯疒风 疰疒主 疱疒包 疲疒皮 疳疒甘 疴疒可 疵疒此 疸疒旦 疹疒㐱 疼疒冬 疽疒且 疾疒矢 痂疒加 痃疒玄 痄疒乍 病疒丙 症疒正 痈疒用 痊疒全 痍疒夷 痒疒羊 痔疒寺 痕疒艮 痖疒亚 痘疒豆 痙疒巠 痛疒甬 痞疒否 痢疒利 痣疒志 痤疒坐 痦疒吾
+痧疒沙 痨疒劳 痪疒奂 痫疒闲 痰疒炎 痱疒非 痲疒林 痴疒知 痹疒畀 痺疒卑 痼疒固 痾疒阿 痿疒委 瘀疒於 瘁疒卒 瘃疒豖 瘅疒单 瘊疒侯 瘋疒風 瘌疒剌 瘐疒臾 瘓疒奐 瘕疒叚 瘗疒夹土 瘘疒娄 瘙疒蚤 瘛疒恝 瘜疒息 瘟疒昷 瘠疒脊 瘡疒倉 瘢疒般 瘤疒留 瘥疒差 瘦疒叟
+瘧疒虐 瘩疒荅 瘪疒自仑 瘫疒难 瘭疒票 瘰疒累 瘲疒從 瘳疒翏 瘴疒章 瘵疒祭 瘸疒加肉 瘼疒莫 瘾疒隐 瘿疒婴 癀疒黄 療疒尞 癃疒隆 癆疒勞 癇疒閒 癉疒單 癌疒嵒 癍疒斑 癒疒愈 癔疒意 癖疒辟 癘疒萬 癜疒殿 癞疒赖 癟疒自侖 癡疒疑 癢疒養 癣疒鲜 癥疒徵 癧疒歷 癩疒賴
+癫疒颠 癬疒鮮 癮疒隱 癯疒瞿 癰疒雝 癱疒難 癲疒顛 癸癶天 登癶豆 發癶弓殳 百一白 皂白七 皃白儿 的白勺 皅白巴 皆比白 皇白王 皈白反 皋白夲 皎白交 皑白岂 皒白我 皓白告 皕百百 皖白完 皙析白 皚白豈 皤白番 皦白敫 皰皮包 皱刍皮 皲军皮 皴夋皮 皺芻皮 皻虘皮
+盂于皿 盃不皿 盅中皿 盆分皿 盈夃皿 益水皿 盍去皿 盎央皿 盏戋皿 盐圤皿 盒合皿 盔灰皿 盖羊皿 盗次皿 盘舟皿 盛成皿 盜氵欠皿 盞戔皿 盟明皿 盡聿灬皿 盤般皿 盧虍田皿 盪湯皿 目口二 盯目丁 盱目于 盲亡目 直十目一 相木目 盹目屯 盼目分 盾厂十目 省少目 眄目丏 眇目少
+眈目冘 眉尸目 看手目 眍目区 眙目台 眚生目 真直几 眠目民 眢夗目 眥此目 眦目此 眨目乏 眩目玄 眬目龙 眭目圭 眯目米 眳目名 眵目多 眶目匡 眷龹目 眸目牟 眺目兆 眼目艮 眾罒众 着羊目 睁目争 睃目夋 睇目弟 睏目困 睐目来 睑目佥 睚目厓 睛目青 睜目爭 睞目來
+睡目垂 睢目隹 督叔目 睥目卑 睦目坴 睨目兒 睪罒幸 睫目疌 睬目采 睹目者 睽目癸 睾血幸 睿⺊冖一八人目 瞀敄目 瞄目苗 瞅目秋 瞇目迷 瞈目翁 瞋目真 瞌目盍 瞍目叟 瞎目害 瞑目冥 瞒目艹两 瞓目訓 瞘目區 瞜目婁 瞞目㒼 瞟目票 瞠目堂 瞢艹罒冖目 瞥敝目 瞧目焦 瞩目属 瞪目登
+瞬目舜 瞭目尞 瞰目敢 瞳目童 瞵目粦 瞻目詹 瞼目僉 瞽鼓目 瞿目目隹 矇目蒙 矍瞿又 矓目龍 矗直直直 矚目屬 矜矛今 矞矛冏 矢丿天 矣厶矢 知矢口 矦厃矢 矧矢引 矩矢巨 矫矢乔 矬矢坐 短矢豆 矮矢委 矯矢喬 石厂口 矶石几 矸石干 矻石乞 矽石夕 矾石凡 矿石广 砀石昜
+码石马 砂石少 砉丰石 砌石切 砍石欠 砑石牙 砒石比 研石开 砖石专 砗石车 砘石屯 砚石见 砜石风 砝石去 砟石乍 砣石它 砥石氐 砦此石 砧石占 砩石弗 砬石立 砭石乏 砰石平 砲石包 破石皮 砷石申 砸石匝 砹石艾 砺石厉 砻龙石 砼石仝 砾石乐 础石出 硃石朱 硅石圭
+硇石囟 硌石各 硎石刑 硐石同 硒石西 硕石页 硖石夹 硗石尧 硙石岂 硝石肖 硪石我 硫石㐬 硬石更 硭石芒 确石角 硯石見 硷石佥 硼石朋 碇石定 碉石周 碌石录 碍石㝵 碎石卒 碑石卑 碓石隹 碗石宛 碘石典 碚石咅 碛石责 碜石参 碟石枼 碡石毒 碣石曷 碥石扁 碧珀石
+碩石頁 碰石並 碱石咸 碲石帝 碳石炭 碴石查 碹石宣 確石隺 碼石馬 碾石展 磁石兹 磅石旁 磉石桑 磊石石石 磋石差 磐般石 磔石桀 磕石盍 磙石衮 磚石專 磨麻石 磬殸石 磲石渠 磴石登 磷石粦 磺石黄 礁石焦 礅石敦 礎石楚 礓石畺 礙石疑 礞石蒙 礤石蔡 礦石廣 礬樊石
+礴石薄 示二小 礼礻乚 社礻土 祀礻巳 祁礻阝 祆礻天 祇礻氏 祈礻斤 祉礻止 祎礻韦 祓礻犮 祕礻必 祖礻且 祗礻氐 祘示示 祚礻乍 祛礻去 祜礻古 祝礻兄 神礻申 祟出示 祠礻司 祢礻尔 祥礻羊 祧礻兆 票覀示 祭⺼寸示 祯礻贞 祷礻寿 祸礻呙 祺礻其 祿礻彔 禀亠回示 禁林示
+禄礻录 禅礻单 禊礻契 禍礻咼 禎礻貞 福礻畐 禕礻韋 禚礻羔 禛礻真 禦御示 禧礻喜 禪礻單 禮礻豊 禰礻爾 禱礻壽 禳礻襄 禸冂厶 禺日禸 离亠凶禸 禼卤禸 禽人离 禾丿木 禿禾儿 秀禾乃 私禾厶 秃禾几 秆禾干 秉禾彐 秋禾火 种禾中 科禾斗 秒禾少 秕禾比 秘禾必 秝禾禾
+租禾且 秣禾末 秤禾平 秧禾央 秩禾失 秫禾术 积禾只 称禾尔 秸禾吉 移禾多 秽禾岁 稀禾希 稂禾良 稃禾孚 稅禾兌 稆禾吕 稈禾旱 程禾呈 稍禾肖 税禾兑 稔禾念 稗禾卑 稙禾直 稚禾隹 稜禾夌 稞禾果 稟亠回禾 稠禾周 稣鱼禾 稨禾扁 種禾重 稱禾爯 稳禾急 稷禾畟 稹禾真
+稻禾舀 稼禾家 稽禾尤旨 稿禾高 穀士冖一禾殳 穆禾㣎 穌魚禾 積禾責 穎匕禾頁 穑禾啬 穗禾惠 穡禾嗇 穢禾歲 穩禾㥯 穫禾蒦 穰禾襄 穴宀八 穵穴乙 究穴九 穷穴力 穸穴夕 穹穴弓 空穴工 穿穴牙 窀穴屯 突穴犬 窃穴切 窄穴乍 窅穴目 窆穴乏 窈穴幼 窍穴巧 窑穴缶 窒穴至 窕穴兆
+窖穴告 窗穴囱 窘穴君 窜穴串 窝穴呙 窟穴屈 窠穴果 窣穴卒 窥穴规 窦穴卖 窨穴音 窩穴咼 窪穴洼 窬穴俞 窭穴娄 窮穴躬 窯穴羔 窳穴㼌 窸穴悉 窺穴規 窾穴款 窿穴隆 竄穴鼠 竅穴敫 竇穴賣 竈穴土黽 竊穴米禼 立亠丷一 竖刂又立 竘立句 站立占 竞立兄 竟音儿 章音十 竣立夋
+童立里 竦立束 竭立曷 端立耑 競竞竞 竺⺮二 竽⺮于 竿⺮干 笃⺮马 笄⺮开 笆⺮巴 笈⺮及 笊⺮爪 笋⺮尹 笏⺮勿 笑⺮夭 笔⺮毛 笕⺮见 笙⺮生 笛⺮由 笞⺮台 笠⺮立 笤⺮召 笥⺮司 符⺮付 笨⺮本 笪⺮旦 第⺮弟 笮⺮乍 笱⺮句 笳⺮加 笸⺮叵 笺⺮戋 笼⺮龙 笾⺮边
+筀⺮圭 筅⺮先 筆⺮聿 筇⺮邛 等⺮寺 筊⺮交 筋⺮肋 筌⺮全 筍⺮旬 筏⺮伐 筐⺮匡 筑⺮巩 筒⺮同 答⺮合 筕⺮行 策⺮朿 筘⺮扣 筚⺮毕 筛⺮师 筜⺮当 筝⺮争 筠⺮均 筢⺮把 筦⺮完 筮⺮巫 筱⺮攸 筲⺮肖 筵⺮延 筷⺮快 筹⺮寿 筻⺮更 筼⺮员 签⺮佥 简⺮间 箅⺮畀
+箋⺮戔 箍⺮㧜 箏⺮爭 箐⺮青 箓⺮录 箔⺮泊 箕⺮其 算⺮具 箜⺮空 箝⺮拑 管⺮官 箢⺮宛 箦⺮责 箧⺮匚夹 箨⺮择 箩⺮罗 箪⺮单 箫⺮肃 箬⺮若 箭⺮前 箱⺮相 箴⺮咸 箸⺮者 節⺮即 篁⺮皇 範⺮車㔾 篆⺮彖 篇⺮扁 築⺮巩木 篋⺮匧 篌⺮侯 篑⺮贵 篓⺮娄 篔⺮員 篙⺮高
+篚⺮匪 篝⺮冓 篡算厶 篤⺮馬 篥⺮栗 篦⺮囟比 篩⺮師 篪⺮虒 篮⺮监 篱⺮离 篳⺮畢 篷⺮逢 篹算㔾 篼⺮兜 篾⺮罒戍 簇⺮族 簉⺮造 簋⺮艮皿 簌⺮欶 簏⺮鹿 簖⺮断 簞⺮單 簟⺮覃 簡⺮間 簣⺮貴 簦⺮登 簧⺮黄 簪⺮朁 簫⺮肅 簷⺮詹 簸⺮其皮 簹⺮當 簽⺮僉 簾⺮廉 簿⺮溥
+籀⺮扌留 籁⺮赖 籃⺮監 籌⺮壽 籍⺮耤 籑算良 籙⺮録 籟⺮賴 籠⺮龍 籤⺮韱 籬⺮離 籮⺮羅 籲⺮龥 米丷木 籴入米 类米大 籼米山 籽米子 粉米分 粑米巴 粒米立 粕米白 粗米且 粘米占 粜出米 粝米厉 粞米西 粟覀米 粢次米 粤囗米丂 粥弓米弓 粦米舛 粪米共 粮米良 粱氵刅米
+粲歺又米 粳米更 粵囗釆丂 粹米卒 粼粦巛 粽米宗 精米青 糁米参 糅米柔 糇米侯 糈米胥 糊米胡 糌米昝 糍米兹 糕米羔 糖米唐 糗米臭 糙米造 糜麻米 糞米異 糟米曹 糠米康 糢米莫 糧米量 糨米强 糬米署 糯米需 糰米團 糲米厲 糸幺小 系丿糸 糾糹丩 紀糹己 紂糹寸 約糹勺
+紅糹工 紆糹于 紇糹乞 紈糹丸 紉糹刃 紊文糸 紋糹文 納糹内 紐糹丑 紓糹予 純糹屯 紕糹比 紗糹少 紙糹氏 級糹及 紛糹分 紜糹云 素龶糸 紡糹方 索十冖糸 紥扎糸 紫此糸 紮札糸 累田糸 細糹田 紳糹申 紹糹召 紺糹甘 紼糹弗 絀糹出 終糹冬 組糹且 絆糹半 絎糹行 結糹吉
+絓糹圭 絕糹刀巴 絘糹次 絛亻夂糸 絜㓞糸 絞糹交 絡糹各 絢糹旬 給糹合 絨糹戎 絮如糸 統糹充 絲糹糸 絳糹夅 絷执糸 絹糹肙 絻糹免 綁糹邦 綏糹妥 經糹巠 綜糹宗 綠糹彔 綢糹周 綣糹卷 綦其糸 綬糹受 維糹隹 綮户攵糸 綱糹岡 網糹罔 綴糹叕 綵糹采 綷糹卒 綸糹侖 綹糹咎
+綺糹奇 綻糹定 綽糹卓 綿糹帛 緄糹昆 緊臤糸 緋糹非 緒糹者 緘糹咸 線糹泉 緝糹咠 緞糹段 締糹帝 緣糹彖 編糹扁 緩糹爰 緬糹面 緯糹韋 緲糹眇 練糹柬 緻糹致 縈炏冖糸 縉糹晋 縊糹益 縕糹囚皿 縛糹尃 縞糹高 縟糹辱 縣県系 縧糹條 縩糹祭 縫糹逢 縭糹离 縮糹宿 縱糹從
+縴糹牽 縵糹曼 縷糹婁 縹糹票 縻麻糸 總糹悤 績糹責 繁敏糸 繃糹崩 繆糹翏 繇䍃系 繒糹曾 織糹戠 繕糹善 繚糹尞 繞糹堯 繡糹肅 繩糹黽 繪糹會 繫毄糸 繭艹冂糹虫 繯糹睘 繰糹喿 繳糹敫 繹糹睪 繼糹㡭 繽糹賓 繾糹遣 纂算糸 纈糹頡 續糹賣 纍畾糸 纏糹廛 纓糹嬰 纔糹毚
+纖糹韱 纛毒縣 纜糹覽 纠纟丩 纡纟于 红纟工 纣纟寸 纤纟千 纥纟乞 约纟勺 级纟及 纨纟丸 纩纟广 纪纟己 纫纟刃 纬纟韦 纭纟云 纯纟屯 纰纟比 纱纟少 纲纟冈 纳纟内 纴纟壬 纵纟从 纶纟仑 纷纟分 纸纟氏 纹纟文 纺纟方 纽纟丑 纾纟予 线纟戋 绀纟甘 绁纟世 绂纟犮
+练纟柬 组纟且 绅纟申 细纟田 织纟只 终纟冬 绉纟刍 绊纟半 绋纟弗 绌纟出 绍纟召 绐纟台 绑纟邦 绒纟戎 结纟吉 绔纟夸 绕纟尧 绗纟行 绘纟会 给纟合 绚纟旬 绛纟夅 络纟各 绝纟色 绞纟交 统纟充 绠纟更 绡纟肖 绢纟肙 绣纟秀 绥纟妥 绦纟条 绨纟弟 绩纟责 绪纟者
+绫纟夌 续纟卖 绮纟奇 绯纟非 绰纟卓 绱纟尚 绲纟昆 绳纟黾 维纟隹 绵纟帛 绶纟受 绷纟朋 绸纟周 绺纟咎 绻纟卷 综纟宗 绽纟定 绾纟官 绿纟录 缀纟叕 缁纟甾 缂纟革 缃纟相 缄纟咸 缅纟面 缆纟览 缇纟是 缈纟眇 缉纟咠 缊纟昷 缋纟贵 缌纟思 缍纟垂 缎纟段 缏纟便
+缑纟侯 缒纟追 缓纟爰 缔纟帝 缕纟娄 编纟扁 缗纟昬 缘纟彖 缙纟晋 缚纟尃 缛纟辱 缜纟真 缝纟逢 缟纟高 缠纟㢆 缡纟离 缢纟益 缣纟兼 缤纟宾 缥纟票 缦纟曼 缧纟累 缨纟婴 缩纟宿 缪纟翏 缫纟巢 缬纟颉 缭纟尞 缮纟善 缯纟曾 缰纟畺 缱纟遣 缲纟喿 缳纟睘 缴纟敫
+缵纟赞 缸缶工 缺缶夬 缽缶本 罂贝贝缶 罄殸缶 罅缶虖 罈缶覃 罌賏缶 罐缶雚 网冂乂乂 罔⺳一亡 罕⺳干 罗罒夕 罘罒不 罙⺳木 罚罒讠刂 罟罒古 罡罒正 罢罒去 罨罒奄 罩罒卓 罪罒非 置罒直 罰罒言刂 罱罒南 署罒者 罴罢灬 罵罒馬 罷罒能 罹罒惟 罾罒曾 羁罒革马 羅罒維 羆罒熊
+羈罒革馬 羌羊乚 羍大羊 美羊大 羔羊灬 羕羊永 羚羊令 羝羊氐 羞羊丑 羡羊次 群君羊 羥羊巠 羧羊夋 羨羊㳄 義羊我 羯羊曷 羰羊炭 羲羊禾戈丂 羴羊羊羊 羸吂月羊凡 羹羔美 羼尸羴 羽习习 羿羽廾 翁公羽 翅支羽 翊立羽 翌羽立 翎令羽 翏羽人彡 習羽白 翔羊羽 翕合羽 翘尧羽 翟羽隹
+翠羽卒 翡非羽 翥者羽 翦前羽 翩扁羽 翮鬲羽 翰倝羽 翱皋羽 翳殹羽 翹堯羽 翻番羽 翼羽異 耀光翟 老耂匕 耂土丿 考耂丂 耄老毛 者耂日 耆老日 耋老至 耍而女 耐而寸 耑山而 耒丰八 耔耒子 耕耒井 耖耒少 耗耒毛 耘耒云 耙耒巴 耜耒㠯 耠耒合 耢耒劳 耤耒昔 耥耒尚
+耦耒禺 耧耒娄 耨耒辱 耩耒冓 耪耒旁 耱耒磨 耴耳乚 耵耳丁 耶耳阝 耷大耳 耸从耳 耻耳止 耽耳冘 耿耳火 聂耳双 聃耳冉 聆耳令 聊耳卯 聋龙耳 职耳只 聍耳宁 聒耳舌 联耳关 聖耳口王 聘耳甹 聚取乑 聞門耳 聩耳贵 聪耳总 聯耳絲 聰耳悤 聱敖耳 聲殸耳 聳從耳 聵耳貴
+聶耳耳耳 職耳戠 聽耳王十罒一心 聾龍耳 肀彐丨 肄匕矢聿 肅肀片爿 肆镸聿 肇户攵聿 肉冂仌 肋⺼力 肌⺼几 肓亡⺼ 肖⺌⺼ 肘⺼寸 肙口⺼ 肚⺼土 肛⺼工 肜⺼彡 肝⺼干 肟⺼亏 肠⺼昜 股⺼殳 肢⺼支 肤⺼夫 肥⺼巴 肩户⺼ 肪⺼方 肫⺼屯 肭⺼内 肮⺼亢 肯止⺼ 肰⺼犬 肱⺼厷 育亠厶⺼
+肴乂有 肷⺼欠 肺⺼巿 肼⺼井 肽⺼太 肿⺼中 胀⺼长 胁⺼办 胂⺼申 胃田⺼ 胄由⺼ 胆⺼旦 背北⺼ 胍⺼瓜 胎⺼台 胖⺼半 胗⺼㐱 胙⺼乍 胚⺼丕 胛⺼甲 胜⺼生 胝⺼氐 胞⺼包 胠⺼去 胡古⺼ 胤儿幺⺼ 胥疋⺼ 胧月龙 胨⺼东 胩⺼卡 胪⺼卢 胬奴肉 胭⺼因 胯⺼夸 胰⺼夷
+胱⺼光 胲⺼亥 胳⺼各 胴⺼同 胶⺼交 胸⺼匈 胺⺼安 胼⺼并 能厶⺼匕匕 脂⺼旨 脅劦⺼ 脆⺼危 脈⺼永 脉⺼永 脍⺼会 脎⺼杀 脏⺼庄 脐⺼齐 脑⺼亠凶 脒⺼米 脓⺼农 脔亦肉 脖⺼孛 脘⺼完 脚⺼却 脛⺼巠 脞⺼坐 脢⺼每 脣辰⺼ 脩攸⺼ 脫⺼兌 脬⺼孚 脯⺼甫 脱⺼兑 脲⺼尿
+脶⺼呙 脷⺼利 脸⺼佥 脹⺼長 脾⺼卑 腆⺼典 腈⺼青 腊⺼昔 腋⺼夜 腌⺼奄 腎臤⺼ 腐广付肉 腑⺼府 腓⺼非 腔⺼空 腕⺼宛 腖⺼東 腙⺼宗 腚⺼定 腠⺼奏 腥⺼星 腦⺼巛囟 腧⺼俞 腩⺼南 腫⺼重 腭⺼咢 腮⺼思 腰⺼要 腱⺼建 腳⺼卻 腴⺼臾 腸⺼昜 腹⺼复 腺⺼泉 腻⺼贰
+腼⺼面 腽⺼昷 腾朕马 腿⺼退 膀⺼旁 膂旅⺼ 膃⺼囚皿 膈⺼鬲 膊⺼尃 膏高⺼ 膑⺼宾 膕⺼國 膘⺼票 膚虍胃 膛⺼堂 膜⺼莫 膝⺼桼 膠⺼翏 膣⺼窒 膦⺼粦 膨⺼彭 膩⺼貳 膪⺼啻 膫⺼尞 膲⺼焦 膳⺼善 膺䧹⺼ 膻⺼亶 膽⺼詹 膾⺼會 膿⺼農 臀殿⺼ 臁⺼廉 臂辟⺼ 臃⺼雍
+臆⺼意 臉⺼僉 臊⺼喿 臌⺼鼓 臍月齊 臘⺼巤 臚⺼盧 臜⺼赞 臟⺼藏 臠䜌肉 臢⺼贊 臤臣又 臥臣人 臧戕臣 臬自木 臭自犬 臱自穴方 臲臬危 至一厶土 致至攵 臺吉冖至 臻至秦 臽⺈臼 臾臼人 臿千臼 舀爫臼 舁臼廾 舄臼勹灬 舅臼男 舆舁车 舉與扌 舊雈臼 舋興且 舌千口 舍人舌
+舐舌氏 舒舍予 舔舌忝 舖舍甫 舜爫冖舛 舞無舛 舡舟工 舢舟山 舣舟义 舨舟反 航舟亢 舫舟方 般舟殳 舭舟比 舯舟中 舰舟见 舱舟仓 舲舟令 舳舟由 舴舟乍 舵舟它 舶舟白 舷舟玄 舸舟可 船舟几口 舻舟卢 舾舟西 艄舟肖 艅舟余 艇舟廷 艉舟尾 艋舟孟 艎舟皇 艏舟首 艘舟叟
+艙舟倉 艚舟曹 艟舟童 艦舟監 艨舟蒙 良丶艮 艰又艮 艱堇艮 色⺈巴 艳丰色 艴弗色 艷豐色 艸屮屮 艺艹乙 艻艹力 艽艹九 艾艹乂 艿艹乃 芄艹丸 芊艹千 芋艹于 芍艹勺 芎艹弓 芏艹土 芑艹己 芒艹亡 芗艹乡 芘艹比 芙艹夫 芜艹无 芝艹之 芟艹殳 芡艹欠 芤艹孔 芥艹介
+芦艹户 芨艹及 芩艹今 芪艹氏 芫艹元 芬艹分 芭艹巴 芮艹内 芯艹心 芰艹支 花艹化 芳艹方 芴艹勿 芷艹止 芸艹云 芹艹斤 芻勹屮勹屮 芽艹牙 芾艹巿 苁艹从 苄艹卞 苇艹韦 苈艹历 苊艹厄 苋艹见 苌艹长 苍艹仓 苎艹宀一 苏艹办 苑艹夗 苒艹冉 苓艹令 苔艹台 苕艹召 苗艹田
+苘艹冋 苛艹可 苜艹目 苞艹包 苟艹句 苠艹民 苡艹以 苣艹巨 苤艹丕 若艹右 苦艹古 苧艹宁 苫艹占 苯艹本 英艹央 苲艹乍 苴艹且 苷艹甘 苹艹平 苻艹付 茀艹弗 茁艹出 茂艹戊 范艹氾 茄艹加 茅艹矛 茆艹卯 茇艹犮 茈艹此 茉艹末 茌艹仕 茏艹龙 茑艹鸟 茔艹冖土 茕艹冖卂
+茗艹名 茚艹印 茛艹艮 茜艹西 茧艹虫 茨艹次 茫艹汒 茬艹在 茭艹交 茯艹伏 茱艹朱 茲艹幺幺 茳艹江 茴艹回 茵艹因 茶艹人木 茸艹耳 茹艹如 茺艹充 茼艹同 荀艹旬 荃艹全 荅艹合 荆艹开刂 荇艹行 草艹早 荊艹刑 荏艹任 荐艹存 荑艹夷 荒芒川 荔艹劦 荚艹夹 荛艹尧 荜艹毕
+荞艹乔 荟艹会 荠艹齐 荡艹汤 荣艹冖木 荤艹军 荥艹冖水 荦艹冖牛 荧艹冖火 荨艹寻 荩艹尽 荪艹孙 荫艹阴 荬艹买 荭艹红 荮艹纣 药艹约 荷艹何 荸艹孛 荻艹狄 荼艹余 荽艹妥 莅艹位 莆艹甫 莉艹利 莊艹壯 莎艹沙 莒艹吕 莓艹每 莖艹巠 莘艹辛 莛艹廷 莜艹攸 莞艹完 莠艹秀
+莢艹夾 莧艹見 莨艹良 莩艹孚 莪艹我 莫艹旲 莰艹坎 莱艹来 莲艹连 莳艹时 莴艹呙 莶艹佥 获艹犾 莸艹犹 莹艹冖玉 莺艹冖鸟 莼艹纯 莽艹犬廾 莿艹刺 菀艹宛 菁艹青 菅艹官 菇艹姑 菊艹匊 菌艹囷 菏艹河 菔艹服 菖艹昌 菘艹松 菜艹采 菝艹拔 菟艹兔 菠艹波 菡艹函 菥艹析
+菩艹咅 菪艹宕 菰艹孤 菱艹夌 菲艹非 菸艹於 菹艹沮 菽艹叔 萁艹其 萃艹卒 萄艹匋 萆艹卑 萊艹來 萋艹妻 萌艹明 萍艹泙 萎艹委 萏艹臽 萑艹隹 萘艹奈 萜艹帖 萝艹罗 萠艹朋 萤艹冖虫 营艹冖吕 萦艹冖糸 萧艹肃 萨艹阝产 萬艹禺 萱艹宣 萸艹臾 萼艹咢 落艹洛 葄艹胙 葆艹保
+葉艹枼 葑艹封 著艹者 葙艹相 葚艹甚 葛艹曷 葜艹契 葡艹匍 董艹重 葦艹韋 葩艹皅 葫艹胡 葬艹死廾 葭艹叚 葱艹怱 葳艹威 葵艹癸 葶艹亭 葷艹軍 葸艹思 葺艹咠 蒂艹帝 蒇艹戊贝 蒈艹皆 蒉艹贵 蒋艹将 蒌艹娄 蒎艹派 蒐艹鬼 蒓艹純 蒔艹時 蒗艹浪 蒙艹冡 蒜艹祘 蒞艹涖
+蒟艹竘 蒡艹旁 蒦艹隻 蒭艹芻 蒯萠刂 蒲艹浦 蒴艹朔 蒸艹烝 蒹艹兼 蒺艹疾 蒻艹弱 蒼艹倉 蒽艹恩 蒿艹高 蓁艹秦 蓂艹冥 蓄艹畜 蓉艹容 蓊艹翁 蓋艹盍 蓍艹耆 蓐艹辱 蓑艹衰 蓓艹倍 蓔艹羔 蓖艹囟比 蓝艹监 蓟艹鱼刂 蓠艹离 蓣艹预 蓥艹冖金 蓦莫马 蓬艹逢 蓮艹連 蓰艹徙
+蓴艹專 蓼艹翏 蓽艹畢 蓿艹宿 蔌艹欶 蔑艹罒戍 蔓艹曼 蔔艹匐 蔗艹庶 蔚艹尉 蔟艹族 蔡艹祭 蔣艹將 蔥艹悤 蔫艹焉 蔬艹疏 蔭艹陰 蔷艹啬 蔸艹兜 蔹艹敛 蔺艹门隹 蔻艹寇 蔼艹谒 蔽艹敝 蕃艹番 蕈艹覃 蕉艹焦 蕊艹惢 蕎艹喬 蕑艹閒 蕒艹買 蕓艹雲 蕕艹猶 蕖艹渠 蕘艹堯
+蕙艹惠 蕞艹最 蕠艹絮 蕢艹貴 蕤艹甤 蕨艹厥 蕩艹湯 蕪艹無 蕭艹肅 蕲艹单斤 蕴艹缊 蕷艹預 蕹艹雍 蕺艹戢 蕻艹镸共 蕾艹雷 薄艹溥 薅艹媷 薇艹微 薈艹會 薊艹魝 薌艹鄉 薏艹意 薑艹畺 薔艹嗇 薛艹丿㠯辛 薜艹辟 薤艹歹非 薦艹廌 薨艹罒冖死 薩艹隡 薪艹新 薮艹数 薯艹署 薰艹熏
+薳艹遠 薶艹貍 薷艹需 薹艹臺 薺艹齊 藁艹槀 藇艹與 藉艹耤 藍艹監 藏艹臧 藐艹貌 藒艹禾曷 藓艹鲜 藕艹耦 藘艹慮 藜艹黎 藝艹埶云 藤艹滕 藥艹樂 藨艹麃 藩艹潘 藪艹數 藭艹窮 藹艹謁 藺艹閵 藻艹澡 藿艹霍 蘄艹單斤 蘅艹衡 蘆艹盧 蘇艹穌 蘊艹縕 蘋艹頻 蘑艹磨 蘖薛木
+蘘艹襄 蘚艹鮮 蘞艹斂 蘢艹龍 蘧艹遽 蘩艹繁 蘭艹闌 蘵艹職 蘸艹醮 蘺艹離 蘼艹靡 蘿艹羅 虎虍几 虏虍力 虐虍彐 虑虍心 虒厂虎 虔虍文 處虍処 虖虍乎 虘虍且 虚虍业 虛虍丱一 虜虍男 虞虍吴 號号虎 虢寽虎 虧雐亏 虬虫乚 虮虫几 虰虫丁 虹虫工 虺兀虫 虻虫亡 虼虫乞
+虽口虫 虾虫下 虿万虫 蚀饣虫 蚁虫义 蚂虫马 蚊虫文 蚋虫内 蚌虫丰 蚍虫比 蚓虫引 蚕天虫 蚖虫元 蚜虫牙 蚝虫毛 蚣虫公 蚤叉虫 蚧虫介 蚨虫夫 蚩屮一虫 蚪虫斗 蚬虫见 蚯虫丘 蚰虫由 蚱虫乍 蚴虫幼 蚵虫可 蚶虫甘 蚺虫冉 蛀虫主 蛄虫古 蛆虫且 蛇虫它 蛉虫令 蛊虫皿
+蛋疋虫 蛎虫厉 蛏虫圣 蛐虫曲 蛑虫牟 蛔虫回 蛘虫羊 蛙虫圭 蛛虫朱 蛜虫伊 蛞虫舌 蛟虫交 蛤虫合 蛩巩虫 蛭虫至 蛮亦虫 蛰执虫 蛱虫夹 蛲虫尧 蛳虫师 蛴虫齐 蛵虫巠 蛸虫肖 蛹虫甬 蛺虫夾 蛻虫兌 蛾虫我 蜀罒勹虫 蜂虫夆 蜃辰虫 蜇折虫 蜈虫吴 蜉虫孚 蜊虫利 蜍虫余
+蜎虫肙 蜒虫延 蜓虫廷 蜕虫兑 蜗虫呙 蜘虫知 蜚非虫 蜜宓虫 蜞虫其 蜡虫昔 蜢虫孟 蜣虫羌 蜥虫析 蜩虫周 蜮虫或 蜱虫卑 蜴虫易 蜷虫卷 蜻虫青 蜾虫果 蜿虫宛 蝇虫黾 蝈虫国 蝉虫单 蝌虫科 蝎虫曷 蝓虫俞 蝕飠虫 蝗虫皇 蝙虫扁 蝟虫胃 蝠虫畐 蝣虫斿 蝤虫酋 蝥敄虫
+蝦虫叚 蝨卂虫虫 蝮虫复 蝰虫奎 蝴虫胡 蝶虫枼 蝸虫咼 蝻虫南 蝼虫娄 蝽虫春 蝾虫荣 螂虫郎 螃虫旁 螄虫師 螅虫息 螈虫原 螉虫翁 螋虫叟 融鬲虫 螓虫秦 螗虫唐 螞虫馬 螟虫冥 螢火火冖虫 螨虫艹两 螫赦虫 螬虫曹 螭虫离 螮虫帶 螯敖虫 螳虫堂 螵虫票 螺虫累 螻虫婁 螽冬虫虫
+蟀虫率 蟄執虫 蟆虫莫 蟈虫國 蟊矛虫虫 蟋虫悉 蟎虫㒼 蟏虫萧 蟑虫章 蟒虫莽 蟓虫象 蟛虫彭 蟜虫喬 蟟虫尞 蟠虫番 蟢虫喜 蟣虫幾 蟥虫黄 蟪虫惠 蟬虫單 蟭虫焦 蟮虫善 蟯虫堯 蟲虫虫虫 蟹解虫 蟻虫義 蟾虫詹 蠃吂⺼虫⺼ 蠅虫黽 蠊虫廉 蠍虫歇 蠑虫榮 蠓虫蒙 蠔虫豪 蠕虫需
+蠖虫蒦 蠛虫蔑 蠟虫巤 蠡彖虫虫 蠢春虫虫 蠣虫厲 蠨虫蕭 蠮虫翳 蠱蟲皿 蠲益蜀 蠵虫巂 蠶兓日虫虫 蠹橐虫虫 蠻䜌虫 蠼虫矍 血丿皿 衄血丑 衅血半 衆血乑 衊血蔑 行彳亍 衍行氵 術行术 衔行钅 衕行同 衖行共 街行圭 衙行吾 衚行胡 衛行韋 衝行重 衡行角大 衢行瞿 补衤卜 表毛衣
+衩衤叉 衫衤彡 衬衤寸 衮衣公 衰衣口一 衲衤内 衷衣中 衹衤氏 衽衤壬 衾今衣 衿衤今 袁衣口 袂衤夬 袄衤夭 袅鸟衣 袈加衣 袋代衣 袍衤包 袒衤旦 袖衤由 袜衤末 袞衣八口 袟衤失 袢衤半 袤衣矛 被衤皮 袭龙衣 袮衤尔 袯衤发 袱衤伏 袴衤夸 袷衤合 袼衤各 裁十戈衣 裂列衣
+装壮衣 裆衤当 裇衤血 裉衤艮 裊鳥衣 裎衤呈 裏衣里 裒衣臼 裔衣冏 裕衤谷 裘求衣 裙衤君 補衤甫 裝壯衣 裟沙衣 裡衤里 裢衤连 裣衤佥 裤衤库 裥衤间 裨衤卑 裰衤叕 裱衤表 裳尚衣 裴非衣 裸衤果 裹衣果 裼衤易 製制衣 裾衤居 褂衤卦 複衤复 褊衤扁 褐衤曷 褒衣保
+褓衤保 褙衤背 褚衤者 褛衤娄 褟衤日羽 褡衤荅 褥衤辱 褪衤退 褫衤虒 褱衣罒氺 褲衤庫 褳衤連 褴衤监 褵衤离 褶衤習 褸衤婁 褻衣埶 襁衤强 襄亠口口井衣 襖衤奥 襞辟衣 襟衤禁 襠衤當 襢衤亶 襤衤監 襦衤需 襪衤蔑 襫衤奭 襯衤親 襲龍衣 襻衤攀 西兀囗 要覀女 覃覀早 覆覀復
+覈覀敫 見目儿 規夫見 覓爫見 視礻見 覘占見 覡巫見 覦俞見 親亲見 覬豈見 覲堇見 覷虚見 覽監見 觀雚見 见冂儿 观又见 规夫见 觅爫见 视礻见 觇占见 觉⺍冖见 觊岂见 觋巫见 觌卖见 觎俞见 觏冓见 觐堇见 觑虚见 角⺈用 觖角夬 觚角瓜 觜此角 解角刀牛 觥角光 触角虫
+觫角束 觯角单 觱咸角 觳士冖一角殳 觸角蜀 言亠二口 訂言丁 訃言卜 訇勹言 計言十 訊言卂 訌言工 討言寸 訓言川 訕言山 訖言乞 託言乇 記言己 訚门言 訛言化 訝言牙 訟言公 訢言斤 訣言夬 訥言内 訪言方 設言殳 許言午 訴言斥 訶言可 診言㐱 註言主 訾此言 詆言氐 詈罒言
+詐言乍 詒言台 詔言召 評言平 詛言且 詞言司 詠言永 詡言羽 詢言旬 詣言旨 試言式 詩言寺 詫言宅 詬言后 詭言危 詮言全 詰言吉 話言舌 該言亥 詳言羊 詹厂八言 詼言灰 詿言圭 誅言朱 誆言匡 誇言夸 誉兴言 誊龹言 誌言志 認言忍 誑言狂 誒言矣 誓折言 誕言延 誘言秀
+誙言巠 誚言肖 語言吾 誠言成 誡言戒 誣言巫 誤言吴 誦言甬 誨言每 說言兌 誰言隹 課言果 誹言非 誼言宜 誾門言 調言周 諂言臽 諄言享 談言炎 諉言委 請言青 諒言京 論言侖 諛言臾 諜言枼 諠言宣 諡言㿽 諢言軍 諤言咢 諦言帝 諧言皆 諫言柬 諭言俞 諮言咨 諱言韋
+諳言音 諶言甚 諷言風 諸言者 諺言彦 諾言若 謀言某 謁言曷 謂言胃 謄月誊 謅言芻 謊言荒 謎言迷 謐言必皿 謔言虐 謗言旁 謙言兼 謚言益 講言冓 謝言射 謠言䍃 謦殸言 謨言莫 謫言啇 謬言翏 謳言區 謹言堇 謾言曼 證言登 譎言矞 譏言幾 譖言朁 識言戠 譙言焦 譚言覃
+譜言普 警敬言 譫言詹 譬辟言 譭言毁 譯言睪 議言義 譴言遣 護言蒦 譽與言 讀言賣 變䜌攵 讌言燕 讒言毚 讓言襄 讕言闌 讖言韱 讚言贊 讞言獻 计讠十 订讠丁 讣讠卜 认讠人 讥讠几 讦讠干 讧讠工 讨讠寸 让讠上 讪讠山 讫讠乞 讬讠乇 训讠川 议讠义 讯讠卂 记讠己
+讲讠井 讳讠韦 讴讠区 讵讠巨 讶讠牙 讷讠内 许讠午 讹讠化 论讠仑 讼讠公 讽讠风 设讠殳 访讠方 诀讠夬 证讠正 诂讠古 诃讠可 评讠平 诅讠且 识讠只 诈讠乍 诉讠斥 诊讠㐱 诋讠氐 诌讠刍 词讠司 诎讠出 诏讠召 诒讠台 诓讠匡 诔讠耒 试讠式 诖讠圭 诗讠寺 诘讠吉
+诙讠灰 诚讠成 诛讠朱 诜讠先 话讠舌 诞讠延 诟讠后 诠讠全 诡讠危 询讠旬 诣讠旨 诤讠争 该讠亥 详讠羊 诧讠宅 诨讠军 诩讠羽 诫讠戒 诬讠巫 语讠吾 诮讠肖 误讠吴 诰讠告 诱讠秀 诲讠每 诳讠狂 说讠兑 诵讠甬 诶讠矣 请讠青 诸讠者 诹讠取 诺讠若 读讠卖 诼讠豖
+诽讠非 课讠果 诿讠委 谀讠臾 谁讠隹 谂讠念 调讠周 谄讠臽 谅讠京 谆讠享 谇讠卒 谈讠炎 谊讠宜 谋讠某 谌讠甚 谍讠枼 谎讠荒 谏讠柬 谐讠皆 谑讠虐 谒讠曷 谓讠胃 谔讠咢 谕讠俞 谖讠爰 谘讠咨 谙讠音 谚讠彦 谛讠帝 谜讠迷 谝讠扁 谟讠莫 谠讠党 谡讠畟 谢讠射
+谣讠䍃 谤讠旁 谥讠益 谦讠兼 谧讠必皿 谨讠堇 谩讠曼 谪讠啇 谫讠剪 谬讠翏 谭讠覃 谮讠朁 谯讠焦 谰讠阑 谱讠普 谲讠矞 谳讠献 谴讠遣 谵讠詹 谶讠韱 谷八人口 谿奚谷 豁害谷 豆一口丷一 豇豆工 豈山豆 豉豆支 豊曲豆 豌豆宛 豎臤豆 豐山丰丰豆 豔豐盍 豖豕丶 豙立豕 豚⺼豕
+象⺈口豕 豢龹豕 豦虍豕 豩豕豕 豪高豕 豫予象 豬豕者 豱豕昷 豳山豩 豸爫犭 豹豸勺 豺豸才 豻豸干 貂豸召 貅豸休 貇豸艮 貉豸各 貊豸百 貌豸皃 貍豸里 貓豸苗 貔豸囟比 貘豸莫 貝目八 貞⺊貝 負⺈貝 財貝才 貢工貝 貧分貝 貨化貝 販貝反 貪今貝 貫毌貝 責龶貝 貯貝宁
+貲此貝 貳弋二貝 貴中一貝 貶貝乏 買罒貝 貸代貝 費弗貝 貼貝占 貽貝台 貿卯貝 賀加貝 賁卉貝 賂貝各 賃任貝 賄貝有 賅貝亥 資次貝 賈覀貝 賊貝戎 賏貝貝 賑貝辰 賒貝佘 賓宀小貝 賙貝周 賚來貝 賜貝易 賞尚貝 賠貝咅 賢臤貝 賣士罒貝 賤貝戔 賦貝武 質斦貝 賬貝長 賭貝者
+賴束負 賺貝兼 購貝冓 贄執貝 贅敖貝 贈貝曾 贊兟貝 贍貝詹 贓貝臧 贔貝貝貝 贖貝賣 贗鴈貝 贛章夂貢 贝冂人 贞⺊贝 负⺈贝 贡工贝 财贝才 责龶贝 败贝攵 账贝长 货化贝 质厂十贝 贩贝反 贪今贝 贫分贝 贬贝乏 购贝勾 贮贝宀一 贯毌贝 贰弋二贝 贱贝戋 贲卉贝 贳世贝 贴贝占
+贵中一贝 贶贝兄 贷代贝 贸卯贝 费弗贝 贺加贝 贻贝台 贼贝戎 贽执贝 贾覀贝 贿贝有 赀此贝 赁任贝 赂贝各 赃贝庄 资次贝 赅贝亥 赆贝尽 赇贝求 赈贝辰 赉来贝 赊贝佘 赋贝武 赌贝者 赍十从冖贝 赎贝卖 赏尚贝 赐贝易 赑贝贝贝 赒贝周 赓庚贝 赔贝咅 赕贝炎 赖剌贝 赘敖贝
+赙贝尃 赚贝兼 赜臣责 赝雁贝 赞兟贝 赠贝曾 赡贝詹 赣章夂贡 赤土火 赦赤攵 赫赤赤 赭赤者 走土止 赳走丩 赴走卜 赵走乂 赶走干 起走己 赸走山 趁走㐱 趄走且 超走召 越走戉 趋走刍 趑走次 趔走列 趕走旱 趙走肖 趟走尚 趣走取 趦走咨 趨走芻 趯走翟 趱走赞 趴足八
+趵足勺 趸万足 趺足夫 趼足开 趾足止 趿足及 跂足支 跃足夭 跄足仓 跆足台 跋足犮 跌足失 跎足它 跏足加 跑足包 跖足石 跗足付 跚足册 跛足皮 距足巨 跞足乐 跟足艮 跡足亦 跣足先 跤足交 跨足夸 跪足危 跫巩足 跬足圭 路足各 跳足兆 践足戋 跶足达 跷足尧 跸足毕
+跹足迁 跺足朵 跻足齐 跽足忌 踅折足 踉足良 踊足甬 踌足寿 踏足沓 踐足戔 踔足卓 踘足匊 踝足果 踞足居 踟足知 踢足易 踣足咅 踥足妾 踩足采 踪足宗 踬足质 踮足店 踯足郑 踱足度 踴足勇 踵足重 踶足是 踹足耑 踺足建 踽足禹 蹀足枼 蹁足扁 蹂足柔 蹄足帝 蹈足舀
+蹉足差 蹊足奚 蹋足日羽 蹌足倉 蹑足聂 蹒足艹两 蹙戚足 蹚足堂 蹟足責 蹡足將 蹣足㒼 蹤足從 蹦足崩 蹧足曹 蹩敝足 蹬足登 蹭足曾 蹯足番 蹰足厨 蹲足尊 蹴足就 蹶足厥 蹺足堯 蹼足菐 蹿足窜 躁足喿 躂足達 躅足蜀 躇足著 躉萬足 躊足壽 躋足齊 躍足翟 躏足蔺 躐足巤
+躑足鄭 躓足質 躔足廛 躕足廚 躚足遷 躜足赞 躞足燮 躡足聶 躥足竄 躪足藺 躬身弓 躯身区 躲身朵 躺身尚 軀身區 軃身單 軋車乚 軌車九 軍冖車 軎車口 軒車干 軔車刃 軛車厄 軟車欠 軫車㐱 軲車古 軸車由 軻車可 軼車失 軾車式 輂共車 較車交 載哉車 輊車至 輒車耴
+輓車免 輔車甫 輕車巠 輛車兩 輝光軍 輟車叕 輥車昆 輦夫夫車 輩非車 輪車侖 輬車京 輯車咠 輸車俞 輻車畐 輾車展 輿舁車 轀車囚皿 轂士冖一車殳 轄車害 轅車袁 轆車鹿 轉車專 轍車育攵 轎車喬 轗車感 轘車睘 轟車車車 轡糹車糹口 轤車盧 车七十 轧车乚 轨车九 轩车干 轫车刃 转车专
+轭车厄 轮车仑 软车欠 轰车双 轱车古 轲车可 轳车卢 轴车由 轵车只 轶车失 轷车乎 轸车㐱 轹车乐 轺车召 轻车又工 轼车式 载哉车 轾车至 轿车乔 辁车全 辂车各 较车交 辄车耴 辅车甫 辆车两 辇夫夫车 辈非车 辉光军 辊车昆 辋车罔 辌车京 辍车叕 辎车甾 辏车奏 辐车畐
+辑车咠 辒车昷 输车俞 辔纟车纟口 辕车袁 辖车害 辗车展 辘车鹿 辙车育攵 辚车粦 辛立十 辜古辛 辞舌辛 辟尸口辛 辣辛束 辥屮丿㠯辛 辦辛力辛 辨辛刂辛 辩辛讠辛 辫辛纟辛 辮辛糸辛 辯辛言辛 辱辰寸 農曲辰 辵彡止 边辶力 辽辶了 达辶大 迁辶千 迂辶于 迄辶乞 迅辶卂 过辶寸 迈辶万 迎辶卬
+运辶云 近辶斤 迓辶牙 返辶反 迕辶午 还辶不 这辶文 进辶井 远辶元 违辶韦 连辶车 迟辶尺 迢辶召 迥辶冋 迦辶加 迨辶台 迩辶尔 迪辶由 迫辶白 迭辶失 迮辶乍 述辶术 迴辶回 迶辶有 迷辶米 迸辶并 迹辶亦 追辶丿㠯 退辶艮 送辶关 适辶舌 逃辶兆 逄辶夅 逅辶后 逆辶屰
+选辶先 逊辶孙 逋辶甫 逍辶肖 透辶秀 逐辶豕 逑辶求 递辶弟 途辶余 逕辶巠 逖辶狄 逗辶豆 這辶言 通辶甬 逛辶狂 逝辶折 逞辶呈 速辶束 造辶告 逡辶夋 逢辶夆 連辶車 逦辶丽 逭辶官 逮辶隶 逯辶录 週辶周 進辶隹 逵辶坴 逶辶委 逸辶兔 逻辶罗 逼辶畐 逾辶俞 遁辶盾
+遂辶丷豕 遄辶耑 遇辶禺 遊辶斿 運辶軍 遍辶扁 過辶咼 遏辶曷 遐辶叚 遑辶皇 遒辶酋 道辶首 達辶羍 違辶韋 遗辶贵 遘辶冓 遙辶䍃 遛辶留 遜辶孫 遞辶虒 遠辶袁 遢辶日羽 遣辶中一㠯 遥辶䍃 遨辶敖 適辶啇 遭辶曹 遮辶庶 遲辶犀 遴辶粦 遵辶尊 遷辶䙴 選辶巽 遺辶貴 遼辶尞
+遽辶豦 避辶辟 邀辶敫 邁辶萬 邂辶解 邃辶穴㒸 還辶睘 邇辶爾 邈辶貌 邊辶臱 邋辶巤 邏辶羅 邑口巴 邓又阝 邕巛邑 邗干阝 邘于阝 邙亡阝 邛工阝 邝广阝 邠分阝 邡方阝 邢开阝 邦丰阝 邨屯阝 邪牙阝 邬乌阝 邮由阝 邯甘阝 邰台阝 邱丘阝 邳丕阝 邴丙阝 邵召阝 邶北阝
+邸氐阝 邹刍阝 邺业阝 邻令阝 邾朱阝 郁有阝 郄乂厷阝 郅至阝 郇旬阝 郊交阝 郎良阝 郏夹阝 郐会阝 郑关阝 郓军阝 郗希阝 郛孚阝 郜告阝 郝赤阝 郟夾阝 郡君阝 郢呈阝 郤谷阝 郦丽阝 郧员阝 部咅阝 郫卑阝 郭享阝 郯炎阝 郴林阝 郵垂阝 郸单阝 都者阝 郾匽阝 鄂咢阝
+鄄垔阝 鄆軍阝 鄉乡郎 鄋叟阝 鄒芻阝 鄖員阝 鄙啚阝 鄞堇阝 鄢焉阝 鄣章阝 鄦無阝 鄧登阝 鄭奠阝 鄯善阝 鄰粦阝 鄱番阝 鄲單阝 鄴業阝 鄹聚阝 酃霝阝 酆豐阝 酉兀日 酊酉丁 酋丷酉 酌酉勺 配酉己 酎酉寸 酏酉也 酐酉干 酒氵酉 酕酉毛 酖酉冘 酗酉凶 酚酉分 酝酉云
+酞酉太 酡酉它 酢酉乍 酣酉甘 酤酉古 酥酉禾 酦酉发 酩酉名 酪酉各 酬酉州 酮酉同 酯酉旨 酰酉先 酱丬夕酉 酲酉呈 酴酉余 酵酉孝 酶酉每 酷酉告 酸酉夋 酹酉寽 酽酉严 酾酉丽 酿酉良 醃酉奄 醄酉匋 醅酉咅 醇酉享 醉酉卒 醋酉昔 醌酉昆 醍酉是 醐酉胡 醑酉胥 醒酉星
+醚酉迷 醛酉荃 醜酉鬼 醞酉囚皿 醢酉右皿 醣酉唐 醪酉翏 醫殹酉 醬將酉 醭酉菐 醮酉焦 醯酉㐬皿 醱酉發 醴酉豊 醵酉豦 醺酉熏 釀酉襄 釁興酉分 釆丿米 采爫木 釉釆由 釋釆睪 里田土 重千里 野里予 量旦里 金人王丷 釗釒刂 釘釒丁 釜父金 針釒十 釣釒勺 釦釒口 釧釒川 釩釒凡
+釵釒叉 釺釒千 鈀釒巴 鈄釒斗 鈆釒公 鈉釒内 鈍釒屯 鈎釒勾 鈔釒少 鈕釒丑 鈞釒匀 鈣釒丐 鈦釒太 鈬釒尺 鈴釒令 鈷釒古 鈺釒玉 鈽釒布 鈾釒由 鈿釒田 鉀釒甲 鉄釒失 鉅釒巨 鉉釒玄 鉗釒甘 鉚釒卯 鉛釒几口 鉞釒戉 鉤釒句 鉧釒母 鉸釒交 鉻釒各 鉾釒牟 銀釒艮 銃釒充
+銅釒同 銎巩金 銑釒先 銓釒全 銖釒朱 銘釒名 銚釒兆 銜行金 銨釒安 銬釒考 銮亦金 銲釒旱 銳釒兌 銷釒肖 銹釒秀 銼釒坐 銾釒汞 鋁釒吕 鋃釒良 鋅釒辛 鋇釒貝 鋈沃金 鋌釒廷 鋒釒夆 鋤釒助 鋥釒呈 鋦釒局 鋩釒芒 鋪釒甫 鋯釒告 鋰釒里 鋸釒居 鋼釒岡 錄釒彔 錐釒隹
+錒釒阿 錕釒昆 錘釒垂 錙釒甾 錚釒争 錠釒定 錢釒戔 錦釒帛 錨釒苗 錫釒易 錮釒固 錯釒昔 録釒录 錳釒孟 錶釒表 錾斩金 鍁釒欣 鍊釒柬 鍋釒咼 鍛釒段 鍥釒契 鍪敄金 鍬釒秋 鍵釒建 鍾釒重 鎂釒美 鎊釒旁 鎏流金 鎔釒容 鎖釒⺌貝 鎛釒尃 鎢釒烏 鎣炏冖金 鎦釒留 鎧釒豈
+鎩釒殺 鎬釒高 鎮釒真 鎳釒臬 鏈釒連 鏊敖金 鏖鹿金 鏟釒産 鏡釒竟 鏢釒票 鏽釒肅 鐐釒尞 鐘釒童 鐮釒廉 鐲釒蜀 鐵釒十戜 鐺釒當 鐾辟金 鑄釒壽 鑊釒蒦 鑑釒監 鑒監金 鑔釒察 鑞釒巤 鑠釒樂 鑢釒慮 鑣釒麃 鑪釒盧 鑫金金金 鑭釒闌 鑰釒龠 鑲釒襄 鑷釒聶 鑼釒羅 鑽釒贊
+鑾䜌金 鑿丵臼殳金 钆钅乚 钇钅乙 针钅十 钉钅丁 钊钅刂 钋钅卜 钌钅了 钍钅土 钎钅千 钏钅川 钐钅彡 钒钅凡 钓钅勺 钔钅门 钕钅女 钗钅叉 钙钅丐 钚钅不 钛钅太 钜钅巨 钝钅屯 钞钅少 钟钅中 钠钅内 钡钅贝 钢钅冈 钣钅反 钤钅今 钥钅月 钦钅欠 钧钅匀 钨钅乌 钩钅勾
+钪钅亢 钫钅方 钬钅火 钭钅斗 钮钅丑 钯钅巴 钰钅玉 钱钅戋 钲钅正 钳钅甘 钴钅古 钵钅本 钶钅可 钷钅叵 钸钅布 钹钅犮 钺钅戉 钻钅占 钼钅目 钽钅旦 钾钅甲 钿钅田 铀钅由 铁钅失 铂钅白 铃钅令 铄钅乐 铅钅几口 铆钅卯 铈钅市 铉钅玄 铊钅它 铋钅必 铌钅尼 铍钅皮
+铐钅考 铑钅老 铒钅耳 铓钅芒 铕钅有 铖钅成 铗钅夹 铘钅邪 铙钅尧 铛钅当 铜钅同 铝钅吕 铞钅吊 铟钅因 铠钅岂 铡钅则 铢钅朱 铣钅先 铤钅廷 铥钅丢 铧钅华 铨钅全 铩钅杀 铪钅合 铫钅兆 铬钅各 铭钅名 铮钅争 铯钅色 铰钅交 铱钅衣 铲钅产 铳钅充 铴钅汤 铵钅安
+银钅艮 铷钅如 铸钅寿 铹钅劳 铺钅甫 铼钅来 铽钅忒 链钅连 铿钅坚 销钅肖 锁钅⺌贝 锂钅里 锃钅呈 锄钅助 锅钅呙 锆钅告 锇钅我 锈钅秀 锉钅坐 锊钅寽 锋钅夆 锌钅辛 锍钅㐬 锎钅门开 锏钅间 锐钅兑 锑钅弟 锒钅良 锓钅彐冖又 锔钅局 锕钅阿 锖钅青 锗钅者 锘钅若 错钅昔
+锚钅苗 锛钅奔 锝钅㝵 锞钅果 锟钅昆 锡钅易 锢钅固 锣钅罗 锤钅垂 锥钅隹 锦钅帛 锨钅欣 锩钅卷 锪钅忽 锫钅咅 锬钅炎 锭钅定 键钅建 锯钅居 锰钅孟 锱钅甾 锲钅契 锴钅皆 锵钅将 锶钅思 锷钅咢 锸钅臿 锹钅秋 锺钅重 锻钅段 锼钅叟 锾钅爰 锿钅哀 镀钅度 镁钅美
+镂钅娄 镄钅费 镅钅眉 镆钅莫 镇钅真 镈钅尃 镉钅鬲 镊钅聂 镌钅隽 镍钅臬 镎钅拿 镏钅留 镐钅高 镑钅旁 镒钅益 镓钅家 镔钅宾 镕钅容 镖钅票 镗钅堂 镘钅曼 镙钅累 镚钅崩 镛钅庸 镜钅竟 镝钅啇 镞钅族 镟钅旋 镡钅覃 镢钅厥 镣钅尞 镤钅菐 镥钅鲁 镦钅敦 镧钅阑
+镨钅普 镩钅窜 镪钅强 镫钅登 镬钅蒦 镭钅雷 镯钅蜀 镰钅廉 镱钅意 镲钅察 镳钅麃 镴钅巤 镶钅襄 閂門一 閃門人 閉門才 開門开 閎門厷 閏門王 閑門木 閒門月 間門日 閔門文 閘門甲 閡門亥 閣門各 閤門合 閥門伐 閦門众 閨門圭 閩門虫 閫門困 閬門良 閭門吕 閱門兌
+閵門隹 閶門昌 閹門奄 閻門臽 閼門於 閾門或 闃門狊 闆門品 闈門韋 闉門垔 闊門活 闌門柬 闔門盍 闕門欮 闖門馬 關門幺幺丱 闞門敢 闡門單 闢門辟 闩门一 闪门人 闫门三 闭门才 问门口 闯门马 闰门王 闱门韦 闲门木 闳门厷 间门日 闵门文 闶门亢 闷门心 闸门甲 闹门市
+闺门圭 闻门耳 闼门达 闽门虫 闾门吕 阀门伐 阁门各 阂门亥 阃门困 阄门龟 阅门兑 阆门良 阇门者 阈门或 阉门奄 阊门昌 阋门兒 阌门受 阍门昏 阎门臽 阏门於 阐门单 阑门柬 阒门狊 阔门活 阕门癸 阖门盍 阗门真 阙门欮 阚门敢 阜丿㠯十 阞阝力 队阝人 阡阝千 阢阝兀
+阪阝反 阮阝元 阱阝井 防阝方 阳阝日 阴阝月 阵阝车 阶阝介 阻阝且 阼阝乍 阽阝占 阿阝可 陀阝它 陂阝皮 附阝付 际阝示 陆阝击 陇阝龙 陈阝东 陋阝乚丙 陌阝百 降阝夅 陏阝有 限阝艮 陔阝亥 陕阝夹 陘阝巠 陛阝坒 陜阝夾 陝阝大入入 陞阝升土 陟阝步 陡阝走 院阝完 陣阝車
+除阝余 陧阝里 陨阝员 险阝佥 陪阝咅 陬阝取 陰阝侌 陲阝垂 陳阝東 陴阝卑 陵阝夌 陶阝匋 陷阝臽 陸阝坴 陽阝昜 隄阝是 隅阝禺 隆阝夂一生 隈阝畏 隉阝臼工 隊阝㒸 隋阝左⺼ 隍阝皇 階阝皆 随阝迶 隐阝急 隔阝鬲 隕阝員 隗阝鬼 隘阝益 隙阝小日小 際阝祭 障阝章 隡阝産 隧阝遂
+隨阝遀 險阝僉 隰阝㬎 隱阝㥯 隳隋人⺗ 隴阝龍 隶彐氺 隸柰隶 隺冖隹 隻隹又 隼隹十 隽隹乃 难又隹 雀小隹 雁厂倠 雄厷隹 雅牙隹 集隹木 雇户隹 雈艹隹 雉矢隹 雋隹弓 雌此隹 雍亠乡隹 雎且隹 雏刍隹 雐虍隹 雒各隹 雔隹隹 雕周隹 雖虽隹 雙雔又 雛芻隹 雜亠从木隹 雝邕隹
+雞奚隹 雠雔讠 離离隹 難堇隹 雩雨亏 雪雨彐 雯雨文 雲雨云 雳雨历 零雨令 雷雨田 雹雨包 電雨电 雾雨务 需雨而 霁雨齐 霂雨沐 霄雨肖 霅雨言 霆雨廷 震雨辰 霈雨沛 霉雨每 霍雨隹 霎雨妾 霏雨非 霑雨沾 霓雨兒 霖雨林 霜雨相 霝雨口口口 霞雨叚 霡雨脉 霢雨脈 霧雨務
+霪雨淫 霭雨谒 霰雨散 露雨路 霸雨革月 霹雨辟 霽雨齊 霾雨貍 靂雨歷 靈雨口口口巫 靑龶円 青龶月 靓青见 靖立青 静青争 靚青見 靛青定 靜青爭 靠告非 靡麻非 靥厌面 靦面見 靳革斤 靴革化 靶革巴 靼革旦 鞅革央 鞋革圭 鞍革安 鞏巩革 鞑革达 鞒革乔 鞔革免 鞘革肖 鞠革匊
+鞣革柔 鞦革秋 鞫革訇 鞭革便 鞮革是 鞯革荐 鞲革冓 韁革畺 韃革達 韆革遷 韌韋刃 韓龺韋 韙是韋 韜韋舀 韦三丨 韧韦刃 韩龺韦 韪是韦 韫韦昷 韬韦舀 韭非一 韰歺又韭 韱从戈韭 音立日 韵音匀 韶音召 韻音員 響鄉音 頂丁頁 頃匕頁 項工頁 順川頁 須彡頁 頊王頁 頌公頁
+頏亢頁 預予頁 頑元頁 頒分頁 頓屯頁 頗皮頁 領令頁 頜合頁 頡吉頁 頤臣頁 頦亥頁 頭豆頁 頰夾頁 頷含頁 頸巠頁 頹禿頁 頻步頁 顆果頁 題是頁 額客頁 顎咢頁 顏彥頁 顓耑頁 顗豈頁 願原頁 顙桑頁 顛真頁 類米犬頁 顥景頁 顧雇頁 顫亶頁 顬需頁 顯㬎頁 顰頻卑 顱盧頁
+顳聶頁 顴雚頁 顶丁页 顷匕页 顸干页 项工页 顺川页 须彡页 顼王页 顽元页 顾厄页 顿屯页 颀斤页 颁分页 颂公页 颃亢页 预予页 颅卢页 领令页 颇皮页 颉吉页 颊夹页 颌合页 颍匕水页 颏亥页 颐臣页 频步页 颓秃页 颔含页 颖匕禾页 颗果页 题是页 颚咢页 颛耑页 颜彦页
+额客页 颞聂页 颟艹两页 颠真页 颡桑页 颢景页 颤亶页 颥需页 颦频卑 颧雚页 風几虫 颭風占 颯立風 颱風台 颳風舌 颶風具 颻䍃風 颼風叟 飄票風 飆猋風 风几乂 飐风占 飑风包 飒立风 飓风具 飕风叟 飖䍃风 飘票风 飙猋风 飚风焱 食人良 飢飠几 飧夕食 飨乡食 飩飠屯
+飪飠壬 飫飠夭 飬龹食 飯飠反 飲飠欠 飴飠台 飼飠司 飽飠包 餃飠交 餄飠合 餅飠并 餉飠向 養羊食 餌飠耳 餍厌食 餎飠各 餐歺又食 餑飠孛 餒飠妥 餓飠我 餕飠夋 餘飠余 餚飠肴 餛飠昆 餞飠戔 餡飠臽 館飠官 餬飠胡 餮殄食 餵飠畏 餼飠氣 餾飠留 餿飠叟 饃飠莫 饅飠曼
+饈飠羞 饉飠堇 饊飠散 饋飠貴 饌飠巽 饑飠幾 饒飠堯 饔雍食 饕號食 饗鄉食 饜厭食 饞飠毚 饢飠囊 饥饣几 饧饣昜 饨饣屯 饩饣气 饪饣壬 饫饣夭 饭饣反 饮饣欠 饯饣戋 饱饣包 饲饣司 饴饣台 饵饣耳 饶饣尧 饷饣向 饸饣合 饹饣各 饺饣交 饼饣并 饽饣孛 饿饣我 馀饣余
+馁饣妥 馂饣夋 馄饣昆 馅饣臽 馆饣官 馇饣查 馈饣贵 馊饣叟 馍饣莫 馏饣留 馐饣羞 馑饣堇 馒饣曼 馓饣散 馔饣巽 馕饣囊 首丷自 馗九首 馘首或 香禾日 馥香复 馨殸香 馭馬又 馮冫馬 馱馬大 馳馬也 馴馬川 駁馬爻 駐馬主 駑奴馬 駒馬句 駕加馬 駙馬付 駛馬史 駝馬它
+駟馬四 駢馬并 駭馬亥 駮馬交 駱馬各 駿馬夋 騁馬甹 騅馬隹 騎馬奇 騖敄馬 騙馬扁 騭陟馬 騮馬留 騰朕馬 騶馬芻 騷馬蚤 騾馬累 驀莫馬 驅馬區 驊馬華 驌馬肅 驎馬粦 驕馬喬 驗馬僉 驚敬馬 驛馬睪 驟馬聚 驢馬盧 驤馬襄 驥馬冀 驦馬霜 驪馬麗 驭马又 驮马大 驯马川
+驰马也 驱马区 驳马爻 驴马户 驵马且 驶马史 驷马四 驸马付 驹马句 驺马刍 驻马主 驼马它 驽奴马 驾加马 骀马台 骁马尧 骂口口马 骄马乔 骅马华 骆马各 骇马亥 骈马并 骊马丽 骋马甹 验马佥 骏马夋 骐马其 骑马奇 骒马果 骓马隹 骕马肃 骖马参 骗马扁 骘陟马 骚马蚤
+骛敄马 骜敖马 骝马留 骟马扇 骠马票 骡马累 骢马悤 骣马孱 骤马聚 骥马冀 骦马霜 骧马襄 骨冎⺼ 骯骨亢 骰骨殳 骱骨介 骶骨氐 骷骨古 骸骨亥 骺骨后 骼骨各 髀骨卑 髁骨果 髂骨客 髅骨娄 髋骨宽 髌骨宾 髑骨蜀 髒骨葬 體骨豊 髕骨賓 髖骨寬 高亠口冋 髟镸彡 髡髟兀
+髦髟毛 髫髟召 髭髟此 髮髟犮 髯髟冉 髹髟休 髻髟吉 鬃髟宗 鬄髟易 鬆髟松 鬈髟卷 鬍髟胡 鬏髟秋 鬒髟真 鬓髟宾 鬚髟須 鬟髟睘 鬢髟賓 鬣髟巤 鬥丨亅王王 鬧鬥市 鬨鬥共 鬩鬥兒 鬭鬥斲 鬮鬥龜 鬱林缶冖鬯彡 鬳虍鬲 鬻粥鬲 魁鬼斗 魂云鬼 魃鬼犮 魄白鬼 魅鬼未 魆鬼戉 魇厌鬼
+魈鬼肖 魉鬼两 魍鬼罔 魎鬼兩 魏委鬼 魑鬼离 魔麻鬼 魖鬼虚 魘厭鬼 魚⺈田灬 魝魚刂 魠魚乇 魯魚日 魷魚尤 鮃魚平 鮑魚包 鮨魚旨 鮪魚有 鮫魚交 鮭魚圭 鮮魚羊 鯇魚完 鯉魚里 鯊沙魚 鯔魚甾 鯕魚其 鯖魚青 鯗羊魚 鯛魚周 鯡魚非 鯢魚兒 鯤魚昆 鯧魚昌 鯨魚京 鯪魚夌
+鯫魚取 鯰魚念 鯷魚是 鯽魚即 鰂魚則 鰆魚春 鰈魚枼 鰓魚思 鰟魚旁 鰣魚時 鰥魚眔 鰭魚耆 鰱魚連 鰲敖魚 鰹魚堅 鰻魚曼 鰾魚票 鱀既魚 鱄魚專 鱅魚庸 鱆魚章 鱈魚雪 鱉敝魚 鱒魚尊 鱔魚善 鱖魚厥 鱗魚粦 鱘魚尋 鱠魚會 鱣魚亶 鱥魚歲 鱧魚豊 鱷魚噩 鱸魚盧 鱺魚麗
+鱻魚魚魚 鱼⺈田一 鱿鱼尤 鲁鱼日 鲂鱼方 鲃鱼巴 鲅鱼犮 鲆鱼平 鲇鱼占 鲈鱼卢 鲋鱼付 鲍鱼包 鲎⺍冖鱼 鲐鱼台 鲑鱼圭 鲒鱼吉 鲔鱼有 鲕鱼而 鲗鱼则 鲙鱼会 鲚鱼齐 鲛鱼交 鲜鱼羊 鲞龹鱼 鲟鱼寻 鲠鱼更 鲡鱼丽 鲢鱼连 鲣鱼坚 鲤鱼里 鲥鱼时 鲦鱼条 鲧鱼系 鲨沙鱼 鲩鱼完
+鲫鱼即 鲭鱼青 鲮鱼夌 鲯鱼其 鲰鱼取 鲱鱼非 鲲鱼昆 鲳鱼昌 鲴鱼固 鲵鱼兒 鲶鱼念 鲷鱼周 鲸鱼京 鲺鱼虱 鲻鱼甾 鲼鱼贲 鲽鱼枼 鳀鱼是 鳃鱼思 鳄鱼咢 鳅鱼秋 鳆鱼复 鳇鱼皇 鳊鱼扁 鳋鱼蚤 鳌敖鱼 鳍鱼耆 鳎鱼日羽 鳏鱼眔 鳐鱼䍃 鳑鱼旁 鳓鱼勒 鳔鱼票 鳕鱼雪 鳖敝鱼
+鳗鱼曼 鳘敏鱼 鳙鱼庸 鳜鱼厥 鳝鱼善 鳞鱼粦 鳟鱼尊 鳢鱼豊 鳣鱼亶 鳧鳥几 鳩九鳥 鳳几一鳥 鳴口鳥 鳶弋鳥 鴂夬鳥 鴆冘鳥 鴇匕十鳥 鴈厂亻鳥 鴉牙鳥 鴒令鳥 鴔乏鳥 鴕鳥它 鴛夗鳥 鴞号鳥 鴟氐鳥 鴣古鳥 鴦央鳥 鴨甲鳥 鴯而鳥 鴰舌鳥 鴴行鳥 鴻江鳥 鴿合鳥 鵂休鳥 鵑肙鳥
+鵒谷鳥 鵓孛鳥 鵜弟鳥 鵝我鳥 鵠告鳥 鵡武鳥 鵪奄鳥 鵬朋鳥 鵯卑鳥 鵰周鳥 鵲昔鳥 鵾昆鳥 鶇東鳥 鶉享鳥 鶊庚鳥 鶓苗鳥 鶖秋鳥 鶘胡鳥 鶚咢鳥 鶩敄鳥 鶬倉鳥 鶯炏冖鳥 鶴隺鳥 鶹留鳥 鶺脊鳥 鶻骨鳥 鶼兼鳥 鷀兹鳥 鷂䍃鳥 鷄奚鳥 鷈鳥虒 鷉虒鳥 鷓庶鳥 鷗區鳥 鷙執鳥
+鷦焦鳥 鷫肅鳥 鷯尞鳥 鷲就鳥 鷸矞鳥 鷹䧹鳥 鷺路鳥 鷿辟鳥 鸂氵鷄 鸊辟鳥 鸕盧鳥 鸘霜鳥 鸚嬰鳥 鸝麗鳥 鸞䜌鳥 鸠九鸟 鸡又鸟 鸢弋鸟 鸣口鸟 鸥区鸟 鸦牙鸟 鸧仓鸟 鸨匕十鸟 鸩冘鸟 鸪古鸟 鸫东鸟 鸬卢鸟 鸭甲鸟 鸮号鸟 鸯央鸟 鸰令鸟 鸱氐鸟 鸲句鸟 鸳夗鸟 鸵鸟它
+鸶丝鸟 鸷执鸟 鸸而鸟 鸹舌鸟 鸺休鸟 鸻行鸟 鸽合鸟 鸾亦鸟 鸿江鸟 鹁孛鸟 鹂丽鸟 鹃肙鸟 鹄告鸟 鹅我鸟 鹆谷鸟 鹇闲鸟 鹈弟鸟 鹉武鸟 鹊昔鸟 鹋苗鸟 鹌奄鸟 鹍昆鸟 鹎卑鸟 鹏朋鸟 鹑享鸟 鹒庚鸟 鹔肃鸟 鹕胡鸟 鹗咢鸟 鹘骨鸟 鹙秋鸟 鹚兹鸟 鹛眉鸟 鹜敄鸟 鹠留鸟
+鹡脊鸟 鹣兼鸟 鹤隺鸟 鹦婴鸟 鹧庶鸟 鹨翏鸟 鹩尞鸟 鹪焦鸟 鹫就鸟 鹬矞鸟 鹭路鸟 鹮睘鸟 鹰广倠鸟 鹱鸟蒦 鹳雚鸟 鹴霜鸟 鹹鹵咸 鹼鹵僉 鹾卤差 麂鹿几 麃鹿灬 麇鹿禾 麈鹿主 麋鹿米 麒鹿其 麓林鹿 麗丽鹿 麝鹿射 麟鹿粦 麥來夂 麦龶夂 麩麥夫 麯麥曲 麴麥匊 麵麥面
+麸麦夫 麻广林 麼麻幺 麽麻么 麾麻毛 麿麻吕 黃廿一由八 黉⺍冖黄 黍禾人氺 黏黍占 黔黑今 默黑犬 黛代黑 黜黑出 黝黑幼 點黑占 黟黑多 黠黑吉 黢黑夋 黥黑京 黨尚黑 黩黑卖 黪黑参 黯黑音 黴微黑 黷黑賣 黻黹犮 黼黹甫 黾口电 黿元黽 鼂旦黽 鼉口口田一黽 鼋元黾 鼍口口田一黾 鼐乃鼎
+鼓壴支 鼕鼓冬 鼗兆鼓 鼙鼓卑 鼢鼠分 鼩鼠句 鼬鼠由 鼯鼠吾 鼱鼠青 鼴鼠匽 鼷鼠奚 鼹鼠晏 鼻自畀 鼽鼻九 鼾鼻干 齄鼻查 齋齊小 齌齊火 齎齊貝 齑齐韭 齒止凵从一从 齙齒包 齜齒此 齟齒且 齡齒令 齦齒艮 齧㓞齒 齪齒足 齬齒吾 齮齒奇 齱齒取 齲齒禹 齵齒禺 齶齒咢 齷齒屋
+齿止凵人 龀齿匕 龃齿且 龄齿令 龅齿包 龆齿召 龇齿此 龈齿艮 龉齿吾 龊齿足 龋齿禹 龌齿屋 龐广龍 龔龍共 龕合龍 龙尤丿 龚龙共 龛合龙 龟⺈电 龥龠頁 龺十日十 
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const icon = id => '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const colors = ['#ffda64','#a3e6cb','#ffb6b1','#a9d8ff','#d1c1ff','#ffc18e','#9ee1eb','#f8bcdc','#c4e990','#c1caff'];
+const sample = ['氵日门户','火小子灬','土口又艹','钅隹木耳','方大三牛','匕臼儿人','亻女月心','山石田阝','扌白宀马','讠纟王贝'];
+const bank = Array.from('氵亻扌忄讠纟钅艹宀辶阝刂冫灬犭饣衤礻足⻊囗攵彳广疒穴冖凵勹匚廴爫夂丷亠⺮罒虍乚一丨丿丶乛亅㇏㇀');
+const pool = Array.from('日月水火木金土口人女山石田心目手白子小大又门马牛羊虫鱼鸟雨王米十士寸力儿方耳贝刀禾言青生西可立古文巴也几工中元分才见丁少正不亡夕止千主里车风竹七八天巾广九羽比公足包果占各云令反瓜皮早京本干巳斤隹牙家户三臼匕一丨丿丶乛亅');
+const puzzles = ('滩氵又隹 湖氵古月 湘氵木目 淋氵木木 淡氵火火 洋氵羊 河氵可 清氵青 海氵每 沐氵木 汗氵干 池氵也 江氵工 泡氵包 沙氵少 泪氵目 油氵由 洒氵西 洞氵同 消氵小月 汪氵王 洁氵士口 波氵皮 渔氵鱼 深氵冖儿木 '+
+ '明日月 昌日日 晶日日日 星日生 时日寸 早日十 晴日青 暗日立日 晒日西 晓日尧 旷日广 映日央 旦日一 阳阝日 阴阝月 随阝有辶 问门口 闪门人 间门日 闭门才 闲门木 闷门心 闻门耳 '+
+ '好女子 妈女马 姐女且 她女也 娃女土土 姑女古 妹女未 姓女生 如女口 男田力 思田心 细纟田 苗艹田 苦艹古 草艹日十 花艹亻匕 荷艹亻可 茶艹人木 芬艹八刀 芳艹方 节艹卩 休亻木 体亻木一 们亻门 住亻主 他亻也 伙亻火 伴亻半 仙亻山 仁亻二 付亻寸 位亻立 '+
+ '品口口口 吕口口 唱口日日 和禾口 吃口乞 叫口丩 吗口马 吓口下 吐口土 听口斤 叶口十 叹口又 只口八 吧口巴 吨口屯 吵口少 咕口古 咐口亻寸 咱口自 响口向 鸣口鸟 吻口勿 呆口木 '+
+ '林木木 森木木木 本木一 杏木口 村木寸 材木才 棋木其 树木又寸 相木目 想木目心 枝木十又 枫木风 桂木土土 机木几 松木八厶 李木子 桃木兆 权木又 朵几木 架力口木 校木交 板木反 果田木 '+
+ '灯火丁 炎火火 焱火火火 烟火囗大 灿火山 炒火少 秋禾火 愁禾火心 种禾中 私禾厶 秒禾少 香禾日 程禾口王 从人人 众人人人 坐人人土 尖小大 尘小土 信亻言 双又又 叒又又又 朋月月 服月卩又 胆月日一 胡古月 脉月永 胖月半 肌月几 肝月干 '+
+ '安宀女 宁宀丁 宋宀木 宝宀玉 完宀元 字宀子 守宀寸 宫宀口口 客宀各 忙忄亡 怕忄白 情忄青 快忄夬 念今心 忘亡心 志士心 忍刃心 忠中心 惜忄昔 '+
+ '打扌丁 扫扌彐 把扌巴 拍扌白 提扌是 找扌戈 拉扌立 指扌匕日 抖扌斗 抱扌包 投扌殳 加力口 劝又力 功工力 动云力 务夂力 招扌刀口 '+
+ '认讠人 记讠己 计讠十 语讠五口 请讠青 话讠舌 让讠上 词讠司 议讠义 讲讠井 诗讠土寸 课讠果 许讠午 谁讠隹 难又隹 推扌隹 集隹木 '+
+ '针钅十 钟钅中 钉钅丁 铁钅失 铃钅令 铜钅同 红纟工 织纟口八 级纟及 给纟合 纪纟己 线纟戋 纸纟氏 组纟且 结纟士口 '+
+ '看手目 盯目丁 睛目青 泉白水 的白勺 皓白告 碰石并 岩山石 码石马 砍石欠 破石皮 峰山夂丰 岁山夕 屿山与 出凵凵 多夕夕 败贝攵 财贝才 贴贝占 购贝勾 现王见 理王里 玩王元 珠王朱 旺日王 班王丶丿王 '+
+ '蜂虫夂丰 蛙虫土土 蚂虫马 蚁虫义 虹虫工 鸡又鸟 鸭甲鸟 鹅我鸟 猫犭艹田 狗犭句 狂犭王 雪雨彐 雷雨田 霜雨木目 远辶元 过辶寸 这辶文 返辶反 运辶云 迷辶米 道辶首 途辶余 回囗口 困囗木 因囗大 园囗元 国囗玉').split(/\s+/).map(word=>Array.from(word));
+function shuffled(items){
+ const a=[...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+const sizeKey='chaizi-key-counts';
+const sizeOptions=[4,5,6,7,8],defaultCount=6;
+function loadCounts(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(sizeKey));
+  if(Array.isArray(saved)&&saved.length===10&&saved.every(n=>sizeOptions.includes(n)))return saved;
+ }catch{}
+ return Array(10).fill(defaultCount);
+}
+let counts=loadCounts();
+const refreshKey='chaizi-solo-auto-refresh';
+let autoRefresh=true;
+try{autoRefresh=localStorage.getItem(refreshKey)!=='off'}catch{}
+const partPool=[...new Set([...pool,...bank.slice(0,18)])];
+function makeTable(required=[],first=false){
+ const rows=Array.from({length:10},()=>[]);
+ const reserved=first?['氵','又','隹','古','月','日','门','木','口']:[...new Set(required)];
+ const extra=shuffled(partPool.filter(c=>!reserved.includes(c)));
+ const total=counts.reduce((a,b)=>a+b,0);
+ const pieces=shuffled([...reserved,...extra.slice(0,total-reserved.length)]);
+ if(first){
+  for(const [n,c] of [[0,'氵'],[2,'又'],[3,'隹'],[2,'古'],[3,'月'],[0,'日'],[0,'门'],[3,'木'],[2,'口']]){
+   pieces.splice(pieces.indexOf(c),1); rows[n].push(c);
+  }
+ }
+ return rows.map((r,n)=>{
+  // 首张表的示例部件放在前四位，缩减数量后仍能打出「滩」和「湖」。
+  const base=shuffled(r.concat(pieces.splice(0,4-r.length)));
+  return base.concat(pieces.splice(0,counts[n]-4));
+ });
+}
+const isHan = c=>/^[\p{Unified_Ideograph}〇]$/u.test(c);
+const isPart = c=>isHan(c)||/^[\u2e80-\u2fd5\u31c0-\u31e5\u3005\u3006]$/u.test(c);
+let table=makeTable([],true), phase='make', solo=false, round=1, author='甲';
+let answer='', picks=[], scratch=[], concealed=false;
+let duoTable=table,previous='',practicePool=null;
+const remaining=new Set(puzzles);
+const other = ()=> author==='甲'?'乙':'甲';
+const chip = n=>'<span class="chip" style="--tint:'+colors[n]+'">'+n+'</span>';
+const chips = items=>items.map(item=>chip(item.n)).join('');
+const formula = arr=>'<span class="formula">'+arr.join('<i>+</i>')+'</span>';
+const codeFor = p=>p.slice(1).map(c=>({c,n:table.findIndex(row=>row.includes(c))}));
+const examplePuzzle = ()=>puzzles.find(p=>codeFor(p).every(item=>item.n>=0));
+let audioOn=true, ctx, timeout;
+try{audioOn=localStorage.getItem('chaizi-sound')!=='off'}catch{}
+function tone(notes=[520],duration=.09){
+ if(!audioOn||!window.AudioContext)return;
+ try{
+  ctx??=new AudioContext();
+  if(ctx.state==='suspended')ctx.resume();
+  notes.forEach((freq,i)=>{
+   const t=ctx.currentTime+i*.105, o=ctx.createOscillator(), v=ctx.createGain();
+   o.frequency.value=freq; v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.085,t+.01);
+   v.gain.exponentialRampToValueAtTime(.0001,t+duration);
+   o.connect(v).connect(ctx.destination);o.start(t);o.stop(t+duration+.02);
+  });
+ }catch{}
+}
+function soundButton(){
+ const label=audioOn?'关闭音效':'开启音效';
+ $('audioBtn').innerHTML=icon(audioOn?'sound':'mute');
+ $('audioBtn').title=label;$('audioBtn').setAttribute('aria-label',label);
+}
+$('audioBtn').onclick=()=>{
+ audioOn=!audioOn;soundButton();tone([600,780]);
+ try{localStorage.setItem('chaizi-sound',audioOn?'on':'off')}catch{}
+};
+function toast(msg){
+ clearTimeout(timeout);$('toast').textContent=msg;$('toast').hidden=false;
+ timeout=setTimeout(()=>$('toast').hidden=true,2300);
+}
+document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+function confirmAction(title,detail,yes,action){
+ $('question').textContent=title;$('detail').textContent=detail;$('yes').textContent=yes;
+ $('yes').onclick=()=>{$('confirmBox').close();action()};
+ $('confirmBox').showModal();$('no').focus();
+}
+$('rules').onclick=()=>{
+ const p=canType()?examplePuzzle():null;
+ $('ruleEx').hidden=phase==='guess';
+ $('ruleEx').textContent=p?'当前示例　'+p[0]+' = '+p.slice(1).join(' + ')+' → '+codeFor(p).map(i=>i.n).join(''):'例如，若氵、又、隹分别对应 0、2、3，「滩」的编码就是 023。';
+ $('instructions').showModal();
+};
+// 按拆字顺序匹配整串数字。同一部件既可直接取码，也可继续拆解。
+const roots=new Map();
+function addReading([word,...parts]){
+ if(!word||parts.length<2)return;
+ if(!roots.has(word))roots.set(word,[]);
+ if(!roots.get(word).some(r=>r.join('')===parts.join('')))roots.get(word).push(parts);
+}
+puzzles.forEach(addReading);
+for(const s of '三一一一 二一一 十一丨 八丿㇏ 人丿㇏ 大一人 木一丨丿㇏ 口丨𠃍一 土一丨一 干一一丨 王一一丨一 日丨𠃍一一 氵丶丶㇀ 扌一亅㇀ 亻丿丨 女𡿨丿一 田丨𠃍一丨一 早日十 问门口 间门日 森木林 晶日昌 品口吕 淼水水水 磊石石石 鑫金金金 垚土土土 犇牛牛牛 焱火火火 轰车又又'.split(' '))addReading(Array.from(s));
+const source=$('ids').textContent.trim().split(/\s+/);
+for(const item of source)addReading(Array.from(item));
+const custom=new Map();
+function readings(c){
+ const list=roots.get(c)||[];
+ return custom.has(c)?[custom.get(c),...list]:list;
+}
+function match(word,digits=null){
+ // 每个起点只保留一种到达同一终点的拆法，避免穷举所有组合。
+ const cache=new Map(),visiting=new Set();
+ function walk(c,at){
+  const key=c+':'+at;
+  if(visiting.has(c)||digits!==null&&at>=digits.length)return new Map();
+  if(cache.has(key))return cache.get(key);
+  visiting.add(c);
+  const paths=new Map();
+  const n=digits===null?table.findIndex(row=>row.includes(c)):Number(digits[at]);
+  if(n>=0&&table[n].includes(c))paths.set(at+1,[{c,n}]);
+  for(const parts of readings(c)){
+   let partial=new Map([[at,[]]]);
+   for(const child of parts){
+    const next=new Map();
+    for(const [pos,prefix] of partial){
+     for(const [end,suffix] of walk(child,pos)){
+      if(!next.has(end))next.set(end,prefix.concat(suffix));
+     }
+    }
+    partial=next;
+    if(!partial.size)break;
+   }
+   for(const [end,path] of partial)if(!paths.has(end))paths.set(end,path);
+  }
+  visiting.delete(c);cache.set(key,paths);return paths;
+ }
+ const choices=walk(word,0);
+ return digits===null?choices.values().next().value:choices.get(digits.length);
+}
+const codeOf=path=>path.map(i=>i.n).join('');
+const displayPath=path=>path.map(i=>i.c).join(' + ');
+const brief=word=>readings(word)[0]?.join(' + ');
+function explain(word){
+ const path=match(word);
+ if(path)return '「'+word+'」可拆成 '+displayPath(path)+'，对应 '+codeOf(path)+'。';
+ const split=brief(word);
+ return split?'「'+word+'」可拆成 '+split+'，当前码表缺少部件。':'当前拆字库和码表无法核验「'+word+'」。';
+}
+let digits='', candidates=[], attempt=0;
+const canType=()=>phase==='make'||phase==='type';
+const keyOrder=[7,8,9,4,5,6,1,2,3,'clear',0,'erase'];
+function board(){
+ const make=canType(),guess=phase==='guess';
+ $('play').dataset.mode=phase;
+ $('boardTools').hidden=!make&&!solo;
+ $('randomize').hidden=!make&&!solo;
+ $('editTable').hidden=!make;
+ $('restart').hidden=!guess||solo;
+ $('grid').innerHTML=keyOrder.map(n=>{
+  if(typeof n==='string'){
+   const clear=n==='clear';
+   return '<button class="key fn '+(guess?'scratchKey':'')+'" id="'+n+'" '+(make||guess?'':'disabled')+'>'+icon(clear?'deleteAll':'eraseIcon')+(guess?(clear?'清草稿':'撤销'):(clear?'清空':'退格'))+'</button>';
+  }
+  const row=table[n],mark=phase!=='pass'&&digits.includes(String(n));
+  const caps='<span class="caps '+(row.length>6?'dense':'')+'">'+row.map(c=>guess?
+   '<button aria-label="'+c+'，键位 '+n+'" data-part="'+c+'">'+c+'</button>':'<span>'+c+'</span>').join('')+'</span>';
+  const tag=make?'button':'div';
+  return '<'+tag+' class="key '+(mark?'match':'')+'" data-num="'+n+'" aria-label="'+n+'，'+row.join(' ')+'"><strong>'+n+'</strong>'+caps+'</'+tag+'>';
+ }).join('');
+ foot();
+}
+function foot(){
+ const hint='<span class="hint">'+icon('bulb');
+ if(canType()){
+  const p=examplePuzzle();
+  $('foot').innerHTML=p?hint+'示例</span><span class="formula">'+p[0]+'<i>=</i>'+p.slice(1).join('<i>+</i>')+'</span>'+icon('arrow')+'<span class="chips">'+chips(codeFor(p))+'</span>':hint+'按数字键取码，可以重复按键</span>';
+ }else if(phase==='guess'){
+  $('foot').innerHTML=scratch.length?'<span class="hint">拼字草稿</span><span class="scratch">'+scratch.join('')+'</span>':hint+'点按键上的偏旁打草稿</span>';
+ }else $('foot').innerHTML=phase==='pass'?'':hint+'本轮拆法</span>'+formula(picks.map(i=>i.c));
+}
+function press(k){
+ if(!canType())return;
+ if(phase==='type'&&k==='erase'&&!digits){deleteText();return}
+ if(k==='erase')digits=digits.slice(0,-1);
+ else if(k==='clear')digits='';
+ else if(/^\d$/.test(k))digits+=k;
+ else return;
+ $('digits').textContent=digits;
+ if(phase==='type')suggest();
+ else $('feedback').replaceChildren();
+ document.querySelectorAll('.key[data-num]').forEach(key=>key.classList.toggle('match',digits.includes(key.dataset.num)));
+ tone([isNaN(+k)?300:390*2**(+k/12)]);
+}
+$('grid').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(canType())press(b.dataset.num??b.id);
+ else if(phase==='guess'){
+  if(b.id==='clear')scratch=[];
+  else if(b.id==='erase')scratch.pop();
+  else scratch.push(b.dataset.part);
+  foot();tone([470]);
+ }
+};
+document.addEventListener('keydown',e=>{
+ if(!canType()||e.isComposing||e.keyCode===229||e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]'))return;
+ const k=/^Numpad[0-9]$/.test(e.code)?e.code.slice(-1):e.key;
+ if(phase==='type'){
+  if(!digits&&e.target===$('textOutput')&&!/^\d$/.test(k))return;
+  if(digits&&(k==='ArrowLeft'||k==='ArrowRight')){
+   e.preventDefault();moveChoice(k==='ArrowLeft'?-1:1);return;
+  }
+  if(digits&&(k==='Enter'||k===' ')&&(!e.target.closest('button')||e.target.closest('.key'))){
+   e.preventDefault();if(!e.repeat)commitChoice(selected);return;
+  }
+ }else if(k==='Enter'&&e.target===document.body&&digits&&!e.repeat){e.preventDefault();pass();return}
+ let id;
+ if(/^\d$/.test(k))id=k;
+ else if(k==='Backspace'&&(e.target!==$('han')||digits))id='erase';
+ else if(k==='Escape'||k==='Delete'&&e.target!==$('han'))id='clear';
+ else return;
+ e.preventDefault();
+ if(e.target instanceof HTMLElement)e.target.blur();
+ press(id);
+ const key=$(id)||document.querySelector('.key[data-num="'+id+'"]');
+ key.classList.add('down');setTimeout(()=>key.classList.remove('down'),145);
+});
+function ime(){
+ return '<div class="ime '+(canType()?'typing':'')+'"><div class="compose"><span class="lang">中</span><span id="digits" aria-label="数字编码">'+digits+'</span><span class="placeholder">按数字键输入编码</span></div>'+
+ '<div id="candidates" class="candidates" aria-label="候选字"></div></div>';
+}
+function renderCandidates(){
+ const box=$('candidates');
+ box.innerHTML=candidates.length?candidates.map(({word,path},i)=>
+ '<button class="candidate '+(word===answer?'selected':'')+'" data-index="'+i+'" title="'+displayPath(path)+'"><i>'+(i+1)+'</i>'+word+'</button>').join(''):
+ '<small>'+(phase==='make'?'候选栏 · 等待玩家'+other()+'组字':phase==='end'?'本轮暂无候选字':'候选栏 · 暂无候选字')+'</small>';
+ box.scrollTop=box.scrollHeight;
+ box.onclick=e=>{
+  const b=e.target.closest('.candidate');if(!b)return;
+  const {word,path}=candidates[b.dataset.index];
+  toast(word+' = '+displayPath(path)+' → '+codeOf(path));
+ };
+}
+function feedback(text,kind=''){
+ const el=$('feedback');
+ el.className='check '+kind;el.textContent=text;
+}
+function hintForWord(){
+ const word=readHan();if(!word)return;
+ feedback(explain(word));
+ if(!match(word)&&readings(word).length){
+  const b=document.createElement('button');b.textContent='适配码表';
+  b.onclick=()=>{
+   const parts=readings(word)[0];
+   const missing=[...new Set(parts)].filter(c=>!table.some(row=>row.includes(c)));
+   if(!missing.length)return;
+   const rows=table.map(r=>r.slice());
+   for(const part of missing){
+    const r=rows.find(row=>row.some(c=>!parts.includes(c)));
+    if(!r)return toast('请手动编辑码表');
+    r[r.findLastIndex(c=>!parts.includes(c))]=part;
+   }
+   const apply=()=>{replaceTable(rows);hintForWord()};
+   confirmAction('适配这个字？','将用 '+missing.join('、')+' 替换部分偏旁，保持每键数量不变。本次编码将清空。','更新码表',apply);
+  };
+  $('feedback').append(b);
+ }
+}
+function entry(placeholder,eye=false){
+ return '<div class="entry"><input id="han" aria-label="'+placeholder+'" type="text" placeholder="'+placeholder+'" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="done">'+(eye?'<button id="eyeBtn" aria-label="隐藏目标字">'+icon('eye')+'</button>':'')+'</div>';
+}
+function readHan(){
+ const value=$('han').value.trim();
+ if(!isHan(value)){$('han').focus();toast('请输入一个汉字');return ''}
+ return value;
+}
+function onEnter(fn){
+ $('han').onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();fn()}
+ };
+}
+function title(text){
+ $('round').innerHTML='第 <b>'+round+'</b> 轮';
+ $('stage').textContent=text;
+}
+function clearTurn(){
+ digits='';picks=[];scratch=[];answer='';candidates=[];attempt=0;concealed=false;$('toast').hidden=true;
+}
+function make(){
+ clearTurn();phase='make';board();title('玩家'+author+' · 用户');
+ $('content').innerHTML='<div class="field"><div class="line"><label for="han">想打的字</label><button id="hintBtn" class="mini">查看拆法</button></div>'+entry('输入一个汉字，仅自己可见',true)+'</div>'+
+ '<div class="field"><div class="line"><span class="label">形码输入</span><button id="customBtn" class="link">'+icon('edit')+'补充拆法</button></div>'+ime()+'<div id="feedback" role="status"></div></div>'+
+ '<button class="primary" id="passBtn">交给玩家'+other()+icon('arrow')+'</button>';
+ renderCandidates();
+ $('eyeBtn').onclick=()=>{
+  concealed=!concealed;
+  $('han').style.webkitTextSecurity=concealed?'disc':'none';
+  $('eyeBtn').innerHTML=icon(concealed?'closed':'eye');
+  $('eyeBtn').setAttribute('aria-label',concealed?'显示目标字':'隐藏目标字');
+ };
+ $('han').oninput=()=>feedback('');
+ $('hintBtn').onclick=hintForWord;$('customBtn').onclick=openCustom;
+ $('passBtn').onclick=pass;onEnter(pass);
+}
+function pass(){
+ const word=readHan();if(!word)return;
+ if(!digits)return feedback('请按数字键输入编码。','bad');
+ const valid=match(word,digits);
+ if(!valid){tone([310,230]);return feedback('编码 '+digits+' 不匹配。'+explain(word)+' 可查看或补充拆法。','bad')}
+ picks=valid;answer=word;phase='pass';$('toast').hidden=true;
+ $('han').value='';$('content').replaceChildren();$('ruleEx').textContent='';title('准备交接');board();
+ $('passTitle').textContent='请交给玩家'+other();
+ $('handoff').showModal();tone([480,660]);
+}
+$('handoff').oncancel=e=>e.preventDefault();
+$('ready').onclick=()=>{$('handoff').close();guess()};
+function guess(){
+ phase='guess';board();title(solo?'人工输入法':'玩家'+other()+' · 输入法');
+ $('content').innerHTML='<div class="field"><div class="line"><span class="label">'+(solo?'用户编码':'玩家'+author+'的编码')+'</span><small id="count">已提交 0 次</small></div>'+ime()+'</div>'+
+ '<div class="field"><label for="han">提供候选字</label>'+entry('输入一个符合编码的汉字')+'<div id="feedback" role="status"></div></div>'+
+ '<div class="actions"><button id="submitGuess" class="primary">提交候选字'+icon('arrow')+'</button><button class="link" id="giveUp">放弃，查看目标字</button></div>';
+ renderCandidates();
+ $('submitGuess').onclick=submit;onEnter(submit);
+ $('giveUp').onclick=()=>confirmAction('确定放弃吗？','将公布用户想打的字和拆法，并保留本轮候选字供查看。','放弃并揭晓',()=>finish(false));
+ if(matchMedia('(min-width:931px)').matches)$('han').focus({preventScroll:true});
+}
+function submit(){
+ const word=readHan();if(!word)return;
+ $('han').value='';$('han').focus({preventScroll:true});
+ if(candidates.some(item=>item.word===word)){
+  feedback('「'+word+'」已在候选栏中，换一个字试试。');return;
+ }
+ $('count').textContent='已提交 '+(++attempt)+' 次';
+ const path=match(word,digits);
+ if(!path){
+  const reason=match(word)||brief(word)?'编码不符，未入选。':'拆字库无法验证，未入选。';
+  feedback(reason+explain(word),'bad');tone([320,240]);return;
+ }
+ candidates.push({word,path});
+ if(word===answer)return finish(true);
+ renderCandidates();
+ feedback('「'+word+'」已入选！'+displayPath(path)+' → '+digits+'。用户还在等另一个字。','good');
+ tone([523,740]);scratch=[];foot();
+}
+function renderReview(){
+ const all=practicePool.matches.get(digits);
+ const found=new Set(candidates.map(item=>item.word));
+ // 目标字排在最前，保留玩家其余入选字的顺序，最后列出漏掉的字。
+ const list=[{word:answer,path:picks},...candidates.filter(item=>item.word!==answer),
+  ...all.filter(item=>item.word!==answer&&!found.has(item.word))];
+ const box=$('candidates'),panel=box.closest('.ime');
+ panel.classList.add('review');
+ panel.querySelector('.compose').insertAdjacentHTML('beforeend','<b>合法候选字（'+list.length+'）</b>');
+ box.innerHTML=list.map(({word},i)=>{
+  const status=found.has(word)?'已入选':'未入选';
+  return '<button class="candidate'+(i===0?' target':'')+(found.has(word)?' found':'')+'" data-index="'+i+'" aria-pressed="false" aria-controls="reviewDetail" aria-label="'+word+'，'+(i===0?'目标字，':'')+status+'，查看拆法">'+word+'</button>';
+ }).join('');
+ panel.insertAdjacentHTML('beforeend','<div class="reviewNote"><span>'+(found.size?'✓ 已入选':'本题未入选任何字')+'</span>点击候选字查看拆法</div><div id="reviewDetail" aria-live="polite"></div>');
+ function show(i){
+  const {word,path}=list[i];
+  box.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+  box.children[i].setAttribute('aria-pressed','true');
+  $('reviewDetail').innerHTML='<span class="formula">'+word+'<i>=</i>'+path.map(item=>item.c).join('<i>+</i>')+'</span>'+icon('arrow')+'<span class="chips">'+chips(path)+'</span>';
+  $('grid').querySelectorAll('.key[data-num]').forEach(key=>{
+   const n=Number(key.dataset.num);
+   for(const part of key.querySelector('.caps').children){
+    part.classList.toggle('reviewPart',path.some(item=>item.n===n&&item.c===part.textContent));
+   }
+  });
+  $('foot').innerHTML='<span class="hint">'+icon('bulb')+'键盘上已标出「'+word+'」的组成部件</span>';
+ }
+ box.onclick=e=>{
+  const b=e.target.closest('.candidate');
+  if(b)show(Number(b.dataset.index));
+ };
+ show(0);
+}
+function finish(correct){
+ phase='end';scratch=[];board();title(correct?'成功上屏！':'目标字揭晓');
+ const stats='共提交 '+attempt+' 次，入选 '+candidates.length+' 字';
+ const message=correct?'用户选中了第 '+candidates.length+' 个候选字':'用户想打的是「'+answer+'」';
+ $('content').innerHTML='<div class="result"><div class="answer">'+answer+'</div><p class="center">'+(solo?stats:message)+'</p></div>'+
+ '<div class="field">'+ime()+(solo?'':'<small class="center">'+stats+'</small>')+'</div>'+
+ '<button class="primary" id="next">'+(solo?'下一题':'换玩家'+other()+'当用户')+icon('arrow')+'</button>';
+ if(solo)renderReview();else renderCandidates();
+ $('next').onclick=()=>{round++;if(solo)practice();else{author=other();make()}};
+ tone(correct?[523,659,784,1046]:[490,440],.2);
+}
+// 同一编码只参与一次抽签。合法候选按字去重，计数与真输入法共用判定。
+function practiceWeight(count){
+ if(count<1)return 0;
+ const gap=Math.max(3-count,0,count-5);
+ return 1/(1+gap*gap);
+}
+function buildPracticePool(){
+ indexWords();
+ const groups=new Map();
+ function add(puzzle,path){
+  const code=codeOf(path);
+  if(!groups.has(code))groups.set(code,[]);
+  groups.get(code).push({puzzle,path});
+ }
+ for(const p of puzzles){
+  const path=codeFor(p);
+  if(path.every(i=>i.n>=0))add(p,path);
+ }
+ // 自填码表可能没有练习题库中的拆法，再从完整拆字库找可用的字。
+ if(groups.size<2){
+  for(const word of availableWords){
+   const path=match(word);
+   if(path?.length>1&&!groups.get(codeOf(path))?.some(item=>item.puzzle[0]===word))add([word],path);
+  }
+ }
+ return {rows:table,words:availableWords,groups,matches:new Map(),recent:[]};
+}
+function chooseExercise(pool){
+ const groups=[];
+ for(const [code,items] of pool.groups){
+  const options=autoRefresh?items.filter(item=>remaining.has(item.puzzle)):items;
+  if(options.length)groups.push({code,options});
+ }
+ // 固定码表时避开最近几题，但小题库仍可循环使用。
+ const recent=groups.length>1?pool.recent.slice(-Math.min(4,groups.length-1)):[];
+ const eligible=groups.filter(g=>!recent.includes(g.code)&&g.options.some(item=>item.puzzle[0]!==previous));
+ // 只对抽取的一批编码计数，控制大码表上的出题耗时。
+ const batch=shuffled(eligible.length?eligible:groups).slice(0,12);
+ let total=0;
+ for(const entry of batch){
+  const code=entry.code;
+  if(!pool.matches.has(code))pool.matches.set(code,legalCandidates(code,pool.words));
+  total+=practiceWeight(pool.matches.get(code).length);
+  entry.limit=total;
+ }
+ const ticket=Math.random()*total;
+ const chosen=batch.find(item=>ticket<item.limit);
+ pool.recent.push(chosen.code);
+ if(pool.recent.length>4)pool.recent.shift();
+ const others=chosen.options.filter(item=>item.puzzle[0]!==previous);
+ const options=others.length?others:chosen.options;
+ return options[Math.floor(Math.random()*options.length)];
+}
+function practice(forceRefresh=false){
+ clearTurn();
+ if(autoRefresh||forceRefresh){
+  if(!remaining.size)for(const p of puzzles)remaining.add(p);
+  const seeds=shuffled(autoRefresh?remaining:puzzles);
+  const seed=seeds.find(p=>p[0]!==previous)||seeds[0];
+  table=makeTable(seed.slice(1));
+  practicePool=buildPracticePool();
+ }else{
+  if(!practicePool){
+   table=duoTable;
+   practicePool=buildPracticePool();
+  }
+  table=practicePool.rows;
+  if(!practicePool.groups.size){
+   phase='empty';board();title('单人练习');
+   $('content').innerHTML='<p class="center">当前码表拼不出可练习的组合。换一张码表，或回到双人模式编辑键位。</p><button class="primary" id="newPractice">换一张开始练习</button>';
+   $('newPractice').onclick=()=>practice(true);return;
+  }
+ }
+ const {puzzle,path}=chooseExercise(practicePool);
+ if(autoRefresh)remaining.delete(puzzle);
+ answer=previous=puzzle[0];picks=path;digits=codeOf(path);guess();
+}
+// 真输入法只对当前码表能组成的字逐个核验，保留一字多拆和重复键位。
+let textDraft='',selected=0,availableWords=[];
+function indexWords(){
+ const reachable=new Set(table.flat());
+ const words=new Set([...custom.keys(),...roots.keys()]);
+ let previousSize;
+ do{
+  previousSize=reachable.size;
+  for(const word of words){
+   if(!reachable.has(word)&&readings(word).some(row=>row.every(c=>reachable.has(c))))reachable.add(word);
+  }
+ }while(previousSize!==reachable.size);
+ availableWords=[...reachable].filter(isHan);
+}
+function legalCandidates(code,words){
+ const result=[];
+ if(!code)return result;
+ const possible=code.length===1?table[Number(code)].filter(isHan):words;
+ for(const word of possible){
+  const path=match(word,code);
+  if(path)result.push({word,path});
+ }
+ return result;
+}
+function suggest(){
+ selected=0;candidates=legalCandidates(digits,availableWords);
+ const box=$('candidates');
+ $('candidateCount').textContent=digits?'候选字（'+candidates.length+'）':'候选字';
+ box.innerHTML=candidates.length?candidates.map(({word,path},i)=>
+  '<button class="candidate '+(i===0?'selected':'')+'" data-index="'+i+'" title="'+displayPath(path)+'"><i>'+(i+1)+'</i>'+word+'</button>').join(''):
+  '<small>'+(digits?'暂无匹配，可继续输入或退格修改':'按键后，电脑会在这里列出候选字')+'</small>';
+ box.scrollTop=0;
+ updateHint();
+}
+function updateHint(){
+ const choice=candidates[selected];
+ if(!choice){foot();return}
+ $('foot').innerHTML='<span class="hint">'+icon('bulb')+'当前候选</span><span class="formula">'+choice.word+'<i>=</i>'+displayPath(choice.path)+'</span>';
+}
+function moveChoice(delta){
+ const count=candidates.length;
+ if(!count)return;
+ const box=$('candidates');
+ box.children[selected].classList.remove('selected');
+ selected=(selected+delta+count)%count;
+ const item=box.children[selected];item.classList.add('selected');
+ item.scrollIntoView({block:'nearest',inline:'nearest'});
+ updateHint();
+}
+function syncText(){
+ const empty=!$('textOutput').value;
+ $('copyText').disabled=empty;$('clearText').disabled=empty;
+}
+function commitChoice(index){
+ if(!candidates[index])return;
+ const area=$('textOutput');
+ area.setRangeText(candidates[index].word,area.selectionStart,area.selectionEnd,'end');
+ if(area.selectionEnd===area.value.length)area.scrollTop=area.scrollHeight;
+ syncText();press('clear');tone([610,820]);
+}
+function deleteText(){
+ const area=$('textOutput');
+ let start=area.selectionStart;
+ if(start===area.selectionEnd){
+  if(!start)return;
+  start-=Array.from(area.value.slice(0,start)).pop().length;
+ }
+ area.setRangeText('',start,area.selectionEnd,'end');
+ syncText();tone([300]);
+}
+async function copyText(){
+ const area=$('textOutput');
+ try{
+  await navigator.clipboard.writeText(area.value);
+  toast('已复制输入文本');
+ }catch{
+  const start=area.selectionStart,end=area.selectionEnd;
+  area.select();
+  if(document.execCommand('copy')){
+   area.setSelectionRange(start,end);toast('已复制输入文本');
+  }else toast('文本已选中，请手动复制');
+ }
+}
+function typeMode(){
+ clearTurn();phase='type';board();indexWords();
+ $('round').textContent='电脑组字';$('stage').textContent='真输入法';
+ $('content').innerHTML='<div class="field"><div class="line"><label for="textOutput">输入文本</label><button id="clearText" class="link">'+icon('deleteAll')+'清空文本</button></div>'+
+  '<textarea id="textOutput" spellcheck="false" placeholder="点选候选字，连续输入文字"></textarea></div>'+
+  '<div class="field"><div class="line"><span class="label" id="candidateCount">候选字</span><button id="customBtn" class="link">'+icon('edit')+'补充拆法</button></div>'+
+  ime()+'<div id="typingHelp">点击选字，或用 ← → 选择，空格或回车上屏</div></div>'+
+  '<button id="copyText" class="primary">'+icon('copy')+'复制文本</button>';
+ const area=$('textOutput');
+ area.value=textDraft;area.setSelectionRange(area.value.length,area.value.length);
+ area.oninput=syncText;
+ $('copyText').onclick=copyText;
+ $('clearText').onclick=()=>confirmAction('清空文本？','将清空已经输入的文字，保留当前码表。','清空文本',()=>{area.value='';syncText()});
+ $('customBtn').onclick=openCustom;
+ $('candidates').onclick=e=>{
+  const b=e.target.closest('.candidate');
+  if(b)commitChoice(Number(b.dataset.index));
+ };
+ syncText();suggest();
+}
+function changeMode(next){
+ const current=solo?'solo':phase==='type'?'type':'duo';
+ if(current===next)return;
+ const change=()=>{
+  if(current==='type')textDraft=$('textOutput').value;
+  if(!solo)duoTable=table;
+  solo=next==='solo';round=1;author='甲';
+  for(const id of ['duo','solo','type'])$(id).setAttribute('aria-pressed',id===next);
+  if(solo)practice();
+  else{table=duoTable;if(next==='type')typeMode();else make()}
+ };
+ if(!solo&&(phase==='guess'||(phase==='make'&&(digits||$('han').value))))confirmAction('切换到'+$(next).textContent+'？','本轮进度将清空，双人码表会保留。','切换模式',change);
+ else change();
+}
+for(const id of ['duo','solo','type'])$(id).onclick=()=>changeMode(id);
+$('restart').onclick=()=>confirmAction('重新输入？','将清空本轮目标字和候选字，沿用这张码表。','重新输入',make);
+// 只改数量时暂存收起的部件。换表或直接编辑后以新表为准。
+let keyReserves=table.map(()=>[]),sizeDraft=[];
+function resizeRows(current){
+ const full=current.map((row,n)=>row.concat(keyReserves[n]));
+ const used=new Set(full.flat());
+ const extras=shuffled(partPool.filter(c=>!used.has(c)));
+ return full.map((row,n)=>{
+  while(row.length<counts[n])row.push(extras.pop());
+  keyReserves[n]=row.slice(counts[n]);
+  return row.slice(0,counts[n]);
+ });
+}
+function replaceTable(rows){
+ practicePool=null;
+ keyReserves=rows.map(()=>[]);
+ table=rows;digits='';board();if(phase==='type')indexWords();press('clear');tone([490,610]);
+}
+$('uniform').innerHTML=sizeOptions.map(n=>'<button class="minor" data-size="'+n+'">'+n+' 个</button>').join('');
+$('perKey').innerHTML=colors.map((color,n)=>
+ '<div class="counter" style="--tint:'+color+'"><span class="num">'+n+'</span>'+
+ '<button data-step="-1" aria-label="减少数字 '+n+' 的偏旁">−</button>'+
+ '<output aria-label="数字 '+n+' 的偏旁数"></output>'+
+ '<button data-step="1" aria-label="增加数字 '+n+' 的偏旁">+</button></div>').join('');
+function updateSizes(){
+ for(const btn of $('uniform').children)btn.setAttribute('aria-pressed',sizeDraft.every(n=>n===Number(btn.dataset.size)));
+ sizeDraft.forEach((count,n)=>{
+  const row=$('perKey').children[n];
+  row.querySelector('output').textContent=count;
+  row.querySelector('[data-step="-1"]').disabled=count===sizeOptions[0];
+  row.querySelector('[data-step="1"]').disabled=count===sizeOptions.at(-1);
+ });
+ $('sizeTotal').textContent='共 '+sizeDraft.reduce((a,b)=>a+b,0)+' 个偏旁';
+ const changeNow=solo&&phase==='guess'&&sizeDraft.some((n,i)=>n!==counts[i]);
+ $('applySize').textContent=changeNow?'应用并换题':'应用设置';
+ $('sizeNotice').textContent='三个模式共用偏旁数量。减少时保留每键前面的偏旁，增加时自动补齐。'+
+  (changeNow?'当前练习将结束并生成新题。':solo?'下题使用新设置。':'手动编辑后，可在这里保存新的数量。');
+}
+$('settingsBtn').onclick=()=>{
+ $('autoRefresh').checked=autoRefresh;
+ sizeDraft=solo?counts.slice():table.map(row=>row.length);
+ updateSizes();$('settings').showModal();
+};
+$('uniform').onclick=e=>{
+ const btn=e.target.closest('[data-size]');
+ if(btn){sizeDraft.fill(Number(btn.dataset.size));updateSizes()}
+};
+$('defaultSize').onclick=()=>{sizeDraft.fill(defaultCount);updateSizes()};
+$('perKey').onclick=e=>{
+ const btn=e.target.closest('[data-step]');if(!btn||btn.disabled)return;
+ const n=Array.from($('perKey').children).indexOf(btn.parentElement);
+ sizeDraft[n]+=Number(btn.dataset.step);updateSizes();
+};
+$('applySize').onclick=()=>{
+ const changed=sizeDraft.some((n,i)=>n!==counts[i]);
+ const refreshChanged=autoRefresh!==$('autoRefresh').checked;
+ autoRefresh=$('autoRefresh').checked;
+ counts=sizeDraft.slice();
+ let saved=true;
+ try{
+  localStorage.setItem(refreshKey,autoRefresh?'on':'off');
+  localStorage.setItem(sizeKey,JSON.stringify(counts));
+ }catch{saved=false}
+ $('settings').close();
+ if(changed)practicePool=null;
+ if(solo){
+  if(changed){
+   duoTable=resizeRows(duoTable);
+   if(phase==='guess'){round++;practice(true)}
+   else if(phase==='empty')practice(true);
+  }else if(phase==='empty'&&autoRefresh){
+   practice();
+  }
+ }else if(table.some((row,n)=>row.length!==counts[n])){
+  practicePool=null;
+  table=resizeRows(table);board();
+  if(phase==='type'){indexWords();suggest()}
+  else feedback('');
+ }
+ const message=refreshChanged?(autoRefresh?'单人练习将每题自动换表':'单人练习将沿用同一张码表'):'设置已保存';
+ toast(saved?message:'设置仅在本次打开期间生效');
+};
+$('randomize').onclick=()=>{
+ if(solo){
+  const start=()=>{if(phase!=='empty')round++;practice(true)};
+  if(phase==='guess')confirmAction('更换练习码表？','本题将结束，下一题使用新码表。自动换表设置不变。','换表并出题',start);
+  else start();
+  return;
+ }
+ const shuffle=()=>replaceTable(makeTable());
+ if(digits)confirmAction('换一张码表？','已有编码将清空，已输入的文字会保留。','换一张',shuffle);
+ else shuffle();
+};
+function openCustom(){
+ const word=$('han')?.value.trim()||'';
+ $('customWord').value=isHan(word)?word:'';
+ $('customParts').value=custom.get(word)?.join('')||'';
+ $('customMessage').textContent='';
+ $('custom').showModal();
+}
+$('customWord').oninput=()=>{
+ $('customParts').value=custom.get($('customWord').value.trim())?.join('')||'';
+};
+$('addCustom').onclick=()=>{
+ const c=$('customWord').value.trim(),parts=partsOf($('customParts').value);
+ const msg=$('customMessage');
+ if(!isHan(c)||parts.length<2||!parts.every(isPart)||parts.includes(c)){
+  msg.textContent='请填一个汉字和至少两个部件，拆法不能包含原字。';return;
+ }
+ custom.set(c,parts);practicePool=null;
+ $('custom').close();toast('已补充「'+c+'」的拆法');
+ if(phase==='type'){indexWords();suggest()}else feedback('');
+};
+$('custom').onclose=()=>{$('customWord').value='';$('customParts').value='';$('customMessage').textContent=''};
+// 编辑时只修改草稿，确认后才更新游戏中的码表。
+let draft,turn,active;
+const partsOf=str=>Array.from(str.replace(/[\s,，、]+/gu,''));
+function editError(msg){$('editMsg').textContent=msg}
+function drawEditor(){
+ editError('');
+ const alternating=turn!==null;
+ $('turns').textContent=alternating?'返回自由编辑':'轮流填写';
+ $('example').hidden=alternating;
+ $('save').textContent=alternating?(turn<9?'填好了，交给玩家'+(turn%2?'甲':'乙'):'完成并保存'):'保存码表';
+ $('editHelp').textContent=alternating?'玩家'+(turn%2?'乙':'甲')+' 填数字 '+turn+'，输入或点选 4～8 个偏旁或笔画。':'每行填 4～8 个偏旁或笔画。选中一行后，也可以点下方的偏旁添加。';
+ $('editgrid').replaceChildren();
+ draft.forEach((str,n)=>{
+  const label=document.createElement('label');label.className='editrow';label.style.setProperty('--tint',colors[n]);
+  label.innerHTML='<span class="num">'+n+'</span><input aria-label="数字 '+n+' 的偏旁" autocomplete="off" spellcheck="false">';
+  const input=label.lastChild;input.value=str;
+  if(alternating&&n!==turn)label.hidden=true;
+  input.onfocus=()=>active=n;
+  input.oninput=()=>{draft[n]=input.value;label.classList.remove('bad');editError('')};
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){
+   if(alternating||n===9)saveTable();else editInput(n+1).focus();
+  }};
+  $('editgrid').append(label);
+ });
+ active=turn??0;
+ if(alternating)$('editgrid').style.display='block';else $('editgrid').style.removeProperty('display');
+}
+const editInput=n=>$('editgrid').children[n].lastChild;
+$('editTable').onclick=()=>{
+ draft=table.map(row=>row.join(''));turn=null;drawEditor();$('editor').showModal();
+};
+$('turns').onclick=()=>{
+ if(turn===null){turn=0;draft=Array(10).fill('')}
+ else turn=null;
+ drawEditor();
+};
+$('example').onclick=()=>{draft=sample.slice();drawEditor()};
+$('bank').innerHTML=bank.map(c=>'<button>'+c+'</button>').join('');
+$('bank').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const row=editInput(active), value=partsOf(row.value), c=b.textContent;
+ if(value.includes(c))return editError('这一行已经有「'+c+'」了。');
+ if(value.length>=8)return editError('这一行已经有 8 个偏旁，请先删掉一个。');
+ row.value=draft[active]=value.join('')+c;row.parentElement.classList.remove('bad');editError('');
+};
+function saveTable(){
+ const rows=draft.map(partsOf);
+ for(let n=0;n<10;n++){
+  if(turn!==null&&n!==turn)continue;
+  const row=rows[n];
+  const issue=row.length<4||row.length>8?'请填写 4～8 个偏旁或笔画。':!row.every(isPart)?'请只输入汉字、偏旁或笔画。':new Set(row).size<row.length?'同一行请不要重复填写。':'';
+  if(issue){
+   editInput(n).parentElement.classList.add('bad');editInput(n).focus();editError('数字 '+n+'　'+issue);return;
+  }
+ }
+ if(turn!==null&&turn<9){turn++;drawEditor();return}
+ $('editor').close();
+ if(rows.some((r,n)=>r.join('')!==table[n].join(''))){
+  const entered=digits;
+  replaceTable(rows);
+  if(entered)toast('已更新键位，请重新输入编码');
+ }
+}
+$('save').onclick=saveTable;
+soundButton();make();
+</script>
+</body>
+</html>
