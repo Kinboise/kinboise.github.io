@@ -1,160 +1,191 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>商弦矿铁通长生成器</title>
-    <!-- <link href="lishizhanpai.css" rel="stylesheet"> -->
-    <!-- <link href="../../css/seniva.css" rel="stylesheet"> -->
-    <link href="../../Seniva/stylesheet.css" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvg/3.0.7/umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/svg-exportjs-browser@latest/dist/umd/svg-export.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/file-saverjs@1.3.6/FileSaver.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-    <script src="tongchang.js"></script>
-    <style>
-        textarea {
-            resize: none;
-            min-height: 200px;
-            max-height: 200px;
-        }
-        .youduiqi {
-            text-align: right;
-        }
-    </style>
+    <link rel="stylesheet" href="editor.css">
+    <script defer src="jszip.min.js"></script>
+    <script defer src="js-yaml.min.js"></script>
+    <script defer src="routes.js"></script>
+    <script defer src="chuangyouji.js"></script>
+    <script defer src="render.js"></script>
+    <script defer src="editor.js"></script>
 </head>
 <body>
-    <h1>商弦矿铁通长生成器</h1>
-    <a href="..">◀ 返回上层</a>
-    <p>
-        <details>
-            <summary class="label">查看说明</summary>
-            <div class="card lab">
-                <ul>
-                    <li>本生成器及生成的通长线路图由臤徘斯（Kinboise）原创，为商弦矿铁设计。</li>
-                    <li>本生成器可以生成通长线路图中一站的片段，并转换为png以便导入Minecraft。各站可拼接成完整的通长线路图。</li>
-                    <li>使用方法很直观，不再详述。</li>
-                    <li>使用字体：<a href="https://github.com/adobe-fonts/source-han-sans">思源黑体</a>、<a href="https://github.com/impallari/Cabin">Cabin</a>、<a href="https://learn.microsoft.com/en-us/typography/font-list/bahnschrift">Bahnschrift</a></li>
-                </ul>
+    <header>
+        <div class="wrap bar">
+            <svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="4" width="22" height="23" rx="5"/>
+                <path d="M7 10h22M7 18h22M18 10v8M13 27l-5 6m15-6 5 6M10 31h16"/>
+                <path d="M11 22h4m6 0h4" stroke-width="3"/>
+            </svg>
+            <h1>商弦矿铁通长生成器</h1>
+            <nav class="bar push"><a href="../">返回商弦</a><a href="pade.html">旧版生成器</a></nav>
+        </div>
+    </header>
+    <main class="wrap">
+        <div class="bar tools">
+            <span id="mark" aria-hidden="true"></span>
+            <select id="route" aria-label="切换线路"></select>
+            <span id="stats"></span>
+            <div class="bar push actions">
+                <button id="newLine">＋ 新建线路</button>
+                <button id="uploadYaml">导入创游集.yml</button>
+                <input type="file" id="yamlFile" accept=".yml,.yaml" hidden>
+                <button id="import">导入 / 编辑文本</button>
+                <button id="save" title="保存所有线路的站表、线路色和换乘信息">保存站表</button>
+                <div class="bar export">
+                    <select id="scope" aria-label="打包范围">
+                        <option value="one">当前线路</option>
+                        <option value="all">全部线路</option>
+                    </select>
+                    <button id="zip" class="primary">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                        <span>生成并下载 ZIP</span>
+                    </button>
+                </div>
             </div>
-        </details>
-    </p>
-    <div class="label">线路信息</div>
-    <div class="card lab">
-    <form name="xinxi">
-        <figure>
-            <table style="margin:0 auto">
-                <tr>
-                    <td class="youduiqi">站号</th>
-                    <td>
-                        <input name="zhanhao" value="1+00" style="max-width:3em"> <input name="xianlu" value="#ee1111" type="color">
-                    </td>
-                </tr>
-                <tr>
-                    <td class="youduiqi">换乘1</th>
-                    <td>
-                        <input name="huancheng1" value="2+00" style="max-width:3em"> <input name="huancheng1yanse" value="#003399" type="color"><input type="checkbox" name="huancheng1cunzai" checked>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="youduiqi">换乘2</th>
-                    <td>
-                        <input name="huancheng2" value="3+00" style="max-width:3em"> <input name="huancheng2yanse" value="#3399cc" type="color"><input type="checkbox" name="huancheng2cunzai" checked>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="youduiqi">车站名称（汉字）</th>
-                    <td>
-                        <input name="zhanming" value="八方阁">
-                    </td>
-                </tr>
-                <tr>
-                    <td class="youduiqi">车站名称（拉丁）</th>
-                    <td>
-                        <input name="zhanminglat" value="lubovice Doviniza">
-                    </td>
-                </tr>
-    </table>
-</figure>
-    </form>
-    </div>
-    <p>
-        <div class="label">格式设置</div>
-        <div class="card lab">
-            <form name="geshi">
+        </div>
+        <div id="result" role="status"></div>
+        <section class="preview">
+            <div class="bar panel">
+                <h2>通长预览</h2>
+                <div class="bar stepper">
+                    <button id="prev" aria-label="上一站">‹</button>
+                    <select id="job" aria-label="选择预览车站"></select>
+                    <button id="next" aria-label="下一站">›</button>
+                </div>
+                <button id="zoom" class="push" aria-pressed="false">查看原图</button>
+            </div>
+            <p id="error" role="alert" hidden></p>
+            <div id="stage"></div>
+            <template id="directionPreview">
                 <figure>
-                    <table style="margin:0 auto">
-                        <tr>
-                            <td class="youduiqi">背景颜色</td>
-                            <td>
-                                <input type="color" name="beijing" value="#ffffff">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="youduiqi">文字颜色</td>
-                            <td>
-                                <input type="color" name="wenzi" value="#000000">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="youduiqi">本站底纹色</td>
-                            <td>
-                                <input type="color" name="benzhan" value="#4d4d4d">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="youduiqi">已过站颜色</td>
-                            <td>
-                                <input type="color" name="guozhan" value="#a0a0a0">
-                            </td>
-                        </tr>
-                    </table>
+                    <figcaption class="bar caption">
+                        <strong></strong>
+                        <span class="details"></span>
+                        <span class="push file"></span>
+                        <button>下载 PNG</button>
+                    </figcaption>
+                    <div class="viewport"><canvas></canvas></div>
                 </figure>
-            </form>
-        </div>
-    </p>
-    <button onclick="yulan(0)" id="shengcheng">生成(全部预览)</button>
-    <button onclick="yulan(1)" id="shengcheng">生成(逐张预览)</button>
-<p>
-    <div id="yulanqu" hidden>
-        <div class="label">站牌预览</div>
-        <div class="card lab gridc" style="text-align:center">
-            <div id="tongchang"></div>
-            <!-- <figure>
-                <table>
-                    <tr id="tongchangzuo"></tr>
-                    <tr id="tongchangyou"></tr>
-                </table>
-            </figure> -->
-        </div>
-        <!-- <div>
-            <form name="qiehuan">
-                <table>
-                    <tr>
-                        <td class="card">
-                            <input type="radio" name="fangxiang" value="1">左行<br>
-                            <input type="radio" name="fangxiang" value="2">右行
-                        </td>
-                        <td class="card">
-                            <input type="radio" name="fangxiang" value="1">左端站<br>
-                            <input type="radio" name="fangxiang" value="2">中间站<br>
-                            <input type="radio" name="fangxiang" value="3">右端站
-                        </td>
-                        <td class="card">
-                            <input type="radio" name="fangxiang" value="1">未达站<br>
-                            <input type="radio" name="fangxiang" value="2">当前站<br>
-                            <input type="radio" name="fangxiang" value="3">已过站
-                        </td>
-                    </tr>
-                </table>
-            </form>
-        </div> -->
-        <div>
-            <button onclick="shangyizhang()" id="shangyizhang">上一张</button>
-            <button onclick="xiayizhang()" id="xiayizhang">下一张</button>
-            <button onclick="xiazaidanzhang()" id="xiazaidanzhang">下载单张</button>
-            <button onclick="xiazaiquanbu()">下载全部</button>
-        </div>
-    </div>
-</p>
-</body>
+            </template>
+        </section>
 
+        <section>
+            <div class="bar panel settings">
+                <h2>线路设置</h2>
+                <label>线路号 <input id="number" maxlength="12"></label>
+                <label>线路色 <input id="color" type="color"></label>
+                <label>线型
+                    <select id="loop">
+                        <option value="">普通线路</option>
+                        <option value="+">环线</option>
+                    </select>
+                </label>
+                <label id="centerLabel">居中站 <select id="center"></select></label>
+                <label id="clockwiseLabel" hidden>顺时针方向
+                    <select id="clockwise">
+                        <option value="+">＋方向</option>
+                        <option value="-">－方向</option>
+                    </select>
+                </label>
+                <button class="push" id="more" aria-expanded="false" aria-controls="advanced">配色与图块 ▾</button>
+            </div>
+            <div id="loopOptions" class="panel" hidden>
+                <div class="bar">
+                    <label>方向提示
+                        <select id="guideMode">
+                            <option value="0">下一站</option>
+                            <option value="3">3 个标杆站</option>
+                            <option value="5">5 个标杆站</option>
+                        </select>
+                    </label>
+                    <div id="landmarks" class="bar"></div>
+                </div>
+                <small id="loopHelp"></small>
+            </div>
+            <div id="advanced" hidden>
+                <div class="bar">
+                    <label>背景 <input type="color" id="background" value="#ffffff"></label>
+                    <label>文字 <input type="color" id="ink" value="#000000"></label>
+                    <label>本站底纹 <input type="color" id="highlight" value="#4d4d4d"></label>
+                    <label>已过站 <input type="color" id="past" value="#a0a0a0"></label>
+                    <button id="reset">恢复默认配色</button>
+                </div>
+                <div class="bar">
+                    <button id="loadTiles">选择原版 PNG 图块</button>
+                    <input type="file" id="tiles" accept="image/png" multiple hidden>
+                    <span id="mode">自动绘制，无需准备图块</span>
+                    <button id="auto" hidden>切回自动绘制</button>
+                </div>
+                <small>可一次选中原 images 文件夹内的全部 tc*.png。图块模式只使用原图，站名和配色由图块决定。图块仅在本次打开页面时有效。</small>
+            </div>
+            <div class="bar panel listTitle">
+                <h2>车站列表</h2>
+                <small id="orderHint">从正到负排列，箭头表示行车方向。跳过的车站仍会出现在图中。</small>
+                <div class="bar push">
+                    <button id="prepend">＋ 首端加站</button>
+                    <button id="add">＋ 末端加站</button>
+                </div>
+            </div>
+            <div class="tableWrap">
+                <table>
+                    <thead><tr>
+                        <th>站号</th><th>中文站名</th><th>拉丁站名</th><th>＋方向</th><th>－方向</th>
+                        <th>换乘 1</th><th>换乘 2</th><th>操作</th>
+                    </tr></thead>
+                    <tbody id="stations"></tbody>
+                </table>
+            </div>
+        </section>
+        <footer class="bar">
+            <span>臤徘斯 Kinboise · 商弦矿铁</span>
+            <span class="push">图片在浏览器内生成。离开页面前请保存站表。</span>
+        </footer>
+    </main>
+    <dialog id="yamlDialog" aria-labelledby="yamlTitle">
+        <div class="bar">
+            <h2 id="yamlTitle">导入创游集</h2>
+            <span class="push" id="yamlCount"></span>
+        </div>
+        <p>已读取站号、双语站名、线路色、换乘和开门方向。环线自动居中本站与下一站。单双行沿用当前站表，新站默认双行。</p>
+        <div id="yamlLines"></div>
+        <p><small>首尾站号相同的线路按环线导入。首站开门为 0 时，普通线路接续反向到站，环线接续同向上一圈。无记录时默认左行。</small></p>
+        <div class="bar">
+            <button id="yamlCancel" class="push">取消</button>
+            <button id="yamlApply" class="primary">导入并替换线路列表</button>
+        </div>
+    </dialog>
+    <template id="yamlLine">
+        <div class="yamlLine">
+            <div class="bar">
+                <strong></strong>
+                <label>居中站 <select class="pair"></select></label>
+                <select class="layout"></select>
+                <button aria-expanded="false">逐站设置</button>
+            </div>
+            <div class="yamlStops" hidden></div>
+        </div>
+    </template>
+    <dialog id="data">
+        <div class="bar">
+            <h2>线路数据</h2>
+            <button id="read" class="push">读取 stations.txt</button>
+            <input id="txt" type="file" accept=".txt,text/plain" hidden>
+        </div>
+        <p>普通线路首行填写「线路号:居中站一,居中站二,线路色」。车站每行一条，多条线路之间留一空行。</p>
+        <p>环线每站只写一次。在线路色后填 <code>+顺时针</code> 或 <code>-顺时针</code>，省略时默认正方向顺时针。可再填 3 或 5 个标杆站号，如 <code>1:环线,#ee1111,+顺时针,1+04,1+00,1-04</code>。省略标杆站时显示下一站。</p>
+        <code>站号,正方向,负方向,中文站名,拉丁站名,换乘站号#颜色,换乘站号#颜色</code>
+        <p>用 &lt; 表示左行、&gt; 表示右行，1 为单行、2 为双行，0 表示跳过。支持原版配置，如 <code>8+01,&lt;2,&gt;2</code>。仅填站号和样式时会匹配示例站名，未匹配的请补填站名或选用图块。</p>
+        <textarea id="source" aria-label="线路配置文本" spellcheck="false"></textarea>
+        <p id="parseError" role="alert"></p>
+        <div class="bar">
+            <button id="example">填入六条示例线</button>
+            <button id="cancel" class="push">取消</button>
+            <button id="apply" class="primary">替换线路列表</button>
+        </div>
+    </dialog>
+</body>
 </html>
