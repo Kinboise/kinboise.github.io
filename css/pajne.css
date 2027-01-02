@@ -48,6 +48,13 @@
 	src: local('Fitenkahejti'), url('../pajne/Fitenkahejti.woff2')
 }
 
+/* 特正文粗黑体 SPUA-A */
+@font-face {
+	font-family: 'Fitenkahejti';
+	font-weight: 700;
+	src: url('../pajne/FitenkahejtiBold.woff2') format('woff2');
+}
+
 /* 特正文手写 SPUA-A */
 @font-face {
 	font-family: 'Fitenkajti';

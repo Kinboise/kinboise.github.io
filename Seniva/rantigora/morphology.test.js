@@ -279,7 +279,21 @@ for (const notation of ["rvi_pl'd", 'k`bti_rz`v', 'dfi_hf', '|vl', 'ncu', 'hca-t
     assert.equal(fitenkaGlyphsToNotation(glyphs, realFitenkaMap.glyphToToken), notation)
 }
 
-const nounStemCompound = analyze('Devideriploda', entries).candidates[0]
+// dev- + -i- + dere competes with de + vi + dere. Only the former
+// has two blocks, even when the whole expression modifies another noun.
+const ambiguousEntries = [
+    ...entries,
+    { key: 'de', pos: ['代词 Pronoun'], fitenka: 'DE' },
+    { key: 'vi', pos: ['代词 Pronoun'], fitenka: 'VI' },
+]
+const treeCandidates = analyze('Devidere', ambiguousEntries).candidates
+assert.ok(treeCandidates.some(candidate => candidate.kind === 'pronoun-compound'))
+assert.deepEqual(
+    treeCandidates[0].components.map(component => component.lookup),
+    ['deve', '-i-', 'dere'],
+)
+const nounStemCompound = analyze('Devideriploda', ambiguousEntries).candidates[0]
+assert.equal(nounStemCompound.fitenka, "·_|dvi_dri_pl'd")
 assert.deepEqual(
     nounStemCompound.components.map(component => component.display),
     ['dev-', '-i-', 'der-', '-i-', 'ploda'],

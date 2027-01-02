@@ -505,11 +505,20 @@
         })
     }
 
+    function blockCount(candidate) {
+        // Compound -i- joins blocks. Keep it in the analysis, but count
+        // only the other components (including the gerund ending -i).
+        return candidate.components.reduce(
+            (count, component) => component.role === 'linker' ? count : count + 1,
+            0,
+        )
+    }
+
     function bestCandidates(candidates, limit) {
         const seen = new Set()
         return candidates
             .sort((left, right) => (
-                left.components.length - right.components.length
+                blockCount(left) - blockCount(right)
                 || right.score - left.score
             ))
             .filter(candidate => {
@@ -551,7 +560,7 @@
     function candidateVariants(candidates, form, limit) {
         const preferred = preferWholeStem(candidates, form)
         const detailed = [...candidates].sort((left, right) => (
-            right.components.length - left.components.length
+            blockCount(right) - blockCount(left)
             || right.score - left.score
         ))
         const seen = new Set()
@@ -570,7 +579,7 @@
         const ranked = bestCandidates(candidates, 24)
         if (ranked.length < 2) return ranked.slice(0, limit)
         const mostDetailed = [...ranked.slice(1)].sort((left, right) => (
-            right.components.length - left.components.length
+            blockCount(right) - blockCount(left)
             || right.score - left.score
         ))[0]
         const detailedForDisplay = {
